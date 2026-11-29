@@ -1,0 +1,97 @@
+/*-- scss:defaults --*/
+// Colors are defined in _brand.yml (navbar/footer colors set there too).
+
+
+/*-- scss:rules --*/
+// Aliases for the _brand.yml palette
+$theme-blue: $brand-theme-blue;
+$theme-red: $brand-theme-red;
+$theme-grey: $brand-theme-grey;
+$theme-white: $brand-theme-white;
+$theme-black: $brand-theme-black;
+
+// Navbar: Comfortaa like the distill site, red on hover
+.navbar {
+  font-family: "Comfortaa", sans-serif;
+  font-size: 22px;
+  .navbar-title { font-size: 24px; }
+
+  .navbar-brand, .nav-link {
+    color: $theme-white;
+  }
+  // Text-only hover; brand red is lightened so it stays legible on navy
+  .nav-link:hover, .nav-link:focus, .navbar-brand:hover, .navbar-brand:focus,
+  .nav-link.show, .dropdown-toggle:hover {
+    color: mix($theme-red, $theme-white, 55%) !important;
+    background-color: transparent !important;
+  }
+  .dropdown-menu {
+    background-color: $theme-white;
+    .dropdown-item { font-size: 18px; }
+    .dropdown-item:hover, .dropdown-item:focus {
+      color: $theme-red;
+      background-color: transparent;
+    }
+  }
+}
+
+.nav-footer {
+  font-size: 12px;
+  color: $theme-white;
+  border-top: 3px solid $theme-red;
+  a { color: $theme-white; text-decoration: underline; }
+  a:hover { color: $theme-red; }
+}
+
+a:hover { color: $theme-red; }
+
+h1, h2, h3, h4 { font-weight: 400; }
+.title { font-size: 30px; }
+
+// Distill-like heading scale
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-top: 1.5rem;
+}
+
+// Full-width rule under the page title, as on distill pages
+#title-block-header {
+  border-bottom: 1px solid rgba($theme-black, 0.1);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+// Keep DOI links / short codes from wrapping character-by-character in gt tables
+.gt_table td a[href*="doi.org"] { white-space: nowrap; }
+
+// Distill helper classes kept for content that uses them
+.pull-left { float: left; width: 47%; }
+.pull-right { float: right; width: 47%; }
+
+// Frame iframes (C-STAR plots) like distill
+iframe { max-width: 100%; }
+
+// Post listing cards on the grey background
+.quarto-listing-default .quarto-post {
+  background-color: rgba($theme-white, 0.6);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+// Keep gt headshot images at their natural aspect ratio (Bootstrap squeezes them)
+.gt_table img {
+  max-width: none;
+  width: auto;
+}
+.gt_table td:first-child:has(img) {
+  min-width: 300px;
+}
+
+// Collapsible dashboard headers: Quarto mutes <summary> text by default
+details > summary { color: $theme-black; }
+
+// Pages without a visible title (home) shouldn't draw the title rule
+#title-block-header:not(:has(h1)) { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }

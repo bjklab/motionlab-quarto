@@ -1,0 +1,54 @@
+meta:
+  name: motion lab
+  link:
+    home: https://motionlab.site
+    github: https://github.com/microbiome-transmission-lab
+
+logo:
+  images:
+    icon: M4_brand.svg
+    banner: anim_motionlab_logo_brand.gif
+  small: icon
+
+color:
+  palette:
+    theme-blue: "#011F5B"
+    theme-red: "#990000"
+    theme-grey: "#D3D3D3"   # CSS 'lightgrey'
+    theme-black: "#000000"
+    theme-white: "#FFFFFF"
+  background: theme-grey
+  foreground: theme-black
+  primary: theme-blue
+  secondary: theme-red
+  danger: theme-red
+  light: theme-white
+  dark: theme-black
+
+typography:
+  fonts:
+    - family: Roboto
+      source: google
+    - family: Comfortaa
+      source: google
+  base:
+    family: Roboto
+    size: 1.2rem
+  headings:
+    family: Comfortaa
+    weight: 400
+    color: theme-black
+  monospace:
+    family: monospace
+    size: 14px
+  link:
+    color: theme-blue
+
+defaults:
+  bootstrap:
+    defaults:
+      navbar-bg: $brand-theme-blue
+      navbar-fg: $brand-theme-white
+      navbar-hl: $brand-theme-grey
+      footer-bg: $brand-theme-blue
+      footer-fg: $brand-theme-white

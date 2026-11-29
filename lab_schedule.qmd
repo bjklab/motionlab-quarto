@@ -1,0 +1,92 @@
+---
+title: "Lab Meeting Schedule"
+---
+
+WIP meetings are held 4pm on Tuesdays, in 3600 Civic Center Boulevard on the 4th floor (room 4-031). Assay development meetings are held 4pm on Tuesdays, in Johnson 501.  
+  
+### Upcoming Meetings  
+  
+```{r upcoming_meetings, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset"}
+
+#' #################################
+#' load libraries and set seed
+#' #################################
+library(tidyverse)
+library(gt)
+library(gtExtras)
+
+
+#' #################################
+#'  read and format meeting data
+#' #################################
+
+read_csv(file = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQzKebqOHpuFtCtut0gSbyG4EtOPb7uaktDXLFuEQRxMxO0sxjHMz-UftlWGthILmmMUmmgovITXuL_/pub?gid=0&single=true&output=csv") %>%
+  identity() -> motion_lab_schedule
+#motion_lab_schedule
+
+motion_lab_schedule |> 
+  write_csv("discussion_topics/motion_lab_schedule.csv")
+
+upcoming <- motion_lab_schedule |> 
+  filter(Date >= Sys.Date()) |> 
+  arrange(Date)
+
+upcoming_gt <- upcoming |> 
+  gt() |> 
+  gt::sub_missing() |> 
+  gtExtras::gt_theme_538() |> 
+  gtExtras::gt_highlight_rows(rows = Focus == "ASPIRE-MOTION Joint Meeting", fill = "lightgrey", target_col = "Focus", font_weight = "normal") |> 
+  gtExtras::gt_highlight_rows(rows = Focus == "Environment-MOTION Joint Meeting", fill = "grey24", font_color = "white", target_col = "Focus", font_weight = "normal") |> 
+  gtExtras::gt_highlight_rows(rows = Focus == "MOTION WIP", fill = "lightgrey", target_col = "Focus", font_weight = "normal")
+
+# gt emits a stray "tr" text node for zero-row tables; strip it
+if (nrow(upcoming) == 0) {
+  upcoming_gt <- gt::as_raw_html(upcoming_gt, inline_css = FALSE) |> 
+    sub(pattern = "\n\\s*tr\n", replacement = "\n") |> 
+    htmltools::HTML()
+}
+
+upcoming_gt
+#   gt_color_rows(
+#     Focus, 
+#     palette = "viridis::turbo", 
+#     domain = as.factor(motion_lab_schedule$Focus),
+#     pal_type = "discrete"
+#    )
+
+
+
+
+
+```
+  
+<br>    
+  
+### Past Meetings  
+  
+```{r past_meetings, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset"}
+
+#' #################################
+#'  read and format meeting data
+#' #################################
+
+motion_lab_schedule |> 
+  filter(Date <= Sys.Date()) |> 
+  arrange(desc(Date)) |> 
+  gt() |> 
+  gt::sub_missing() |> 
+  gtExtras::gt_theme_538() |> 
+  gtExtras::gt_highlight_rows(rows = Focus == "ASPIRE-MOTION Joint Meeting", fill = "lightgrey", target_col = "Focus", font_weight = "normal") |> 
+  gtExtras::gt_highlight_rows(rows = Focus == "Environment-MOTION Joint Meeting", fill = "grey24", font_color = "white", target_col = "Focus", font_weight = "normal")
+#   gt_color_rows(
+#     Focus, 
+#     palette = "viridis::turbo", 
+#     domain = as.factor(motion_lab_schedule$Focus),
+#     pal_type = "discrete"
+#    )
+
+
+
+
+
+```

@@ -1,0 +1,108 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - CNAME
+    - LICENSE
+    - "biorepo_reports/**"
+    - "data_cstar/*.html"
+    - "data_cstar/cre/**"
+    - "data_cstar/spaceman/**"
+    - "project_reports/**"
+    - "protocols/**"
+    - "people/headshots/*.webp"
+
+website:
+  title: "motion lab"
+  description: "microbiome transmission lab website"
+  site-url: https://motionlab.site
+  favicon: M4_brand_favicon.svg
+  google-analytics: "G-VSFKQ6K4MK"
+  page-navigation: false
+  navbar:
+    search: false
+    right:
+      - text: "People"
+        href: motion_team.qmd
+      - text: "Resources"
+        menu:
+          - text: "Adverse Events"
+            href: adverse_events.qmd
+          - text: "Chalkboard ↗"
+            href: https://bjklab.github.io/chalkboard-quarto/chalkboard.html
+          - text: "Code Library ↗"
+            href: https://github.com/orgs/microbiome-transmission-lab/repositories
+          - text: "C-STAR Biorepository"
+            href: cstar.qmd
+          - text: "Facilities & Equipment"
+            href: facilities.qmd
+          - text: "Lab Onboarding"
+            href: onboarding.qmd
+          - text: "LIMS Link ↗"
+            href: https://lims.pmacs.upenn.edu/limsprod
+          - text: "LIMS Report Notes"
+            href: lims_notes.qmd
+          - text: "Meeting Agenda"
+            href: discussion_topics.qmd
+          - text: "Meeting Schedule"
+            href: lab_schedule.qmd
+          - text: "MicroBioCode ↗"
+            href: https://www.med.upenn.edu/microbiocode/
+          - text: "Orders & Inventory"
+            href: orders_and_inventory.qmd
+          - text: "OA Agreements ↗"
+            href: https://guides.library.upenn.edu/penn-oa-agreements
+          - text: "Protocol Library"
+            href: protocols.qmd
+          - text: "Timer ↗"
+            href: https://bjklab.github.io/html-timer/timer.html
+          - text: "University Training"
+            href: training.qmd
+          - text: "UPHS Dashboard ↗"
+            href: https://app.powerbi.com/groups/me/apps/8a6eddfe-5642-4d29-92cb-ca44e5113b1b/reports/81a1caa8-2b3d-423c-8bec-6444e8e23e1e/ReportSection91bb230832559601938d?experience=power-bi
+          - text: "Whiteboard ↗"
+            href: https://bjklab.github.io/chalkboard-quarto/whiteboard.html
+      - text: "Projects"
+        menu:
+          - text: "Descriptions"
+            href: projects.qmd
+          - text: "Dashboards"
+            href: dashboards.qmd
+          - text: "Development"
+            href: lab_project_overview.qmd
+          - text: "FACE-MDRO"
+            href: project_reports/facemdro_screening_report.html
+      - text: "Papers"
+        menu:
+          - text: "Publications"
+            href: journal_publications.qmd
+          - text: "Pre-Prints"
+            href: preprints.qmd
+      - text: "C-STAR"
+        href: cstar.qmd
+      - icon: google
+        href: https://scholar.google.com/citations?user=6s0BAn0AAAAJ&hl=en
+        aria-label: Google Scholar
+      - icon: github
+        href: https://github.com/microbiome-transmission-lab
+        aria-label: GitHub
+  page-footer:
+    center: "Software licensed under the [MIT License](LICENSE)."
+
+format:
+  html:
+    theme:
+      - brand
+      - styles.scss
+    toc: false
+    anchor-sections: false
+    code-copy: true
+    smooth-scroll: true
+    # gt tables carry their own styling; stop Quarto/Bootstrap from re-parsing them
+    html-table-processing: none
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
