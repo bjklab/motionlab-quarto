@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Getting Started in the Lab – motion lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./M4_brand_favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4ff180abbc727e3e686d4dd0567c9620.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a0db26bd737cd394ea9f2e129377bf64.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4ff180abbc727e3e686d4dd0567c9620.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-72ae99c23efd10ba3e449bc5096a1427.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7c0c6bda7c4289e727d968e408816e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-72ae99c23efd10ba3e449bc5096a1427.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VSFKQ6K4MK"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VSFKQ6K4MK', { 'anonymize_ip': true});
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./M4_brand.svg" alt="" class="navbar-logo light-content">
+    <img src="./M4_brand.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">motion lab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./motion_team.html"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="./adverse_events.html">
+ <span class="dropdown-text">Adverse Events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/chalkboard-quarto/chalkboard.html">
+ <span class="dropdown-text">Chalkboard ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/orgs/microbiome-transmission-lab/repositories">
+ <span class="dropdown-text">Code Library ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./cstar.html">
+ <span class="dropdown-text">C-STAR Biorepository</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./facilities.html">
+ <span class="dropdown-text">Facilities &amp; Equipment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./onboarding.html">
+ <span class="dropdown-text">Lab Onboarding</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://lims.pmacs.upenn.edu/limsprod">
+ <span class="dropdown-text">LIMS Link ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lims_notes.html">
+ <span class="dropdown-text">LIMS Report Notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./discussion_topics.html">
+ <span class="dropdown-text">Meeting Agenda</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab_schedule.html">
+ <span class="dropdown-text">Meeting Schedule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.med.upenn.edu/microbiocode/">
+ <span class="dropdown-text">MicroBioCode ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./orders_and_inventory.html">
+ <span class="dropdown-text">Orders &amp; Inventory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://guides.library.upenn.edu/penn-oa-agreements">
+ <span class="dropdown-text">OA Agreements ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./protocols.html">
+ <span class="dropdown-text">Protocol Library</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/html-timer/timer.html">
+ <span class="dropdown-text">Timer ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./training.html">
+ <span class="dropdown-text">University Training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://app.powerbi.com/groups/me/apps/8a6eddfe-5642-4d29-92cb-ca44e5113b1b/reports/81a1caa8-2b3d-423c-8bec-6444e8e23e1e/ReportSection91bb230832559601938d?experience=power-bi">
+ <span class="dropdown-text">UPHS Dashboard ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/chalkboard-quarto/whiteboard.html">
+ <span class="dropdown-text">Whiteboard ↗</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="./projects.html">
+ <span class="dropdown-text">Descriptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dashboards.html">
+ <span class="dropdown-text">Dashboards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab_project_overview.html">
+ <span class="dropdown-text">Development</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./project_reports/facemdro_screening_report.html">
+ <span class="dropdown-text">FACE-MDRO</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-papers" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Papers</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-papers">    
+        <li>
+    <a class="dropdown-item" href="./journal_publications.html">
+ <span class="dropdown-text">Publications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./preprints.html">
+ <span class="dropdown-text">Pre-Prints</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./cstar.html"> 
+<span class="menu-text">C-STAR</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=6s0BAn0AAAAJ&amp;hl=en"> <i class="bi bi-google" role="img" aria-label="Google Scholar">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/microbiome-transmission-lab"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Getting Started in the Lab</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="checklist-for-new-lab-members" class="level3 page-columns page-full">
+<h3 data-anchor-id="checklist-for-new-lab-members">Checklist for New Lab Members</h3>
+<div class="cell page-columns page-full">
+<div class="cell-output-display column-body-outset">
+<div id="zecaesfjqo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+#zecaesfjqo table {
+  font-family: Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#zecaesfjqo thead, #zecaesfjqo tbody, #zecaesfjqo tfoot, #zecaesfjqo tr, #zecaesfjqo td, #zecaesfjqo th {
+  border-style: none;
+}
+
+#zecaesfjqo p {
+  margin: 0;
+  padding: 0;
+}
+
+#zecaesfjqo .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 3px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#zecaesfjqo .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#zecaesfjqo .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#zecaesfjqo .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#zecaesfjqo .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#zecaesfjqo .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#zecaesfjqo .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#zecaesfjqo .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#zecaesfjqo .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#zecaesfjqo .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#zecaesfjqo .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  vertical-align: middle;
+}
+
+#zecaesfjqo .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#zecaesfjqo .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#zecaesfjqo .gt_row {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#zecaesfjqo .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 0px;
+  border-right-color: #FFFFFF;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zecaesfjqo .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#zecaesfjqo .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#zecaesfjqo .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#zecaesfjqo .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zecaesfjqo .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#zecaesfjqo .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zecaesfjqo .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#zecaesfjqo .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zecaesfjqo .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#zecaesfjqo .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zecaesfjqo .gt_left {
+  text-align: left;
+}
+
+#zecaesfjqo .gt_center {
+  text-align: center;
+}
+
+#zecaesfjqo .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#zecaesfjqo .gt_font_normal {
+  font-weight: normal;
+}
+
+#zecaesfjqo .gt_font_bold {
+  font-weight: bold;
+}
+
+#zecaesfjqo .gt_font_italic {
+  font-style: italic;
+}
+
+#zecaesfjqo .gt_super {
+  font-size: 65%;
+}
+
+#zecaesfjqo .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#zecaesfjqo .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#zecaesfjqo .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#zecaesfjqo .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#zecaesfjqo .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#zecaesfjqo .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#zecaesfjqo .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#zecaesfjqo .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#zecaesfjqo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+
+#zecaesfjqo tbody tr:last-child {
+  border-bottom: 2px solid #ffffff00;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="Step">Step</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="Task">Task</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="Notes">Notes</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #D3D3D3; color: #000000;">1</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="T2J0YWluIHlvdXIgSUQgZnJvbSB0aGUgUGVubkNhcmQgQ2VudGVyLCBsb2NhdGVkIGF0IHRoZSBib29rc3RvcmUuIFRvIGRvIHRoaXMsIHlvdSB3aWxsIG5lZWQgdG8gc2NoZWR1bGUgYW4gYXBwb2ludG1lbnQ6IFtodHRwczovL3Blbm5jYXJkLmJ1c2luZXNzLXNlcnZpY2VzLnVwZW5uLmVkdS9hcHBvaW50bWVudHNdKGh0dHBzOi8vcGVubmNhcmQuYnVzaW5lc3Mtc2VydmljZXMudXBlbm4uZWR1L2FwcG9pbnRtZW50cykgUGxlYXNlIG1ha2Ugc3VyZSB0byBicmluZzogYSB2YWxpZCBwaG90byBJRCAoZHJpdmVy4oCZcyBsaWNlbnNlL3N0YXRlIG9yIG1pbGl0YXJ5LWlzc3VlZCBJRCkgT1IgYSB2YWxpZCBwYXNzcG9ydA=="><span class="gt_from_md">Obtain your ID from the PennCard Center, located at the bookstore. To do this, you will need to schedule an appointment: <a href="https://penncard.business-services.upenn.edu/appointments">https://penncard.business-services.upenn.edu/appointments</a> Please make sure to bring: a valid photo ID (driver’s license/state or military-issued ID) OR a valid passport</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Requires paperwork prepared by manager.</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #C49E9E; color: #000000;">2</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="T2J0YWluIHlvdXIgUGVubktleS4gRW5zdXJlIHRoYXQgeW91ciBhc3NpZ25lZCBQZW5uS2V5IHdvcmtzOiBbaHR0cHM6Ly9jaGFsbGVuZ2VyZXNwb25zZS5hcHBzLnVwZW5uLmVkdS9dKGh0dHBzOi8vY2hhbGxlbmdlcmVzcG9uc2UuYXBwcy51cGVubi5lZHUvKQ=="><span class="gt_from_md">Obtain your PennKey. Ensure that your assigned PennKey works: <a href="https://challengeresponse.apps.upenn.edu/">https://challengeresponse.apps.upenn.edu/</a></span></span></td>
+<td headers="Notes" class="gt_row gt_left">—</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #B56969; color: #FFFFFF;">3</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="Q29tcGxldGUgeW91ciBhc3NpZ25lZCBLbm93bGVkZ2VMaW5rIFRyYWluaW5nczogW2h0dHBzOi8vd3d3LnVwaHMudXBlbm4uZWR1L2VtcGxveWVlc2VsZnNlcnZpY2Uvc3RyYXRlZ2ljbGVhcm5pbmcva2wvZ2F0ZXdheS5odG1sXShodHRwczovL3d3dy51cGhzLnVwZW5uLmVkdS9lbXBsb3llZXNlbGZzZXJ2aWNlL3N0cmF0ZWdpY2xlYXJuaW5nL2tsL2dhdGV3YXkuaHRtbCkKIFlvdSB3aWxsIG5lZWQgeW91ciBQZW5uS2V5IHRvIGFjY29tcGxpc2ggdGhpcy4gVGhlc2UgdHJhaW5pbmdzIGFyZSBtZWFudCB0byBlZHVjYXRlIGFuZCB0ZXN0IHlvdXIga25vd2xlZGdlIG9uIHRvcGljcyBzdWNoIGFzIGluZmVjdGlvbiBwcmV2ZW50aW9uLCBsYWJvcmF0b3J5IHNhZmV0eSwgcHJvdGVjdGluZyBwYXRpZW50IGluZm9ybWF0aW9uIChISVBBQSksIGV0Yy4gWW91IGFyZSB1bmFibGUgdG8gd29yayBpbmRlcGVuZGVudGx5IGluIHRoZSBsYWIgdW50aWwgdGhlc2UgYXJlIGNvbXBsZXRlLg=="><span class="gt_from_md">Complete your assigned KnowledgeLink Trainings: <a href="https://www.uphs.upenn.edu/employeeselfservice/strategiclearning/kl/gateway.html">https://www.uphs.upenn.edu/employeeselfservice/strategiclearning/kl/gateway.html</a>
+You will need your PennKey to accomplish this. These trainings are meant to educate and test your knowledge on topics such as infection prevention, laboratory safety, protecting patient information (HIPAA), etc. You are unable to work independently in the lab until these are complete.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Typically takes 2-3 days.</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #A73434; color: #FFFFFF;">4</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="R2FpbiBhY2Nlc3MgdG8gUGVubkJPWC4gUGVubkJPWCBpcyB3aGVyZSB3ZSBzdG9yZSBsYWJvcmF0b3J5IGRhdGEgYW5kIFNPUHMuIFlvdXIgcHJvamVjdCBtYW5hZ2VyIHdpbGwgYmUgYWJsZSB0byBncmFudCB5b3UgYWNjZXNzLg=="><span class="gt_from_md">Gain access to PennBOX. PennBOX is where we store laboratory data and SOPs. Your project manager will be able to grant you access.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Laura/Anne to grant access to applicable folders</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #990000; color: #FFFFFF;">5</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="R2FpbiBhY2Nlc3MgdG8gTGFiVmFudGFnZS4gTGFiVmFudGFnZSBpcyBvdXIgTElTIHN5c3RlbSBpbiB0aGUgbGFiOyB3ZSB1c2UgaXQgdG8gbGFiZWwgYW5kIGZpbGUgdmFyaW91cyBzcGVjaW1lbiB0eXBlcy4gSXQgaXMgaW1wZXJhdGl2ZSB0aGF0IExhYlZhbnRhZ2UgaXMgdXNlZCB3ZWxsLCBhcyBpdCBpcyBvdXIgd2F5IG9mIGZpbmRpbmcgYW55IG9uZSBvZiB0aGUgdGhvdXNhbmRzIG9mIHNhbXBsZXMgd2UgaGF2ZSBvbiBoYW5kIGluIG51bWVyb3VzIGZyZWV6ZXJzLiBZb3Ugd2lsbCBiZSBpbnRyb2R1Y2VkIGJ5IHdheSBvZiBlbWFpbCB0byBvdXIgUGVubi9MYWJWYW50YWdlIGxpYWlzb24gd2hvIHdpbGwgZ2l2ZSB5b3UgYWNjZXNzIGFuZCBhIGJyaWVmIHRyYWluaW5nLg=="><span class="gt_from_md">Gain access to LabVantage. LabVantage is our LIS system in the lab; we use it to label and file various specimen types. It is imperative that LabVantage is used well, as it is our way of finding any one of the thousands of samples we have on hand in numerous freezers. You will be introduced by way of email to our Penn/LabVantage liaison who will give you access and a brief training.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Laura to send introductory email on first day to LabVantage team to get access started and to schedule LabVantage training</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #730716; color: #FFFFFF;">6</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="TGFiIFdhbGstdGhyb3VnaC4gQSBsYWIgdGVjaCB3aWxsIHdhbGsgeW91IHRocm91Z2ggb3VyIGxhYiBzcGFjZSBhbmQgc2hvdyB5b3Ugd2hlcmUgb3VyIGVxdWlwbWVudCBhbmQgc3VwcGxpZXMgYXJlIGxvY2F0ZWQgYXMgd2VsbCBhcyB3aGVyZSB0aGUgZW1lcmdlbmN5IHNob3dlciBhbmQgZXlld2FzaCBzdGF0aW9ucyBhcmUuIFlvdSB3aWxsIGJlIGludHJvZHVjZWQgdG8gRUhSUyBsYWIgc2FmZXR5IHN0YW5kYXJkcyBhbmQgd2lsbCBiZSByZXF1aXJlZCB0byBzaWduIG91ciBFeHBvc3VyZSBDb250cm9sIFBsYW4u"><span class="gt_from_md">Lab Walk-through. A lab tech will walk you through our lab space and show you where our equipment and supplies are located as well as where the emergency shower and eyewash stations are. You will be introduced to EHRS lab safety standards and will be required to sign our Exposure Control Plan.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Will include reviews of ChemTracker and Lab Inventory.</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #4D0F2D; color: #FFFFFF;">7</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="SW50cm9kdWN0aW9uIHRvIHlvdXIgc3BhY2UuIFlvdSB3aWxsIGJlIGFzc2lnbmVkIGJvdGggYSBkZXNrIGVxdWlwcGVkIHdpdGggYSBjb21wdXRlciBhbmQgYmVuY2ggc3BhY2UuIFlvdXIgY29tcHV0ZXIgbG9naW4gc2hvdWxkIGJlIHlvdXIgUGVubktleS4="><span class="gt_from_md">Introduction to your space. You will be assigned both a desk equipped with a computer and bench space. Your computer login should be your PennKey.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">—</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #271744; color: #FFFFFF;">8</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="UHJvamVjdCBTcGVjaWZpYyBUcmFpbmluZ3MgcGVyIExhdXJhLCBBbm5lICYgQnJlbmRhbi4="><span class="gt_from_md">Project Specific Trainings per Laura, Anne &amp; Brendan.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Continually over the first two weeks.</td></tr>
+    <tr><td headers="Step" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">9</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="RllJIC0gSWYgeW91ciBwcm9qZWN0cyByZXF1aXJlIGNvbnRhY3Qgd2l0aCB0aGUgY2xpbmljYWwgbWljcm9iaW9sb2d5IGxhYiAoZS5nLiwgYmlvYmFua2luZyksIHlvdSB3aWxsIGFsc28gYmUgcmVxdWlyZWQgdG8gcHJvdmlkZSBMYXVyYSB3aXRoIHlvdXIgKGEpIEhJUEFBIHRyYWluaW5nIGNlcnRpZmljYXRlLCAoYikgaW5mZWN0aW9uIHByZXZlbnRpb24gY2VydGlmaWNhdGUsIGFuZCAoYyApIGJsb29kYm9ybmUgcGF0aG9nZW5zIGNlcnRpZmljYXRlLiBJZiBhcHBsaWNhYmxlIHRvIHlvdXIgcHJvamVjdCwgeW91IHdpbGwgYWxzbyBuZWVkIHRvIHByb3ZpZGUgTGF1cmEgd2l0aCB5b3VyIChkKSBiaW9zYWZldHkgY2FiaW5ldCBvcGVyYXRpb24gY2VydGlmaWNhdGUuIFByaW9yIHRvIGluaXRpYXRpbmcgYW55IHByb2plY3QgaW4gdGhlIGNsaW5pY2FsIG1pY3JvYmlvbG9neSBsYWIsIExhdXJhIG11c3QgYWxzbyBiZSBwcm92aWRlZCB3aXRoIChlKSB0aGUgcHJvamVjdC1zcGVjaWZpYyBJUkIgcHJvdG9jb2wgb3IgZXhlbXB0aW9uIGFuZCAoZikgYSBjb21wbGV0ZWQgIkFjcXVpc2l0aW9uIG9mIExhYm9yYXRvcnkgU3BlY2ltZW5zIGZvciBSZXNlYXJjaCBQcm90b2NvbHMiIGZvcm0uIFByb2plY3QgUElzIGNhbiBwcm92aWRlIHByb2plY3QgSVJCIGluZm9ybWF0aW9uLiBMYXVyYSBjYW4gcHJvdmlkZSBibGFuayBjb3BpZXMgb2YgdGhlIGxhdHRlciBmb3JtLg=="><span class="gt_from_md">FYI - If your projects require contact with the clinical microbiology lab (e.g., biobanking), you will also be required to provide Laura with your (a) HIPAA training certificate, (b) infection prevention certificate, and (c ) bloodborne pathogens certificate. If applicable to your project, you will also need to provide Laura with your (d) biosafety cabinet operation certificate. Prior to initiating any project in the clinical microbiology lab, Laura must also be provided with (e) the project-specific IRB protocol or exemption and (f) a completed “Acquisition of Laboratory Specimens for Research Protocols” form. Project PIs can provide project IRB information. Laura can provide blank copies of the latter form.</span></span></td>
+<td headers="Notes" class="gt_row gt_left">Continually per project needs.</td></tr>
+  </tbody>
+  
+</table>
+</div>
+</div>
+</div>
+<p><br></p>
+</section>
+<section id="additional-resources-for-coding" class="level3">
+<h3 data-anchor-id="additional-resources-for-coding">Additional Resources for Coding</h3>
+<p><a href="code_tools.html">motion lab coding tools</a></p>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/motionlab\.site");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Software licensed under the <a href="LICENSE">MIT License</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

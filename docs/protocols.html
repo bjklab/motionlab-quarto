@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Protocols – motion lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./M4_brand_favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4ff180abbc727e3e686d4dd0567c9620.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a0db26bd737cd394ea9f2e129377bf64.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4ff180abbc727e3e686d4dd0567c9620.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-72ae99c23efd10ba3e449bc5096a1427.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7c0c6bda7c4289e727d968e408816e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-72ae99c23efd10ba3e449bc5096a1427.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VSFKQ6K4MK"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VSFKQ6K4MK', { 'anonymize_ip': true});
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./M4_brand.svg" alt="" class="navbar-logo light-content">
+    <img src="./M4_brand.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">motion lab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./motion_team.html"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="./adverse_events.html">
+ <span class="dropdown-text">Adverse Events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/chalkboard-quarto/chalkboard.html">
+ <span class="dropdown-text">Chalkboard ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/orgs/microbiome-transmission-lab/repositories">
+ <span class="dropdown-text">Code Library ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./cstar.html">
+ <span class="dropdown-text">C-STAR Biorepository</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./facilities.html">
+ <span class="dropdown-text">Facilities &amp; Equipment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./onboarding.html">
+ <span class="dropdown-text">Lab Onboarding</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://lims.pmacs.upenn.edu/limsprod">
+ <span class="dropdown-text">LIMS Link ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lims_notes.html">
+ <span class="dropdown-text">LIMS Report Notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./discussion_topics.html">
+ <span class="dropdown-text">Meeting Agenda</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab_schedule.html">
+ <span class="dropdown-text">Meeting Schedule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.med.upenn.edu/microbiocode/">
+ <span class="dropdown-text">MicroBioCode ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./orders_and_inventory.html">
+ <span class="dropdown-text">Orders &amp; Inventory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://guides.library.upenn.edu/penn-oa-agreements">
+ <span class="dropdown-text">OA Agreements ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./protocols.html">
+ <span class="dropdown-text">Protocol Library</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/html-timer/timer.html">
+ <span class="dropdown-text">Timer ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./training.html">
+ <span class="dropdown-text">University Training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://app.powerbi.com/groups/me/apps/8a6eddfe-5642-4d29-92cb-ca44e5113b1b/reports/81a1caa8-2b3d-423c-8bec-6444e8e23e1e/ReportSection91bb230832559601938d?experience=power-bi">
+ <span class="dropdown-text">UPHS Dashboard ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/chalkboard-quarto/whiteboard.html">
+ <span class="dropdown-text">Whiteboard ↗</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="./projects.html">
+ <span class="dropdown-text">Descriptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dashboards.html">
+ <span class="dropdown-text">Dashboards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab_project_overview.html">
+ <span class="dropdown-text">Development</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./project_reports/facemdro_screening_report.html">
+ <span class="dropdown-text">FACE-MDRO</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-papers" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Papers</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-papers">    
+        <li>
+    <a class="dropdown-item" href="./journal_publications.html">
+ <span class="dropdown-text">Publications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./preprints.html">
+ <span class="dropdown-text">Pre-Prints</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./cstar.html"> 
+<span class="menu-text">C-STAR</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=6s0BAn0AAAAJ&amp;hl=en"> <i class="bi bi-google" role="img" aria-label="Google Scholar">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/microbiome-transmission-lab"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Protocols</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="download-protocols" class="level3">
+<h3 data-anchor-id="download-protocols">Download Protocols</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="uifccypiom" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+#uifccypiom table {
+  font-family: Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#uifccypiom thead, #uifccypiom tbody, #uifccypiom tfoot, #uifccypiom tr, #uifccypiom td, #uifccypiom th {
+  border-style: none;
+}
+
+#uifccypiom p {
+  margin: 0;
+  padding: 0;
+}
+
+#uifccypiom .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 3px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#uifccypiom .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#uifccypiom .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#uifccypiom .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#uifccypiom .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#uifccypiom .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uifccypiom .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#uifccypiom .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#uifccypiom .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#uifccypiom .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#uifccypiom .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#uifccypiom .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#uifccypiom .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#uifccypiom .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#uifccypiom .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  vertical-align: middle;
+}
+
+#uifccypiom .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#uifccypiom .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#uifccypiom .gt_row {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#uifccypiom .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 0px;
+  border-right-color: #FFFFFF;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uifccypiom .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#uifccypiom .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#uifccypiom .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#uifccypiom .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uifccypiom .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#uifccypiom .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#uifccypiom .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uifccypiom .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uifccypiom .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#uifccypiom .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uifccypiom .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#uifccypiom .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#uifccypiom .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#uifccypiom .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uifccypiom .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#uifccypiom .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#uifccypiom .gt_left {
+  text-align: left;
+}
+
+#uifccypiom .gt_center {
+  text-align: center;
+}
+
+#uifccypiom .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#uifccypiom .gt_font_normal {
+  font-weight: normal;
+}
+
+#uifccypiom .gt_font_bold {
+  font-weight: bold;
+}
+
+#uifccypiom .gt_font_italic {
+  font-style: italic;
+}
+
+#uifccypiom .gt_super {
+  font-size: 65%;
+}
+
+#uifccypiom .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#uifccypiom .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#uifccypiom .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#uifccypiom .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#uifccypiom .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#uifccypiom .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#uifccypiom .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#uifccypiom .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#uifccypiom div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+
+#uifccypiom tbody tr:last-child {
+  border-bottom: 2px solid #ffffff00;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="Folder">Folder</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="Protocol">Protocol</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #D3D3D3; color: #000000;">Data Management</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0ZpbGVfTmFtaW5nX0Zvcm11bGFfVGVtcGxhdGUuZG9jeF0ocHJvdG9jb2xzL2RhdGFfbWFuYWdlbWVudC9maWxlX25hbWluZ19mb3JtdWxhX3RlbXBsYXRlLmRvY3gp"><span class="gt_from_md"><a href="protocols/data_management/file_naming_formula_template.docx">File_Naming_Formula_Template.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #D3D3D3; color: #000000;">Data Management</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1Jlc2VhcmNoX0RhdGFfTGlmZWN5Y2xlX1RlbXBsYXRlLnBwdHhdKHByb3RvY29scy9kYXRhX21hbmFnZW1lbnQvcmVzZWFyY2hfZGF0YV9saWZlY3ljbGVfdGVtcGxhdGUucHB0eCk="><span class="gt_from_md"><a href="protocols/data_management/research_data_lifecycle_template.pptx">Research_Data_Lifecycle_Template.pptx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #BB7E7E; color: #FFFFFF;">Instrument Manuals</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W29oYXVzcEhtZXRlcm1hbnVhbC5wZGZdKHByb3RvY29scy9pbnN0cnVtZW50X21hbnVhbHMvb2hhdXNwaG1ldGVybWFudWFsLnBkZik="><span class="gt_from_md"><a href="protocols/instrument_manuals/ohausphmetermanual.pdf">ohauspHmetermanual.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #BB7E7E; color: #FFFFFF;">Instrument Manuals</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1BIQyBGcmVlemVyIE1ERiBNYWluIEJhdHRlcnkgUmVwbGFjZW1lbnQucGRmXShwcm90b2NvbHMvaW5zdHJ1bWVudF9tYW51YWxzL3BoY19mcmVlemVyX21kZl9tYWluX2JhdHRlcnlfcmVwbGFjZW1lbnQucGRmKQ=="><span class="gt_from_md"><a href="protocols/instrument_manuals/phc_freezer_mdf_main_battery_replacement.pdf">PHC Freezer MDF Main Battery Replacement.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #BB7E7E; color: #FFFFFF;">Instrument Manuals</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1F1YW50U3R1ZGlvIDUgVHJhaW5pbmcgMjAyMC5wZGZdKHByb3RvY29scy9pbnN0cnVtZW50X21hbnVhbHMvcXVhbnRzdHVkaW9fNV90cmFpbmluZ18yMDIwLnBkZik="><span class="gt_from_md"><a href="protocols/instrument_manuals/quantstudio_5_training_2020.pdf">QuantStudio 5 Training 2020.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #BB7E7E; color: #FFFFFF;">Instrument Manuals</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1F1YW50U3R1ZGlvIDUgVXNlciBNYW51YWwucGRmXShwcm90b2NvbHMvaW5zdHJ1bWVudF9tYW51YWxzL3F1YW50c3R1ZGlvXzVfdXNlcl9tYW51YWwucGRmKQ=="><span class="gt_from_md"><a href="protocols/instrument_manuals/quantstudio_5_user_manual.pdf">QuantStudio 5 User Manual.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #A42A2A; color: #FFFFFF;">LabVantage Help Files</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0luZkRpc2Vhc2VMYWJWYW50YWdlSGVscC5wZGZdKHByb3RvY29scy9sYWJ2YW50YWdlX2hlbHBfZmlsZXMvaW5mZGlzZWFzZWxhYnZhbnRhZ2VoZWxwLnBkZik="><span class="gt_from_md"><a href="protocols/labvantage_help_files/infdiseaselabvantagehelp.pdf">InfDiseaseLabVantageHelp.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #A42A2A; color: #FFFFFF;">LabVantage Help Files</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0luZkRpc2Vhc2VMYWJWYW50YWdlVmlld2VySGVscC5wZGZdKHByb3RvY29scy9sYWJ2YW50YWdlX2hlbHBfZmlsZXMvaW5mZGlzZWFzZWxhYnZhbnRhZ2V2aWV3ZXJoZWxwLnBkZik="><span class="gt_from_md"><a href="protocols/labvantage_help_files/infdiseaselabvantageviewerhelp.pdf">InfDiseaseLabVantageViewerHelp.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #A42A2A; color: #FFFFFF;">LabVantage Help Files</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W21WQUNTUHJvIExhYlZhbnRhZ2UgUHJvdG9jb2wucGRmXShwcm90b2NvbHMvbGFidmFudGFnZV9oZWxwX2ZpbGVzL212YWNzcHJvX2xhYnZhbnRhZ2VfcHJvdG9jb2wucGRmKQ=="><span class="gt_from_md"><a href="protocols/labvantage_help_files/mvacspro_labvantage_protocol.pdf">mVACSPro LabVantage Protocol.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #A42A2A; color: #FFFFFF;">LabVantage Help Files</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NhbXBsZXR5cGVMaXN0XzIwMjRNQVIxMi54bHN4XShwcm90b2NvbHMvbGFidmFudGFnZV9oZWxwX2ZpbGVzL3NhbXBsZXR5cGVsaXN0XzIwMjRtYXIxMi54bHN4KQ=="><span class="gt_from_md"><a href="protocols/labvantage_help_files/sampletypelist_2024mar12.xlsx">SampletypeList_2024MAR12.xlsx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #7A0612; color: #FFFFFF;">R Code</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W2NsZWFudXBfZXhjZWxfZm9yX3JlZGNhcC5SXShwcm90b2NvbHMvcl9jb2RlL2NsZWFudXBfZXhjZWxfZm9yX3JlZGNhcC5yKQ=="><span class="gt_from_md"><a href="protocols/r_code/cleanup_excel_for_redcap.r">cleanup_excel_for_redcap.R</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #7A0612; color: #FFFFFF;">R Code</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0lNUEFMQV9sb25ncmVhZF9zZXEuUl0ocHJvdG9jb2xzL3JfY29kZS9pbXBhbGFfbG9uZ3JlYWRfc2VxLnIp"><span class="gt_from_md"><a href="protocols/r_code/impala_longread_seq.r">IMPALA_longread_seq.R</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #7A0612; color: #FFFFFF;">R Code</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0lNUEFMQV9yZXNlcS5SXShwcm90b2NvbHMvcl9jb2RlL2ltcGFsYV9yZXNlcS5yKQ=="><span class="gt_from_md"><a href="protocols/r_code/impala_reseq.r">IMPALA_reseq.R</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #7A0612; color: #FFFFFF;">R Code</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W2ludGVncmF0ZV9jbGVhbnVwLlJdKHByb3RvY29scy9yX2NvZGUvaW50ZWdyYXRlX2NsZWFudXAucik="><span class="gt_from_md"><a href="protocols/r_code/integrate_cleanup.r">integrate_cleanup.R</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #3D1236; color: #FFFFFF;">Shipping</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01ldGFkYXRhIEZvcm0ueGxzeF0ocHJvdG9jb2xzL3NoaXBwaW5nL21ldGFkYXRhX2Zvcm0ueGxzeCk="><span class="gt_from_md"><a href="protocols/shipping/metadata_form.xlsx">Metadata Form.xlsx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #3D1236; color: #FFFFFF;">Shipping</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01pY3JvYmlvbWUgQ2VudGVyIFNlcXVlbmNlIENvcmUgU2FtcGxlIFJlY2VpcHQgRm9ybSBUZW1wbGF0ZS5kb2N4XShwcm90b2NvbHMvc2hpcHBpbmcvbWljcm9iaW9tZV9jZW50ZXJfc2VxdWVuY2VfY29yZV9zYW1wbGVfcmVjZWlwdF9mb3JtX3RlbXBsYXRlLmRvY3gp"><span class="gt_from_md"><a href="protocols/shipping/microbiome_center_sequence_core_sample_receipt_form_template.docx">Microbiome Center Sequence Core Sample Receipt Form Template.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #3D1236; color: #FFFFFF;">Shipping</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1ByZXAgZm9yIFNlcXVlbmNpbmcgYW5kIFNoaXBwaW5nIFByb3RvY29sLmRvY3hdKHByb3RvY29scy9zaGlwcGluZy9wcmVwX2Zvcl9zZXF1ZW5jaW5nX2FuZF9zaGlwcGluZ19wcm90b2NvbC5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/shipping/prep_for_sequencing_and_shipping_protocol.docx">Prep for Sequencing and Shipping Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #3D1236; color: #FFFFFF;">Shipping</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NoaXBwaW5nIFNPUCBmb3IgU2VxdWVuY2luZy5kb2N4XShwcm90b2NvbHMvc2hpcHBpbmcvc2hpcHBpbmdfc29wX2Zvcl9zZXF1ZW5jaW5nLmRvY3gp"><span class="gt_from_md"><a href="protocols/shipping/shipping_sop_for_sequencing.docx">Shipping SOP for Sequencing.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0FMQ0hFTVkgRUxJU0EgcmV2aXNlZCBwcm90b2NvbC5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL2FsY2hlbXlfZWxpc2FfcmV2aXNlZF9wcm90b2NvbC5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/alchemy_elisa_revised_protocol.docx">ALCHEMY ELISA revised protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0FSRVMgTGFiIFNhbml0YXRpb24gU3RhbmRhcmQgT3BlcmF0aW5nIFByb2NlZHVyZXMgKDEpLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvYXJlc19sYWJfc2FuaXRhdGlvbl9zdGFuZGFyZF9vcGVyYXRpbmdfcHJvY2VkdXJlc18oMSkuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/ares_lab_sanitation_standard_operating_procedures_(1).docx">ARES Lab Sanitation Standard Operating Procedures (1).docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0FSRVMgU09QIFRlbXBsYXRlLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvYXJlc19zb3BfdGVtcGxhdGUuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/ares_sop_template.docx">ARES SOP Template.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0JhY3RlcmlhbCBDb2xvbnkgUENSIFByb3RvY29sLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvYmFjdGVyaWFsX2NvbG9ueV9wY3JfcHJvdG9jb2wuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/bacterial_colony_pcr_protocol.docx">Bacterial Colony PCR Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0NSRSBCaW8tQmFua2luZyBMYWIgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9jcmVfYmlvLWJhbmtpbmdfbGFiX3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/cre_bio-banking_lab_protocol.docx">CRE Bio-Banking Lab Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0RFQ09OIFJOQSBFeHRyYWN0aW9uIFByb3RvY29sLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvZGVjb25fcm5hX2V4dHJhY3Rpb25fcHJvdG9jb2wuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/decon_rna_extraction_protocol.docx">DECON RNA Extraction Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0RFQ09OIFNBUlMtQ29WLTIgcVBDUiBMYWIgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9kZWNvbl9zYXJzLWNvdi0yX3FwY3JfbGFiX3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/decon_sars-cov-2_qpcr_lab_protocol.docx">DECON SARS-CoV-2 qPCR Lab Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0ROQSBFeHRyYWN0aW9uIFByb3RvY29sIHVzaW5nIFFJQWFtcCBETkEgTWljcm8ga2l0IDkuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9kbmFfZXh0cmFjdGlvbl9wcm90b2NvbF91c2luZ19xaWFhbXBfZG5hX21pY3JvX2tpdF85LmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/dna_extraction_protocol_using_qiaamp_dna_micro_kit_9.docx">DNA Extraction Protocol using QIAamp DNA Micro kit 9.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0ZlY2FsIEZpbHRyYXRlIEZsb3cgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9mZWNhbF9maWx0cmF0ZV9mbG93X3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/fecal_filtrate_flow_protocol.docx">Fecal Filtrate Flow Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0lDRU1BTiBMYWIgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9pY2VtYW5fbGFiX3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/iceman_lab_protocol.docx">ICEMAN Lab Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0lNUEFMQSBDUkUgUENSIFByb3RvY29sLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvaW1wYWxhX2NyZV9wY3JfcHJvdG9jb2wuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/impala_cre_pcr_protocol.docx">IMPALA CRE PCR Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0lNUEFMQSBFU0JMIFBDUiBQcm90b2NvbC5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL2ltcGFsYV9lc2JsX3Bjcl9wcm90b2NvbC5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/impala_esbl_pcr_protocol.docx">IMPALA ESBL PCR Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0lOVEVHUkFURSBMYWIgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9pbnRlZ3JhdGVfbGFiX3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/integrate_lab_protocol.docx">INTEGRATE Lab Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W0xhYiBQcm90b2NvbCBUZW1wbGF0ZS5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL2xhYl9wcm90b2NvbF90ZW1wbGF0ZS5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/lab_protocol_template.docx">Lab Protocol Template.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01BTERJIEZMRVhQUkVQIFNPUC5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL21hbGRpX2ZsZXhwcmVwX3NvcC5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/maldi_flexprep_sop.docx">MALDI FLEXPREP SOP.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01FUkxJTiBMYWIgU09QLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvbWVybGluX2xhYl9zb3AuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/merlin_lab_sop.docx">MERLIN Lab SOP.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01PVElPTiBMYWIgU2FuaXRhdGlvbiBTT1AuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9tb3Rpb25fbGFiX3Nhbml0YXRpb25fc29wLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/motion_lab_sanitation_sop.docx">MOTION Lab Sanitation SOP.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01PVElPTiBMYWIgU09QIFRFTVBMQVRFLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvbW90aW9uX2xhYl9zb3BfdGVtcGxhdGUuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/motion_lab_sop_template.docx">MOTION Lab SOP TEMPLATE.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W01TUEFDTUFOIFByb3RvY29sLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvbXNwYWNtYW5fcHJvdG9jb2wuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/mspacman_protocol.docx">MSPACMAN Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W21WQUNTICYgTUlNSUMgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9tdmFjc18mX21pbWljX3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/mvacs_&amp;_mimic_protocol.docx">mVACS &amp; MIMIC Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W21WQUNTICYgTUlNSUMgU09QLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvbXZhY3NfJl9taW1pY19zb3AuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/mvacs_&amp;_mimic_sop.docx">mVACS &amp; MIMIC SOP.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1BNVCBSVC1xUENSIFdob2xlIFZpcnVzIFByb3RvY29sIFYyLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvcG10X3J0LXFwY3Jfd2hvbGVfdmlydXNfcHJvdG9jb2xfdjIuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/pmt_rt-qpcr_whole_virus_protocol_v2.docx">PMT RT-qPCR Whole Virus Protocol V2.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1BzZXVkb21vbmFzIEROQSBFeHRyYWN0aW9uIFByb3RvY29sLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvcHNldWRvbW9uYXNfZG5hX2V4dHJhY3Rpb25fcHJvdG9jb2wuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/pseudomonas_dna_extraction_protocol.docx">Pseudomonas DNA Extraction Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1FTNSBUUkFJTklORyAyMDIwLnBkZl0ocHJvdG9jb2xzL3dldF9iZW5jaC9xczVfdHJhaW5pbmdfMjAyMC5wZGYp"><span class="gt_from_md"><a href="protocols/wet_bench/qs5_training_2020.pdf">QS5 TRAINING 2020.pdf</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NFTlNJVElUUkUgQXNzYXkgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9zZW5zaXRpdHJlX2Fzc2F5X3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/sensititre_assay_protocol.docx">SENSITITRE Assay Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NPVERESSBMYWIgUHJvdG9jb2wuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9zb3RkZGlfbGFiX3Byb3RvY29sLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/sotddi_lab_protocol.docx">SOTDDI Lab Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NQUkVBRCBTT1AgQSBmb3IgcHJvY2Vzc2luZyBvZiBTUFJFQUQgc2FtcGxlcy5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL3NwcmVhZF9zb3BfYV9mb3JfcHJvY2Vzc2luZ19vZl9zcHJlYWRfc2FtcGxlcy5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/spread_sop_a_for_processing_of_spread_samples.docx">SPREAD SOP A for processing of SPREAD samples.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NwdXR1bSBGQUNTIFByb3RvY29sLmRvY3hdKHByb3RvY29scy93ZXRfYmVuY2gvc3B1dHVtX2ZhY3NfcHJvdG9jb2wuZG9jeCk="><span class="gt_from_md"><a href="protocols/wet_bench/sputum_facs_protocol.docx">Sputum FACS Protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NwdXR1bS1kZXJpdmVkIGJhY3RlcmlvcGhhZ2UgZW51bWVyYXRpb24gdmlhIEZDTSBwcm90b2NvbC5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL3NwdXR1bS1kZXJpdmVkX2JhY3RlcmlvcGhhZ2VfZW51bWVyYXRpb25fdmlhX2ZjbV9wcm90b2NvbC5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/sputum-derived_bacteriophage_enumeration_via_fcm_protocol.docx">Sputum-derived bacteriophage enumeration via FCM protocol.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1NUb1AtQ0RJIExhYiBQcm9jZWR1cmUuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC9zdG9wLWNkaV9sYWJfcHJvY2VkdXJlLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/stop-cdi_lab_procedure.docx">SToP-CDI Lab Procedure.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1RyZWFzdXJlIFBpbG90IFByb3RvY29sIDQuOS4yNC5kb2N4XShwcm90b2NvbHMvd2V0X2JlbmNoL3RyZWFzdXJlX3BpbG90X3Byb3RvY29sXzQuOS4yNC5kb2N4KQ=="><span class="gt_from_md"><a href="protocols/wet_bench/treasure_pilot_protocol_4.9.24.docx">Treasure Pilot Protocol 4.9.24.docx</a></span></span></td></tr>
+    <tr><td headers="Folder" class="gt_row gt_center" style="background-color: #011F5B; color: #FFFFFF;">Wet Bench</td>
+<td headers="Protocol" class="gt_row gt_center"><span data-qmd-base64="W1RTQncyMCVnbHljZXJvbCBTT1AuZG9jeF0ocHJvdG9jb2xzL3dldF9iZW5jaC90c2J3MjBfZ2x5Y2Vyb2xfc29wLmRvY3gp"><span class="gt_from_md"><a href="protocols/wet_bench/tsbw20_glycerol_sop.docx">TSBw20%glycerol SOP.docx</a></span></span></td></tr>
+  </tbody>
+  
+</table>
+</div>
+</div>
+</div>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/motionlab\.site");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Software licensed under the <a href="LICENSE">MIT License</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

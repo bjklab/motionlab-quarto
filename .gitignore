@@ -40,9 +40,6 @@ vignettes/*.pdf
 .Renviron
 .env
 
-# pkgdown site
-docs/
-
 # translation temp files
 po/*~
 
@@ -56,6 +53,8 @@ src/*.dll
 
 # Quarto
 /.quarto/
-*_files/
+# knitr intermediates at the project root only (docs/ and data_cstar/ need their _files dirs)
+/*_files/
+/posts/*/*_files/
 
 **/*.quarto_ipynb

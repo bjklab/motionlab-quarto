@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Orders &amp; Inventory – motion lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./M4_brand_favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4ff180abbc727e3e686d4dd0567c9620.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-a0db26bd737cd394ea9f2e129377bf64.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-4ff180abbc727e3e686d4dd0567c9620.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-72ae99c23efd10ba3e449bc5096a1427.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7c0c6bda7c4289e727d968e408816e89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-72ae99c23efd10ba3e449bc5096a1427.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VSFKQ6K4MK"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-VSFKQ6K4MK', { 'anonymize_ip': true});
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="site_libs/react-18.2.0/react.min.js"></script>
+<script src="site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./M4_brand.svg" alt="" class="navbar-logo light-content">
+    <img src="./M4_brand.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">motion lab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./motion_team.html"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="./adverse_events.html">
+ <span class="dropdown-text">Adverse Events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/chalkboard-quarto/chalkboard.html">
+ <span class="dropdown-text">Chalkboard ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://github.com/orgs/microbiome-transmission-lab/repositories">
+ <span class="dropdown-text">Code Library ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./cstar.html">
+ <span class="dropdown-text">C-STAR Biorepository</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./facilities.html">
+ <span class="dropdown-text">Facilities &amp; Equipment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./onboarding.html">
+ <span class="dropdown-text">Lab Onboarding</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://lims.pmacs.upenn.edu/limsprod">
+ <span class="dropdown-text">LIMS Link ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lims_notes.html">
+ <span class="dropdown-text">LIMS Report Notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./discussion_topics.html">
+ <span class="dropdown-text">Meeting Agenda</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab_schedule.html">
+ <span class="dropdown-text">Meeting Schedule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.med.upenn.edu/microbiocode/">
+ <span class="dropdown-text">MicroBioCode ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./orders_and_inventory.html">
+ <span class="dropdown-text">Orders &amp; Inventory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://guides.library.upenn.edu/penn-oa-agreements">
+ <span class="dropdown-text">OA Agreements ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./protocols.html">
+ <span class="dropdown-text">Protocol Library</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/html-timer/timer.html">
+ <span class="dropdown-text">Timer ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./training.html">
+ <span class="dropdown-text">University Training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://app.powerbi.com/groups/me/apps/8a6eddfe-5642-4d29-92cb-ca44e5113b1b/reports/81a1caa8-2b3d-423c-8bec-6444e8e23e1e/ReportSection91bb230832559601938d?experience=power-bi">
+ <span class="dropdown-text">UPHS Dashboard ↗</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://bjklab.github.io/chalkboard-quarto/whiteboard.html">
+ <span class="dropdown-text">Whiteboard ↗</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-projects">    
+        <li>
+    <a class="dropdown-item" href="./projects.html">
+ <span class="dropdown-text">Descriptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./dashboards.html">
+ <span class="dropdown-text">Dashboards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab_project_overview.html">
+ <span class="dropdown-text">Development</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./project_reports/facemdro_screening_report.html">
+ <span class="dropdown-text">FACE-MDRO</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-papers" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Papers</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-papers">    
+        <li>
+    <a class="dropdown-item" href="./journal_publications.html">
+ <span class="dropdown-text">Publications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./preprints.html">
+ <span class="dropdown-text">Pre-Prints</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./cstar.html"> 
+<span class="menu-text">C-STAR</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=6s0BAn0AAAAJ&amp;hl=en"> <i class="bi bi-google" role="img" aria-label="Google Scholar">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/microbiome-transmission-lab"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Orders &amp; Inventory</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="orders" class="level3">
+<h3 data-anchor-id="orders">Orders</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="jedqnyhwjd" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+#jedqnyhwjd table {
+  font-family: Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#jedqnyhwjd thead, #jedqnyhwjd tbody, #jedqnyhwjd tfoot, #jedqnyhwjd tr, #jedqnyhwjd td, #jedqnyhwjd th {
+  border-style: none;
+}
+
+#jedqnyhwjd p {
+  margin: 0;
+  padding: 0;
+}
+
+#jedqnyhwjd .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 3px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#jedqnyhwjd .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#jedqnyhwjd .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#jedqnyhwjd .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#jedqnyhwjd .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#jedqnyhwjd .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#jedqnyhwjd .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#jedqnyhwjd .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#jedqnyhwjd .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#jedqnyhwjd .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#jedqnyhwjd .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  vertical-align: middle;
+}
+
+#jedqnyhwjd .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#jedqnyhwjd .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#jedqnyhwjd .gt_row {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#jedqnyhwjd .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 0px;
+  border-right-color: #FFFFFF;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jedqnyhwjd .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#jedqnyhwjd .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#jedqnyhwjd .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#jedqnyhwjd .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jedqnyhwjd .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#jedqnyhwjd .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jedqnyhwjd .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#jedqnyhwjd .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jedqnyhwjd .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#jedqnyhwjd .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#jedqnyhwjd .gt_left {
+  text-align: left;
+}
+
+#jedqnyhwjd .gt_center {
+  text-align: center;
+}
+
+#jedqnyhwjd .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#jedqnyhwjd .gt_font_normal {
+  font-weight: normal;
+}
+
+#jedqnyhwjd .gt_font_bold {
+  font-weight: bold;
+}
+
+#jedqnyhwjd .gt_font_italic {
+  font-style: italic;
+}
+
+#jedqnyhwjd .gt_super {
+  font-size: 65%;
+}
+
+#jedqnyhwjd .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#jedqnyhwjd .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#jedqnyhwjd .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#jedqnyhwjd .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#jedqnyhwjd .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#jedqnyhwjd .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#jedqnyhwjd .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#jedqnyhwjd .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#jedqnyhwjd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+
+#jedqnyhwjd tbody tr:last-child {
+  border-bottom: 2px solid #ffffff00;
+}
+</style>
+<div id="jedqnyhwjd" class="reactable html-widget" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="jedqnyhwjd">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"study":["SPREAD","SPREAD","SPREAD","REBEL","REBEL","mVACS","mVACS","mVACS","SPREAD","STOPCDI Supp.","STOPCDI Supp.","SPREAD","REBEL","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","SPREAD","SPREAD","FACE-MDRO","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","NEXUS","SPREAD","FACE-MDRO","MSPACMAN","NEXUS","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","SPREAD","SPREAD","FACE-MDRO","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","NEXUS","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","mVACS","NEXUS","NEXUS","FACE-MDRO","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","MSPACMAN","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","mVACS","mVACS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","MSPACMAN","FACE-MDRO","Ebb's SOMD","Ebb's SOMD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","NEXUS","mVACS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","FACE-MDRO","MSPACMAN","MSPACMAN","MSPACMAN","NEXUS","NEXUS","MSPACMAN","MSPACMAN","mVACS","mVACS","NEXUS","NEXUS","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","SPREAD","NEXUS","SPREAD","NEXUS","SPREAD","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","SPREAD","mVACS","MSPACMAN","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","mVACS","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","SPREAD","SPREAD","SPREAD","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","mVACS","mVACS","FACE-MDRO","FACE-MDRO","FACE-MDRO","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","MSPACMAN","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","INTEGRATE","MSPACMAN","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","INTEGRATE","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"order_date":["2026-10-19","2026-10-19","2026-10-19","2026-10-09","2026-10-09","2026-10-09","2026-10-09","2026-10-05","2026-10-01","2026-09-30","2026-09-30","2026-09-25","2026-09-24","2026-09-16","2026-09-14","2026-09-14","2026-09-14","2026-09-14","2026-09-14","2026-09-02","2026-09-02","2026-08-12","2026-08-12","2026-08-12","2026-07-10","2026-07-06","2026-07-06","2026-07-06","2026-07-06","2026-07-06","2026-07-06","2026-06-30","2026-06-30","2026-06-30","2026-06-23","2026-05-29","2026-05-29","2026-05-29","2026-05-22","2026-04-10","2026-04-10","2026-04-10","2026-04-08","2026-04-08","2026-04-08","2026-04-07","2026-04-07","2026-04-07","2026-04-07","2026-04-07","2026-04-07","2026-04-02","2026-04-02","2026-04-02","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-16","2026-03-16","2026-03-16","2026-03-16","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-02-17","2026-02-17","2026-02-17","2026-02-17","2026-02-17","2026-02-17","2026-02-11","2026-02-11","2026-02-11","2026-02-11","2026-01-23","2026-01-23","2026-01-23","2026-01-23","2026-01-23","2026-01-20","2026-01-20","2026-01-20","2026-01-20","2026-01-12","2026-01-12","2026-01-12","2026-01-12","2026-01-12","2025-12-16","2025-12-16","2025-12-16","2025-12-16","2025-12-16","2025-12-11","2025-12-05","2025-11-20","2025-11-17","2025-11-17","2025-11-17","2025-11-17","2025-11-17","2025-11-17","2025-11-14","2025-11-14","2025-11-12","2025-11-11","2025-11-11","2025-11-03","2025-11-03","2025-11-03","2025-11-03","2025-10-29","2025-10-29","2025-10-29","2025-10-29","2025-10-29","2025-10-29","2025-10-28","2025-10-28","2025-10-28","2025-10-28","2025-10-28","2025-10-28","2025-10-15","2025-10-14","2025-10-14","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-09-22","2025-09-22","2025-09-16","2025-09-15","2025-09-15","2025-09-15","2025-09-15","2025-09-15","2025-09-15","2025-09-12","2025-09-11","2025-09-11","2025-09-11","2025-09-11","2025-09-11","2025-09-11","2025-08-28","2025-08-28","2025-08-28","2025-08-28","2025-08-19","2025-08-15","2025-08-11","2025-08-11","2025-08-11","2025-08-11","2025-08-06","2025-08-06","2025-08-05","2025-08-05","2025-08-05","2025-08-05","2025-08-05","2025-08-05","2025-07-11","2025-07-10","2025-07-09","2025-07-09","2025-06-25","2025-06-25","2025-06-13","2025-06-13","2025-06-11","2025-06-11","2025-05-16","2025-05-16","2025-05-13","2025-05-13","2025-05-13","2025-05-13","2025-05-13","2025-05-09","2025-05-09","2025-05-09","2025-05-08","2025-05-08","2025-05-07","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-01","2025-05-01","2025-04-28","2025-04-28","2025-04-28","2025-04-28","2025-04-28","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-09","2025-04-09","2025-04-09","2025-04-04","2025-04-04","2025-04-04","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-26","2025-03-26","2025-03-26","2025-03-20","2025-03-20","2025-03-20","2025-03-20","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-04","2025-03-04","2025-03-04","2025-02-27","2025-02-27","2025-02-27","2025-02-27","2025-02-20","2025-02-20","2025-02-20","2025-02-17","2025-02-17","2025-02-17","2025-02-17","2025-02-17","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-01-28","2025-01-28","2025-01-28","2025-01-13","2025-01-13","2025-01-13","2025-01-08","2025-01-08","2025-01-08","2025-01-08","2024-11-15","2024-11-14","2024-11-14","2024-11-14","2024-11-14","2024-10-21","2024-10-21","2024-10-21","2024-09-04","2024-08-23","2024-05-24","2024-04-24","2024-04-24","2024-04-24","2024-04-23","2024-04-23","2024-03-14","2024-03-14","2024-03-14","2024-03-14","2024-03-14","2024-02-01","2024-01-22","2024-01-22","2024-01-22","2024-01-22","2024-01-16","2024-01-16","2024-01-16","2024-01-16","2024-01-16",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"product":["Blood Agar (TSA with Sheep Blood), 10 x 100mm Spacesaver plate, 100/Pk, R01202","Fisherbrand Cryo/Freezer Box, 81 cell dividers, 5x5x2 in, fiberboard, 03395464","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","Fisherbrand™ Cryo/Freezer Boxes, 81-Cell Divider","Fisherbrand™ Cryo/Freezer Boxes, 100-Cell Divider","Fisherbrand™ Cryo/Freezer Boxes, 81-Cell Divider","Fisherbrand™ Cryo/Freezer Boxes, 100-Cell Divider","New Pig Water Absorbent Mat Pad","Staphylococcus aureus subsp. aureus ATCC 29213, Lyfo-Disk, 6/Pk, 0365L","Corning Tryptic Soy Broth, sterile-filtered, liquid, 1 L, 46-060-CM","Glycerol, >-99.5%, C3H8O3, CAS Number-56-81-5, glyceritol, glycerin, glycerol, glycerine, 1,2,3-propanetriol, 1,2,3-trihydroxypropane, glycyl alcohol, osmoglyn, propanetriol, trihydroxypropane, 250mL, 635685, 182 deg.C (20mmHg), CHEBI:17754","MCFARLAND STD 0.5 POLYMER","PHC VIP® ECO Natural Refrigerant 25.7 Cu. Ft. w/ compatible drawers","QUOTE: Q-162689 QUOTE EXPIRATION DATE: 10/16/2026 CONTRACT TERM: 12 Months Part #: 423990 Item: ETEST DOXYCYCLINE DC M100 US QTY: 2 Price: $369.62 Total: $739.24","12x75mm Tube, 5mL, round bottom, polystyrene, sterile, 1000/case, 55.476.013","Whirl-Pak Stand-Up Sample Bags, 23x15 cm, 710 mL, B01401","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile This item is not returnable., 1050026","BD BBL/Difco Skim Milk, Dehydrated, 500g, Media Additive, 232100","Fisherbrand Pre-Filled Bead Mill Tube, 2mL, 0.5mm Glass, RNase/DNase free, 15340152","Mueller Hinton Agar, 15 x 150mm plate, 40/Pk, Thermo Scientific, R04052","Sodium Chloride, 0.85% (w/v) Solution, Normal Saline, Spectrum Chemical, Quantity: 1 L, CAS: 7647-14-5, 7732-18-5, Percent Purity: 0.85% /- 0.005%, S-286-1LT","Copan inoculating loops/needles, 10microL, sterile, 1000/case, CST-S10","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable, Volume: 1uL, Length Handle: 199mm, Light Green, Calibrated: Yes, Description: 1uL Flexible Inoculating Loop, Disposable: Yes, Includes: Evans blue dye","AddipakRTM Respiratory Therapy Solution Sodium Chloride, Preservative Free 0.9% Solution Unit Dose Vial 5 mL, 100/Box","Fisherbrand Pre-Filled Bead Mill Tube, 2mL, 0.5mm Glass, RNase/DNase free, 15340152","Brown Paper Towels Muti-fold, 4000/case","Fisherbrand Dual Tested Autoclave Biohazard Bags, Dimensions: 35 x 25 in., Capacity: 13 to 16 gal., Red This item is not returnable., 14828246","Brown Paper Towels Muti-fold, 4000/case","Fisherbrand Dual Tested Autoclave Biohazard Bags, Dimensions: 35 x 25 in., Capacity: 13 to 16 gal., Red This item is not returnable., 14828246","Brown Paper Towels Muti-fold, 4000/case","Fisherbrand Dual Tested Autoclave Biohazard Bags, Dimensions: 35 x 25 in., Capacity: 13 to 16 gal., Red This item is not returnable., 14828246","Pipet Calibration from Gateway Scientific","Pipet Calibration from Gateway Scientific","Pipet Calibration from Gateway Scientific","Fisherbrand Disposable Inoculating Loops and Needles, 1uL, Blue, 250/Cs.","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes; specimen collection swab; 100mm; Tip Type: Regular flocked; Applicator Material: Plastic; sterile swabs in a dry tube; Permit easy, rapid elution This item is not returnable., 10/CS 519C","Copan Disposable Inoculating Loops, 1uL, Flexible, 1000/Case","Copan inoculating loops and needles, disposable sterile plastic, 10microL, flexible, ultra smooth for streaking; zip-lock resealable tamper-proof bags; injection molded; Evans Blue Dye Method calibrated; certificate included; 1000/case This","BD BBL/Difco Media Additives/Ingredients/Reagents: Skim Milk, 500g, dehydrated. For preparing microbiological culture media. Differentiates organisms by coagulation and proteolysis of casein. Store <30 deg.C. Shelf life: 1825 days. This ite","Nitrile examination gloves, powder free, medium, blue, 100/pk, 1000/cs","Nitrile examination gloves, powder free, medium, blue, 100/pk, 1000/cs","Nitrile examination gloves, powder free, medium, blue, 100/pk, 1000/cs","ARES-3 Freezer Repair (labor, travel and fuel surcharges)","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","ARES-3 Freezer Repair (labor, travel and fuel surcharges)","CritiCore Protective Wear Reusable Barrier Lab Coats with Static Management, Size: Large, Closure Type: Snaps, Cuff Style: Knit, Disposable: Reusable, Gender: Unisex, No. of Pockets: 3, Resistance: Static, Collar Type: Lapel, Latex Free: Ye","CritiCore Protective Wear reusable barrier lab coat, unisex, size X-Large; 99% polyester/1% carbon; splash resistant polyester with carbon fiber stripes; fluid-resistant front/sleeves/back; snap front; 3 pockets; knit cuffs with carbon, 1/E","CritiCore Protective Wear Reusable Barrier Lab Coats with Static Management, Size: Large, Closure Type: Snaps, Cuff Style: Knit, Disposable: Reusable, Gender: Unisex, No. of Pockets: 3, Resistance: Static, Collar Type: Lapel, Latex Free: Ye","CritiCore Protective Wear reusable barrier lab coat, unisex, size X-Large; 99% polyester/1% carbon; splash resistant polyester with carbon fiber stripes; fluid-resistant front/sleeves/back; snap front; 3 pockets; knit cuffs with carbon, 1/E","CritiCore Protective Wear Reusable Barrier Lab Coats with Static Management, Size: Large, Closure Type: Snaps, Cuff Style: Knit, Disposable: Reusable, Gender: Unisex, No. of Pockets: 3, Resistance: Static, Collar Type: Lapel, Latex Free: Ye","CritiCore Protective Wear reusable barrier lab coat, unisex, size X-Large; 99% polyester/1% carbon; splash resistant polyester with carbon fiber stripes; fluid-resistant front/sleeves/back; snap front; 3 pockets; knit cuffs with carbon, 1/E","LABEL B33 SERIES CLEANLIFT WHT 1X1IN RL1","LABEL B33 SERIES CLEANLIFT WHT 1X1IN RL1","LABEL B33 SERIES CLEANLIFT WHT 1X1IN RL1","OHAUS Starter Water Analysis Meter Replacement Electrodes, Model: Model ST210, Connector Types: BNC, Length: 120 mm, Measurement Ranges: pH 0 to 14, Diameter Body: 0.47 in., Diameter Body: 12 mm, Filling Solution Type: 3 mol/L KCl gel, For","Orion Standard All-in-One pH Buffer Kit, 3 buffers, storage solution, bottle","Fisherbrand Safety-Labeled Wash Bottle, 500 mL (17 oz), Deionized Water label; wide mouth 53 mm; translucent LDPE, polypropylene closure; easy-to-read printed DOT/NFPA codes, CAS number; OSHA 29 CFR 1910.1200, 6/PK FB0340923M","OHAUS Reference electrolyte for pH electrodes (3M KCl solution saturated AgCl), 30ml","Fisherbrand Polypropylene Disposable Beakers, 15 mL; disposable, autoclavable; graduated in mL and oz., 5 mL increments; includes spout with special dripless lip; flat base. Resistant to strong acids, organic solvents., 100/PK FB012918","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","Falcon Bacteriological Petri Dishes with lid, 100x15mm, sterile","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Fisherbrand Pre-Filled Bead Mill Tube, 2mL, 0.5mm Glass, RNase/DNase free","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Cole-Parmer Sharpie SAN-13601 Industrial marker with fine tip, black, 12-pack","FB LP 10UL RIG YL 25BG 1000/CS","FB LP 1UL BLU RIG IWP 250/CS","Thermo Scientific Blood Agar (TSA with 5% Sheep Blood), 10 x 100mm Spacesaver plate, 100/Pk, casein soya bean digest agar, defibrinated sheep blood, suitable for aerobic and anaerobic bacteria, fill volume 18.5mL, BAM reference, 100/PK R012","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable, Volume: 1uL, Length Handle: 199mm, Light Green, Calibrated: Yes, Description: 1uL Flexible Inoculating Loop, Disposable: Yes, Includes: Evans blue dye","Copan inoculating loops and needles, disposable sterile plastic, 10microL, flexible, ultra smooth for streaking; zip-lock resealable tamper-proof bags; injection molded; Evans Blue Dye Method calibrated; certificate included; 1000/case, 100","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","StaphaurexRTM","Corning PYREX #1395-2L, 2000ml Round Media Storage Bottle, with GL45 Screw Cap (Pack of 2)","Cricut StandardGrip Machine Mats 12in x 12in, Reusable Cutting Mats for Crafts with Protective Film, Use with Cardstock, Iron On, Vinyl and More, Compatible with Cricut Explore & Maker (3 Count)","CiDehol 70 Isopropyl Alcohol Solution, 0.47 L, 70 percent IPA, Decon","PREempt Plus RTU Disinfectant Wipes, Meltblown polypropylene wipes with Accelerated Hydrogen Peroxide 6\" x 7\" (15.2 x 17.8cm) 160 each","CiDehol 70 Isopropyl Alcohol Solution, 0.47 L, 70 percent IPA, Decon","PREempt Plus RTU Disinfectant Wipes, Meltblown polypropylene wipes with Accelerated Hydrogen Peroxide 6\" x 7\" (15.2 x 17.8cm) 160 each","CiDehol 70 Isopropyl Alcohol Solution, 0.47 L, 70 percent IPA, Decon","PREempt Plus RTU Disinfectant Wipes, Meltblown polypropylene wipes with Accelerated Hydrogen Peroxide 6\" x 7\" (15.2 x 17.8cm) 160 each","Corning PYREX #1395-2L, 2000ml Round Media Storage Bottle, with GL45 Screw Cap (Pack of 2)","Falcon Bacteriological Petri Dishes, 100x15mm, polystyrene, sterile, 500/Cs.","Fisherbrand Cryogenic Storage Vials, external or internal thread, sterile","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","LB BROTH(MILLER) 500ML","GLOVES EXAMINATION NITRILE BLUE S BX100","Fisherbrand Autoclavable HD Biohazard Waste Bags, PE, 14x19 in, 1.5 mil","Fisherbrand Autoclavable HD Biohazard Waste Bags, PE, 12x8 in, 1.5 mil","Fisherbrand Autoclavable HD Biohazard Waste Bags, PE, 14x19 in, 1.5 mil","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SPECTRA VRE 10/pk","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SPECTRA VRE 10/pk","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SPECTRA VRE 10/pk","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","Gibco PBS, pH 7.4, 1000 mL, no calcium, no magnesium, no phenol\rred","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","Lead Acid Battery (PMT Freezer replacement)","Wells Lamont FlexTech Hi-Vis Synthetic Knit Palm Coated Gloves, Size: Medium, For Use With: Cold Temperatures, Temperature Min: -70 deg.F, Temperature Min.: -56.67 deg.C, Coating Material: Latex, Cut Resistance Rating: ANSI A1, Latex Free:","Fisherbrand Cryo/Freezer Boxes, Dimensions: 5 x 5 x 2 in. (12.7 x 12.7 x 5.1 cm), Includes: 100 cell dividers, bottom drain holes, tight lid, Fiberboard, White, 100/CS 03395465","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","REAGENT RESERVOIR 5 ML POLYSTYRENE STERILE INDIVIDUALLY WRAPPED","Corning Clear Polystyrene 96-Well Microplates, 3370; 7200656 - FISH","Globe Scientific Locking Microcentrifuge Tubes, Max. Force: 30,000 x g, Volume: 2.0 mL, Autoclavable: Yes, Natural, Graduated: Yes, Polypropylene, Non-sterile, Cap Style: Snap cap with flat top, Certifications/Compliance: Rnase, Dnase, Huma","MacConkey agar","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Valves: Lopez Valve for Nasogastric, Gastrostomy and J Tubes","BLEACH GERMICIDAL 121OZ","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","PBS, pH 7.4, 1 x 1000 mL, Bottle, 1000ml","LB BROTH(MILLER) 500ML","Corning Sterile Spatulas, small spoon","2mL screw cap micro tube, skirted bottom","6\" x 9\" x 2 mil Clear Plastic Zip Top Specimen Bag with Paperwork Pouch (Case of 1,000)","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","\nThermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL,","\nFisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Laser Cryo-Tags 1.50 x 0.75\" Yellow, 1,200/pac","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Covidien Monoject Rigid Pack 60mL Syringes without Needles, Termination: Luer-lock","SW Sustainability Solutions TrueForm TF-95RB 4.7 mil Sustainable Nitrile Gloves, Size: Small, AQL: 1.5, Accelerator Free: No, Applications: Healthcare, Disposable: Single-use, Exterior Finish: Fingertip Textured, Finger Thickness: 4.7 mil","BD 60cc syringes","AST-N808 TEST KIT 20 CARDS","AST-XN32 TEST KIT 20 CARDS","TrelaCo 20 Pcs Thermometer for Adults Digital Oral Thermometer ","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate","Thermo Scientific Spectra VRE Medium","Therapak EPS (Expanded Polystyrene) Insulated Shippers, 8/CS 56519  ","PREGNANCY DIP STICK URINE BX30  ","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","PBS, pH 7.4, 1 x 1000 mL, Bottle, 1000ml ","LB Broth (miller) 500 mL","Brown Paper Towels Muti-fold, 4000/case","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","Fisherbrand Colored Labeling Tape, Rainbow Pack, Width: 0.75 in. (19mm); Rainbow case of 16 tapes, Quantity: 16 Case, Includes: 2 Blue, 2 pink, 2 green, 2 red, 2 yellow, 2 orange, 4 white, Dimensions: 13 m x 19 mm, Multi-colored, Multi, Siz","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL,","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","GasPak EZ Gas Generating System","Absorbant Underpads","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Ice Scraper (for freezer)","PreEmpt Plus Disinfectant Wipes","Decon CiDehol 70 isopropyl alcohol case of 12","Germicidal Bleach","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","VITEK MS-DS (slides)","VITEK MS-CHCA (matrix)","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes, Specimen Collection Swab, 100mm, Tip Type: Regular flocked, Applicator Material: Plastic, Recommended Applications: Healthcare, Sterile, 100/PK 519C","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","Gibco PBS, pH 7.4, 1000 mL, Quantity: 1000 mL, Form: Liquid, Solution Type: Phosphate Buffered Saline, Additive: No Calcium, No Magnesium, Classification: Animal Origin-Free, 1/EA 10010031","Fisherbrand Disposable Graduated Transfer Pipettes, Bulb Draw: 3.4 mL, Sterile","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","Blood Agar (TSA with Sheep Blood), 10 x 100mm Spacesaver plate, 100/Pk, R01202","LB Broth (miller) 500 mL","REAGENT RESERVOIR 5 ML POLYSTYRENE STERILE INDIVIDUALLY WRAPPED","Gibco PBS, pH 7.4, 1000 mL, Quantity: 1000 mL, Form: Liquid, Solution Type: Phosphate Buffered Saline, Additive: No Calcium, No Magnesium, Classification: Animal Origin-Free, 1/EA 10010031","BLEACH GERMICIDAL 121OZ","Reagent Reservoir 5mL, White, Polystyrene, Sterile, Individually Wrapped, 50 Per Pack","TipOne 100 uL Profile Point filter tip in racks, sterile, 10 racks of 96 tips","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","MacConkey agar","GLOVES EXAMINATION NITRILE BLUE M BX100","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Copan Diagnostics 1uL loops, disposable","Gibco PBS, pH 7.4, 6 x 1000 mL","LB Broth (miller) 500 mL","SA CHROMagar","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","Whirl-Pak Stand-Up Sample Bags, Capacity: 710 mL, Dimensions: 23 x 15 cm (9 x 6 in.), Thickness: 3 mil, Autoclavable: Not Autoclavable, Closure Type: Tape and Round Wire, Disposable: Single-use, Length: 9 in., Length: 23 cm, Width: 6 in., W","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","BD BBL/Difco Media Additives/Ingredients/Reagents: Skim Milk, Certifications/Compliance: OSHA, HCS, Format: Dehydrated, For Use With: Preparing microbiological culture media, Packaging: Bottle, Quantity: 500g, Shelf Life: 1825 Days, Storage","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable, Volume: 10uL, Length Handle: 201mm, Light Blue, Calibrated: Yes, Description: 10uL Flexible Inoculating Loop, Disposable: Yes, Includes: Evans blue dy","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","wootile Dry Ice Shipping Stickers, 250 pcs UN1845 Hazard Class 9 Labels. Perforated. Adhesive.","OVERPACK SYSTEM CATEGORY A B","8x8 freezer box partitions","TrelaCo 20 pcs thermometer for adults, digital, oral","Germaine Lab AimStrip Pregnancy Test, Urine dipstick","female-female Luer lock adapters","Therapak EPS insulated shippers","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","2mL fill DNA/RNA SHIELD COLLECTION TUBE w/ SWAB (50 PK) 50 package","BD Liquid Amies Elution Swab (Eswab)","Copan Diagnostics FecalSwab Tube, Cap Lid Type: Screw, Closure Color: Orange, Description: Screw-cap tube, For Use With: collection, transportation of fecal samples, Includes: 2mL Cary-Blair medium and regular size Nylon flocked swab, 50/PK 4C024S","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","Transfer pipettes","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Corning PYREX #1395-2L, 2000ml Round Media Storage Bottle, with GL45 Screw Cap (Pack of 2)","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SYRINGE LUER-LOCK TIP STERILE 12ML CS480, case of 480","BD Liquid Amies Elution Swab (Eswab) Collection/Transport System, Includes: Includes Polypropylene screw-cap tube with 1mL of liquid Amies medium with a white cap, one regular swab with flocked Nylon Fiber tip, Swab Configuration: Regular flocked, 10/CS","DNA/RNA SHIELD COLLECTION TUBE w/ SWAB (50 PK) 50 package","Copan Diagnostics FecalSwab Tube, Cap Lid Type: Screw, Closure Color: Orange, Description: Screw-cap tube, For Use With: collection, transportation of fecal samples, Includes: 2mL Cary-Blair medium and regular size Nylon flocked swab, 50/PK 4C024S","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","BD GasPak EZ Gas Generating Sachets","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Thermo Scientific Nunc Conical Sterile Polypropylene Centrifuge Tubes, 50mL, bulk, 500/case","General Purpose Syringe Monoject™ 12 mL Luer Lock Tip Without Safety, 100ct","TipOne 1000 uL filter tip refill starter pack. Includes one box with ten racks of filter tips and one box of ten filter tip refill cassettes (total 1920 tips). Sterile.","PDI Sani-Cloth Bleach Wipes","BD GasPak EZ Gas Generating Sachets","Thermo Scientific Blood Agar","Bel-Art Scienceware Benchtop Biohazard Bags","Fisherbrand Variable Speed Mini Vortex Mixer","Basix Polystyrene Serological Pipets, Volume: 50 mL, Purple, Graduations: 5/10, Sterile, Graduated: Yes, Plastic/Paper, 100/CS 14955236","Whirl-Pak Stand-Up Sample Bags, Capacity: 710 mL, Dimensions: 23 x 15 cm (9 x 6 in.), Thickness: 3 mil, Autoclavable: Not Autoclavable, Closure Type: Tape and Round Wire, Disposable: Single-use, Length: 9 in., Length: 23 cm, Width: 6 in., W","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Thread Style: External, Closure Material: HDPE, Capacity: 2mL, Autoclavable: No, Polypropylene, Sterile, Closure: Screw, Diameter Outer: 0.53 in., 13.5mm, 10/CS 1050026","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Heathrow Scientific Weigh Boat, Size: Large, Diameter: 14 cm, Autoclavable: Not Autoclavable, Bottom Shape: Flat, Capacity: 280 mL, Disposable: Single-use, Shape: Square, Capacity: 9.5 oz., Diameter: 5.5 in., Height: 0.87 in., Temperature R","6\" x 9\" x 2 mil Clear Plastic Zip Top Specimen Bag with Paperwork Pouch (Case of 1,000)","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes, Specimen Collection Swab, 100mm, Tip Type: Regular flocked, Applicator Material: Plastic, Recommended Applications: Healthcare, Sterile, 10/CS 519C","Gibco LB Broth (1X), Quantity: 500 mL, Target Organism Class: Coliforms, Content And Storage: . 500 mL LB Broth (1X) Store at room temperature., Format: Bottle, Media Type: LB Broth (Lennox), Preparation Method: Ready-to-Use, Shipping Condi","DNA/RNA SHIELD COLLECTION TUBE w/ SWAB (50 PK) 50 package","Corning Sterile Spatulas, Small Spoon, Length:, 3004; 1424596 - FISH","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL,","Cetrimide Select Agar, for Pseudomonas, USP 10 package","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","INOCULATING NEEDLE/LOOPS 1UL FLEXIBLE STERILE BLUE","Disposable Cell Spreaders, Sterile, 10/Bag 500/Case","Thermo Scientific Spectra VRE Medium","Gibco PBS, pH 7.4, Quantity: 6 x 1000mL","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Banana Broth 10mL (Hardy Diagnostics)","LB Broth (Miller), 500mL","Blood Agar,5% Sheep Blood 100/PK","\nFisherbrand Cryo/Freezer Boxes, Dimensions: 5 x 5 x 2 in. (12.7 x 12.7 x 5.1 cm), Includes: 81 cell dividers, bottom drain holes, tight lid, Fiberboard, White, 100/CS 03395464","\nThermo Scientific Fiberboard Box Dividers for Ultra-Low Temperature and Cryogenic Freezers, holds 12mm vials, 0.44 x 0.44 in. (1.1 x 1.1cm) 10 x 10 grid, Holds: 100 Vials, 12/PK 5958","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes, Specimen Collection Swab, 100mm, Tip Type: Regular flocked, Applicator Material: Plastic, Recommended Applications: Healthcare, Sterile, 10/CS 519C","LABEL ADRS 1X2.625 30 SH","UltraCruz Petri Dish, Sterile, 100 mm, 500/case","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","BD BBL/Difco Media Additives/Ingredients/Reagents: Skim Milk, Certifications/Compliance: OSHA, HCS, Format: Dehydrated, For Use With: Preparing microbiological culture media, Packaging: Bottle, Quantity: 500g, Shelf Life: 1825 Days, Storage","MacConkey agar","Transfer pipettes","2mL screw cap tubes, skirted","HardyCHROM MRSA","HardyCHROM ESBL","HardyCHROM CRE","Thermo Scientific™ Blood Agar (TSA with Sheep Blood) Medium","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free","Fisherbrand Low-Nitrogen Weighing Paper, 6 x 6in. (152 x 152mm), Dimensions: 6 x 6 in. (152 x 152mm), For Use With: For analytical balances, Paper, Low-Nitrogen, Length: 6 in., 152mm, Width: 6 in., 152mm","Sodium Chloride, Granular, U.S.P. - F.C.C., J.T.Baker™","Medline ENFit G-Tube Connector, Medline ENFit G-Tube Connectors","7x7 freezer box dividers","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","TSB 10% glycerol vials; 100mL fill, 12 vials","Fisherbrand Freezer boxes, 8x8 dividers","BD Liquid Amies Elution Swab (Eswab)","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium","Cetrimide Select Agar, for Pseudomonas","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","female-female Luer lock adapters","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable","HardyCHROMTM ESBL Agar 10 package","HardyCHROMTM CRE Agar 10 package","HardyCHROMTM MRSA 10 package","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","TipOne RPT 200 uL ultra low retention filter pipet tip refill, sterile, 10 cassettes of 96 tips (960 tips","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","Sterile, disposable 10uL loops","TipOne 10-100uL tips","Disposable Gowns","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","Gibco LB broth; 500mL (1x)","Thermo Scientific Chemicals LB Agar plate, Plain, For Use With: For growth of Escherichia coli, plasmid and other bacterial cultures, Media Type: LB Agar, Packaging: Plate, Quantity: 20 Plates","SPECTRA VRE 10/Pk","HardyCHROMTM MRSA 10 package","HardyCHROMTM CRE Agar 10 package","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","SPECTRA VRE 10/Pk","HardyCHROMTM MRSA 10 package","HardyCHROMTM CRE Agar 10 package","HardyCHROMTM ESBL Agar 10 package",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"vendor":["EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Fisher Scientific Company LLC","LabRepCo","BIOMERIEUX","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/Fisher","EMSCO/Fisher","MED-VET INTERNATIONAL","EMSCO/FISHER","crystalgen inc","EMSCO/FISHER","crystalgen inc","EMSCO/FISHER","crystalgen inc","EMSCO/FISHER","Gateway Scientific","Gateway Scientific","Gateway Scientific","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","DIAGNOCINE LLC","DIAGNOCINE LLC","DIAGNOCINE LLC","Scientific Apparatus","Hardy Diagnostics","Scientific Apparatus","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","VWR INTERNATIONAL LLC","VWR INTERNATIONAL LLC","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","RESEARCH PRODUCTS INTERNATIONAL CORP","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","MEDSUPPLY PARTNERS","EMSCO/FISHER","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","REMEL INC","AMAZON.COM","AMAZON.COM","EMSCO/Fisher","THOMAS SCIENTIFIC LLC","EMSCO/Fisher","THOMAS SCIENTIFIC LLC","EMSCO/Fisher","THOMAS SCIENTIFIC LLC","AMAZON.COM","EMSCO/FISHER","EMSCO/FISHER","MEDSUPPLY PARTNERS","VWR International LLC","VWR International LLC","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","Remel","Sarstedt","EMSCO/Fisher","EMSCO/Fisher","PHC Corp of North America","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","NETA/SIGMA ALDRICH","NETA SCIENTIFIC INC","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Medline","VWR INTERNATIONAL LLC","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","NETA/SIGMA ALDRICH","Sarstedt","Amazon.com","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","MEDSUPPLY PARTNERS","MEDSUPPLY PARTNERS","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Med-Vet International","Biomerieux","Biomerieux","Amazon.com","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR International LLC","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","VWR International LLC","CRYSTALGEN INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","MEDSUPPLY PARTNERS","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Grainger","Thomas Scientific","EMSCO/Fisher","VWR International LLC","EMSCO/Fisher","BioMerieux","BioMerieux","EMSCO/Fisher","Sarstedt","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/FISHER","VWR International LLC","NETA/SIGMA ALDRICH","EMSCO/Fisher","VWR International LLC","DOT SCIENTIFIC INC.","\nUSA SCIENTIFIC, INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR International LLC","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR","DRG international","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","MEDSUPPLY PARTNERS","AMAZON.COM","EMSCO/Fisher","EMSCO/Fisher","AMAZON.COM","EMSCO/Fisher","Medline","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Remel","Hardy Diagnostics","Zymo","EMSCO/FISHER","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","SARSTEDT, INC","EMSCO/Fisher","EMSCO/Fisher","AMAZON.COM","SARSTEDT, INC","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","VWR INTERNATIONAL LLC","EMSCO/Fisher","Thomas Sci","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","Sycamore Life Sciences","USA Scientific","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","\nMEDSUPPLY PARTNERS","EMSCO/Fisher","AMAZON.COM","EMSCO/Fisher","EMSCO/Fisher","Thomas Sci","Neta Scientific","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","Thomas Sci","EMSCO/Fisher","NETA/SIGMA ALDRICH","DOT SCIENTIFIC INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","VWR INTERNATIONAL LLC","Remel","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","\nSANTA CRUZ BIOTECHNOLOGY, INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","SARSTEDT","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Medline","EMSCO/FISHER","EMSCO/FISHER","Sycamore Life Sciences","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Thomas Sci","EMSCO/FISHER","Medline","Fisher","Thomas Sci","Thomas Sci","Thomas Sci","EMSCO/FISHER","USA Scientific","EMSCO/FISHER","Fisher","USA Scientific","PolyCo","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Remel","Thomas Sci","Thomas Sci","EMSCO/FISHER","Remel","Thomas Sci","Thomas Sci","Thomas Sci",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"catalog_number":["R01202","3395464","B11768","03-395-464","03-395-465","03-395-464","03-395-465","18-389-159","23016613","MT46060CM","AAJ64719AK","STYE1041","MDF-DU702VHA-PA","423990","50809213","01812125","1050026","DF0032173","15340152","R04052","18613397","23600971","23600970","1190309-BX","15340152","ER-IL56","14828246","ER-IL56","14828246","ER-IL56","14828246","INVOIC-6960","INVOIC-6960","INVOIC-6960","22363603","23600964","23600970","23600971","610895","NST-902021","NST-902021","NST-902021","Estimate # 57308","G323","Estimate # 57308","18111299","18111300","18111299","18111300","18111299","18111300","B33-179-492","B33-179-492","B33-179-492","1922084","13624500","FB0340923M","OH-30059255","FB012918","1050026","08757100D","CT-229410","15340152","R01202","NC9012769","22363606","22363603","R01202","23600970","23600971","B11768","R30859902","B07HM8QLBD","B079VWBFHF","435563","CHM01W403","435563","CHM01W403","435563","CHM01W403","B07HM8QLBD","08757100D","1050026","CT-229410","10128-244","76382-946","01829B","01829A","01829B","G323","G307","G321","R01830","G323","G307","G321","R01830","NC0097254","G323","G307","G321","R01830","72.694.306","10010031","NC0097254","6242391244","19148850","3395465","15340152","HS120637-50EA","7200656","220101197","R01552","R01202","ICUM9000H","89501-620","NC0097254","10010031","10128-244","1424596","72.694.306","B087127HRS","08757100D","R01202","1050026","CT-229410","DB-Y1200Y","G323","G307","G321","R01830","22031375","610895","309653","424711","424678","B0CG22L7FL","R01202","R01830","22130407","10024-388","G323","G307","G321","NC0097254","10010031","10128-244","ER-IL56","08757100D","15340152","159015R","CT-229410","1050026","R01202","NC0097254","G323","G307","G321","R01830","B260001","1420662","R01202","49LX32","CHM01W403","04-355-63","89501-620","NC0097254","410893","411071","23600964","72.694.306","10010031","137119CM","G323","G307","G321","R01830","R01202","R01202","NC0097254","R01202","10128-244","\nHS120637-50EA","10010031","89501-620","\nHS120637","1123-1840","R01202","15340152","R01552","76382-948","G323","G307","G321","R01830","NC0097254","R01202","R01202","23-600-970","10010072","10128-244","TA","1050026","08757100D","1812125","B11768","DF0032173","15340152","23600971","CT-229410","B08R1NJM9B","NC0767463","03-395-459","B0CG22L7FL","23-111-296","238909","22-130-407","G323","G307","R01830","G321","R1109","22349700","23600969","G323","G307","G321","R01830","72.694.306","13-711-9CM","R01202","B07HM8QLBD","72.694.306","G321","G323","G307","G321","76421-320","22349700","1159U90","23600969","NC0097254","B260001","G323","G307","G321","R01830","12565270","1181200777T","1126-7510","23100145","B260001","R01202","3410591","14955163","14955236","1812125","08757100D","1050026","CT-229410","17100437","\nB087127HRS","23600964","10855021","1159U90","1424596","G323","G307","R01202","C873D63","R01202","HS81121A-1000EA","HS8181","R01830","10010072","R01202","75836-228 (K226)","10128-244","R01202","3395464","1167824C","23600964","500015-745","sc-516726","B11768","DF0032173","R01552","13-711-9CM","48551","G307","G321","G323","R01202","15-340-152","0989812C","02-004-036","ENFIT1010GC","03-394-460","R01202","U127","03-395-464","22349700","R01202","C873D63","R01202","238909","23-600-971","C814M70","C880P91","C838N61","R01202","1180-8710","R01202","23-600-971","1120-8810","19125561","R01202","10-855-021","AAJ61525EQF","R01830","C838N61","C880P91","R01202","R01830","C838N61","C880P91","C814M70",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"po_number":[null,null,null,"5910099","5910099","5910099","5910099","5909953","5901492",null,null,"5903298","5896403","5889807",null,null,null,null,null,"5880564","5880564",null,null,null,"5454566",null,null,null,null,null,null,"5838908","5838908","5838908","5834228","5818364","5818364","5818364",null,null,null,null,"5783694",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"5765325","5765325","5765325","5765325","5765326","5765324",null,"V60482273","3121783","V60482273","3121783","V60482273","3121783",null,"V60424526","V60424526",null,null,null,null,null,null,null,null,null,"\nV60214483",null,null,null,"V60121860","V60121860",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"5689125","5689127","5683533","5683534","5682937","5682938",null,null,null,null,null,null,null,null,null,null,null,"5679039",null,null,null,"5665198","5665199","5665199","5665199","5665200",null,null,null,"5665199",null,null,"5648812","5648183","5648183","5648183","5648184","5648183","5648183","5646203","5645581","5645581","5645581","5645580","5645580","5645580","5637399","5637401","5637400","5637399","5629797","5627075","5623429","5623429","5623380","5623381","5622270","5622270","5619884","5619884","5619884","5619885","5619885","5620515","5605556","5454566","5601992","5601975","5592698","5592699","5586352","5586353","5586133","5586133","5568529","5568530",null,null,null,"5585911","DR1458714",null,"5563105","5563105","5564058","5564059",null,"\n5560134","\n5560134","\n5560134","\n5560134","\n5560134","\n5560134","\n5560134","5560135","5556907","5556908","\n5554757","5554756","\n5554757",null,"5549178","559178","5549178","5549181","5549176",null,"5549179","5549179","5549178","5549431","5549431",null,"5549434","554932","5541190","5541189","5542786",null,null,null,"5532112","5532111","5532109","5532110","5532109","\n5532142","\n5532142","5530798","5530798","5530798",null,"5527679",null,"5527681","5518353","5518353","5518353","5518353","5518106","5518628","5518628","5518628","5518628","5518629","5518628","5518630","5518628","5513639","5513640","5514394","5511980","5511980","5511978","5511979","5504793","5504795","5504794","5504802","5504802","5504802","5504803","5504803","5497770","5497767","5497767","5497767","5497768","5497770","5497767","5497767","5490186","5488369","5488370",null,null,null,"5474482","5474482","5474482","5474482","5448238","5445693","5445693","5445694","5445693","\n5423624","\n5423624","5423625","5387252",null,"5318698","5298723","5298723","5298723","\n5296249",null,"5267515","5267515","5267515","5267515","5267514",null,"5234570","5234571","5234572","5234572","5228416","5228417","5228418","5228418","5228418",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"columns":[{"id":"study","name":"study","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["SPREAD","SPREAD","SPREAD","REBEL","REBEL","mVACS","mVACS","mVACS","SPREAD","STOPCDI Supp.","STOPCDI Supp.","SPREAD","REBEL","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","SPREAD","SPREAD","FACE-MDRO","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","NEXUS","SPREAD","FACE-MDRO","MSPACMAN","NEXUS","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","SPREAD","SPREAD","FACE-MDRO","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","NEXUS","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","mVACS","NEXUS","NEXUS","FACE-MDRO","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","MSPACMAN","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","mVACS","mVACS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","MSPACMAN","FACE-MDRO","Ebb's SOMD","Ebb's SOMD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","NEXUS","mVACS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","FACE-MDRO","MSPACMAN","MSPACMAN","MSPACMAN","NEXUS","NEXUS","MSPACMAN","MSPACMAN","mVACS","mVACS","NEXUS","NEXUS","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","MSPACMAN","SPREAD","NEXUS","SPREAD","NEXUS","SPREAD","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","SPREAD","mVACS","MSPACMAN","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","NEXUS","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","mVACS","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","SPREAD","SPREAD","SPREAD","FACE-MDRO","NEXUS","NEXUS","NEXUS","NEXUS","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","SPREAD","MSPACMAN","mVACS","mVACS","FACE-MDRO","FACE-MDRO","FACE-MDRO","SPREAD","SPREAD","SPREAD","SPREAD","FACE-MDRO","FACE-MDRO","MSPACMAN","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","INTEGRATE","MSPACMAN","MSPACMAN","MSPACMAN","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","INTEGRATE","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","FACE-MDRO","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"left"},{"id":"order_date","name":"order_date","type":"Date","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["2026-10-19","2026-10-19","2026-10-19","2026-10-09","2026-10-09","2026-10-09","2026-10-09","2026-10-05","2026-10-01","2026-09-30","2026-09-30","2026-09-25","2026-09-24","2026-09-16","2026-09-14","2026-09-14","2026-09-14","2026-09-14","2026-09-14","2026-09-02","2026-09-02","2026-08-12","2026-08-12","2026-08-12","2026-07-10","2026-07-06","2026-07-06","2026-07-06","2026-07-06","2026-07-06","2026-07-06","2026-06-30","2026-06-30","2026-06-30","2026-06-23","2026-05-29","2026-05-29","2026-05-29","2026-05-22","2026-04-10","2026-04-10","2026-04-10","2026-04-08","2026-04-08","2026-04-08","2026-04-07","2026-04-07","2026-04-07","2026-04-07","2026-04-07","2026-04-07","2026-04-02","2026-04-02","2026-04-02","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-27","2026-03-16","2026-03-16","2026-03-16","2026-03-16","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-03-13","2026-02-17","2026-02-17","2026-02-17","2026-02-17","2026-02-17","2026-02-17","2026-02-11","2026-02-11","2026-02-11","2026-02-11","2026-01-23","2026-01-23","2026-01-23","2026-01-23","2026-01-23","2026-01-20","2026-01-20","2026-01-20","2026-01-20","2026-01-12","2026-01-12","2026-01-12","2026-01-12","2026-01-12","2025-12-16","2025-12-16","2025-12-16","2025-12-16","2025-12-16","2025-12-11","2025-12-05","2025-11-20","2025-11-17","2025-11-17","2025-11-17","2025-11-17","2025-11-17","2025-11-17","2025-11-14","2025-11-14","2025-11-12","2025-11-11","2025-11-11","2025-11-03","2025-11-03","2025-11-03","2025-11-03","2025-10-29","2025-10-29","2025-10-29","2025-10-29","2025-10-29","2025-10-29","2025-10-28","2025-10-28","2025-10-28","2025-10-28","2025-10-28","2025-10-28","2025-10-15","2025-10-14","2025-10-14","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-10-08","2025-09-22","2025-09-22","2025-09-16","2025-09-15","2025-09-15","2025-09-15","2025-09-15","2025-09-15","2025-09-15","2025-09-12","2025-09-11","2025-09-11","2025-09-11","2025-09-11","2025-09-11","2025-09-11","2025-08-28","2025-08-28","2025-08-28","2025-08-28","2025-08-19","2025-08-15","2025-08-11","2025-08-11","2025-08-11","2025-08-11","2025-08-06","2025-08-06","2025-08-05","2025-08-05","2025-08-05","2025-08-05","2025-08-05","2025-08-05","2025-07-11","2025-07-10","2025-07-09","2025-07-09","2025-06-25","2025-06-25","2025-06-13","2025-06-13","2025-06-11","2025-06-11","2025-05-16","2025-05-16","2025-05-13","2025-05-13","2025-05-13","2025-05-13","2025-05-13","2025-05-09","2025-05-09","2025-05-09","2025-05-08","2025-05-08","2025-05-07","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-02","2025-05-01","2025-05-01","2025-04-28","2025-04-28","2025-04-28","2025-04-28","2025-04-28","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-21","2025-04-09","2025-04-09","2025-04-09","2025-04-04","2025-04-04","2025-04-04","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-27","2025-03-26","2025-03-26","2025-03-26","2025-03-20","2025-03-20","2025-03-20","2025-03-20","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-11","2025-03-04","2025-03-04","2025-03-04","2025-02-27","2025-02-27","2025-02-27","2025-02-27","2025-02-20","2025-02-20","2025-02-20","2025-02-17","2025-02-17","2025-02-17","2025-02-17","2025-02-17","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-02-11","2025-01-28","2025-01-28","2025-01-28","2025-01-13","2025-01-13","2025-01-13","2025-01-08","2025-01-08","2025-01-08","2025-01-08","2024-11-15","2024-11-14","2024-11-14","2024-11-14","2024-11-14","2024-10-21","2024-10-21","2024-10-21","2024-09-04","2024-08-23","2024-05-24","2024-04-24","2024-04-24","2024-04-24","2024-04-23","2024-04-23","2024-03-14","2024-03-14","2024-03-14","2024-03-14","2024-03-14","2024-02-01","2024-01-22","2024-01-22","2024-01-22","2024-01-22","2024-01-16","2024-01-16","2024-01-16","2024-01-16","2024-01-16","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"right"},{"id":"product","name":"product","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["Blood Agar (TSA with Sheep Blood), 10 x 100mm Spacesaver plate, 100/Pk, R01202","Fisherbrand Cryo/Freezer Box, 81 cell dividers, 5x5x2 in, fiberboard, 03395464","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","Fisherbrand™ Cryo/Freezer Boxes, 81-Cell Divider","Fisherbrand™ Cryo/Freezer Boxes, 100-Cell Divider","Fisherbrand™ Cryo/Freezer Boxes, 81-Cell Divider","Fisherbrand™ Cryo/Freezer Boxes, 100-Cell Divider","New Pig Water Absorbent Mat Pad","Staphylococcus aureus subsp. aureus ATCC 29213, Lyfo-Disk, 6/Pk, 0365L","Corning Tryptic Soy Broth, sterile-filtered, liquid, 1 L, 46-060-CM","Glycerol, &gt;-99.5%, C3H8O3, CAS Number-56-81-5, glyceritol, glycerin, glycerol, glycerine, 1,2,3-propanetriol, 1,2,3-trihydroxypropane, glycyl alcohol, osmoglyn, propanetriol, trihydroxypropane, 250mL, 635685, 182 deg.C (20mmHg), CHEBI:17754","MCFARLAND STD 0.5 POLYMER","PHC VIP® ECO Natural Refrigerant 25.7 Cu. Ft. w/ compatible drawers","QUOTE: Q-162689 QUOTE EXPIRATION DATE: 10/16/2026 CONTRACT TERM: 12 Months Part #: 423990 Item: ETEST DOXYCYCLINE DC M100 US QTY: 2 Price: $369.62 Total: $739.24","12x75mm Tube, 5mL, round bottom, polystyrene, sterile, 1000/case, 55.476.013","Whirl-Pak Stand-Up Sample Bags, 23x15 cm, 710 mL, B01401","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile This item is not returnable., 1050026","BD BBL/Difco Skim Milk, Dehydrated, 500g, Media Additive, 232100","Fisherbrand Pre-Filled Bead Mill Tube, 2mL, 0.5mm Glass, RNase/DNase free, 15340152","Mueller Hinton Agar, 15 x 150mm plate, 40/Pk, Thermo Scientific, R04052","Sodium Chloride, 0.85% (w/v) Solution, Normal Saline, Spectrum Chemical, Quantity: 1 L, CAS: 7647-14-5, 7732-18-5, Percent Purity: 0.85% /- 0.005%, S-286-1LT","Copan inoculating loops/needles, 10microL, sterile, 1000/case, CST-S10","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable, Volume: 1uL, Length Handle: 199mm, Light Green, Calibrated: Yes, Description: 1uL Flexible Inoculating Loop, Disposable: Yes, Includes: Evans blue dye","AddipakRTM Respiratory Therapy Solution Sodium Chloride, Preservative Free 0.9% Solution Unit Dose Vial 5 mL, 100/Box","Fisherbrand Pre-Filled Bead Mill Tube, 2mL, 0.5mm Glass, RNase/DNase free, 15340152","Brown Paper Towels Muti-fold, 4000/case","Fisherbrand Dual Tested Autoclave Biohazard Bags, Dimensions: 35 x 25 in., Capacity: 13 to 16 gal., Red This item is not returnable., 14828246","Brown Paper Towels Muti-fold, 4000/case","Fisherbrand Dual Tested Autoclave Biohazard Bags, Dimensions: 35 x 25 in., Capacity: 13 to 16 gal., Red This item is not returnable., 14828246","Brown Paper Towels Muti-fold, 4000/case","Fisherbrand Dual Tested Autoclave Biohazard Bags, Dimensions: 35 x 25 in., Capacity: 13 to 16 gal., Red This item is not returnable., 14828246","Pipet Calibration from Gateway Scientific","Pipet Calibration from Gateway Scientific","Pipet Calibration from Gateway Scientific","Fisherbrand Disposable Inoculating Loops and Needles, 1uL, Blue, 250/Cs.","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes; specimen collection swab; 100mm; Tip Type: Regular flocked; Applicator Material: Plastic; sterile swabs in a dry tube; Permit easy, rapid elution This item is not returnable., 10/CS 519C","Copan Disposable Inoculating Loops, 1uL, Flexible, 1000/Case","Copan inoculating loops and needles, disposable sterile plastic, 10microL, flexible, ultra smooth for streaking; zip-lock resealable tamper-proof bags; injection molded; Evans Blue Dye Method calibrated; certificate included; 1000/case This","BD BBL/Difco Media Additives/Ingredients/Reagents: Skim Milk, 500g, dehydrated. For preparing microbiological culture media. Differentiates organisms by coagulation and proteolysis of casein. Store &lt;30 deg.C. Shelf life: 1825 days. This ite","Nitrile examination gloves, powder free, medium, blue, 100/pk, 1000/cs","Nitrile examination gloves, powder free, medium, blue, 100/pk, 1000/cs","Nitrile examination gloves, powder free, medium, blue, 100/pk, 1000/cs","ARES-3 Freezer Repair (labor, travel and fuel surcharges)","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","ARES-3 Freezer Repair (labor, travel and fuel surcharges)","CritiCore Protective Wear Reusable Barrier Lab Coats with Static Management, Size: Large, Closure Type: Snaps, Cuff Style: Knit, Disposable: Reusable, Gender: Unisex, No. of Pockets: 3, Resistance: Static, Collar Type: Lapel, Latex Free: Ye","CritiCore Protective Wear reusable barrier lab coat, unisex, size X-Large; 99% polyester/1% carbon; splash resistant polyester with carbon fiber stripes; fluid-resistant front/sleeves/back; snap front; 3 pockets; knit cuffs with carbon, 1/E","CritiCore Protective Wear Reusable Barrier Lab Coats with Static Management, Size: Large, Closure Type: Snaps, Cuff Style: Knit, Disposable: Reusable, Gender: Unisex, No. of Pockets: 3, Resistance: Static, Collar Type: Lapel, Latex Free: Ye","CritiCore Protective Wear reusable barrier lab coat, unisex, size X-Large; 99% polyester/1% carbon; splash resistant polyester with carbon fiber stripes; fluid-resistant front/sleeves/back; snap front; 3 pockets; knit cuffs with carbon, 1/E","CritiCore Protective Wear Reusable Barrier Lab Coats with Static Management, Size: Large, Closure Type: Snaps, Cuff Style: Knit, Disposable: Reusable, Gender: Unisex, No. of Pockets: 3, Resistance: Static, Collar Type: Lapel, Latex Free: Ye","CritiCore Protective Wear reusable barrier lab coat, unisex, size X-Large; 99% polyester/1% carbon; splash resistant polyester with carbon fiber stripes; fluid-resistant front/sleeves/back; snap front; 3 pockets; knit cuffs with carbon, 1/E","LABEL B33 SERIES CLEANLIFT WHT 1X1IN RL1","LABEL B33 SERIES CLEANLIFT WHT 1X1IN RL1","LABEL B33 SERIES CLEANLIFT WHT 1X1IN RL1","OHAUS Starter Water Analysis Meter Replacement Electrodes, Model: Model ST210, Connector Types: BNC, Length: 120 mm, Measurement Ranges: pH 0 to 14, Diameter Body: 0.47 in., Diameter Body: 12 mm, Filling Solution Type: 3 mol/L KCl gel, For","Orion Standard All-in-One pH Buffer Kit, 3 buffers, storage solution, bottle","Fisherbrand Safety-Labeled Wash Bottle, 500 mL (17 oz), Deionized Water label; wide mouth 53 mm; translucent LDPE, polypropylene closure; easy-to-read printed DOT/NFPA codes, CAS number; OSHA 29 CFR 1910.1200, 6/PK FB0340923M","OHAUS Reference electrolyte for pH electrodes (3M KCl solution saturated AgCl), 30ml","Fisherbrand Polypropylene Disposable Beakers, 15 mL; disposable, autoclavable; graduated in mL and oz., 5 mL increments; includes spout with special dripless lip; flat base. Resistant to strong acids, organic solvents., 100/PK FB012918","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","Falcon Bacteriological Petri Dishes with lid, 100x15mm, sterile","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Fisherbrand Pre-Filled Bead Mill Tube, 2mL, 0.5mm Glass, RNase/DNase free","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Cole-Parmer Sharpie SAN-13601 Industrial marker with fine tip, black, 12-pack","FB LP 10UL RIG YL 25BG 1000/CS","FB LP 1UL BLU RIG IWP 250/CS","Thermo Scientific Blood Agar (TSA with 5% Sheep Blood), 10 x 100mm Spacesaver plate, 100/Pk, casein soya bean digest agar, defibrinated sheep blood, suitable for aerobic and anaerobic bacteria, fill volume 18.5mL, BAM reference, 100/PK R012","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable, Volume: 1uL, Length Handle: 199mm, Light Green, Calibrated: Yes, Description: 1uL Flexible Inoculating Loop, Disposable: Yes, Includes: Evans blue dye","Copan inoculating loops and needles, disposable sterile plastic, 10microL, flexible, ultra smooth for streaking; zip-lock resealable tamper-proof bags; injection molded; Evans Blue Dye Method calibrated; certificate included; 1000/case, 100","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","StaphaurexRTM","Corning PYREX #1395-2L, 2000ml Round Media Storage Bottle, with GL45 Screw Cap (Pack of 2)","Cricut StandardGrip Machine Mats 12in x 12in, Reusable Cutting Mats for Crafts with Protective Film, Use with Cardstock, Iron On, Vinyl and More, Compatible with Cricut Explore &amp; Maker (3 Count)","CiDehol 70 Isopropyl Alcohol Solution, 0.47 L, 70 percent IPA, Decon","PREempt Plus RTU Disinfectant Wipes, Meltblown polypropylene wipes with Accelerated Hydrogen Peroxide 6\" x 7\" (15.2 x 17.8cm) 160 each","CiDehol 70 Isopropyl Alcohol Solution, 0.47 L, 70 percent IPA, Decon","PREempt Plus RTU Disinfectant Wipes, Meltblown polypropylene wipes with Accelerated Hydrogen Peroxide 6\" x 7\" (15.2 x 17.8cm) 160 each","CiDehol 70 Isopropyl Alcohol Solution, 0.47 L, 70 percent IPA, Decon","PREempt Plus RTU Disinfectant Wipes, Meltblown polypropylene wipes with Accelerated Hydrogen Peroxide 6\" x 7\" (15.2 x 17.8cm) 160 each","Corning PYREX #1395-2L, 2000ml Round Media Storage Bottle, with GL45 Screw Cap (Pack of 2)","Falcon Bacteriological Petri Dishes, 100x15mm, polystyrene, sterile, 500/Cs.","Fisherbrand Cryogenic Storage Vials, external or internal thread, sterile","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","LB BROTH(MILLER) 500ML","GLOVES EXAMINATION NITRILE BLUE S BX100","Fisherbrand Autoclavable HD Biohazard Waste Bags, PE, 14x19 in, 1.5 mil","Fisherbrand Autoclavable HD Biohazard Waste Bags, PE, 12x8 in, 1.5 mil","Fisherbrand Autoclavable HD Biohazard Waste Bags, PE, 14x19 in, 1.5 mil","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SPECTRA VRE 10/pk","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SPECTRA VRE 10/pk","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SPECTRA VRE 10/pk","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","Gibco PBS, pH 7.4, 1000 mL, no calcium, no magnesium, no phenol\rred","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","Lead Acid Battery (PMT Freezer replacement)","Wells Lamont FlexTech Hi-Vis Synthetic Knit Palm Coated Gloves, Size: Medium, For Use With: Cold Temperatures, Temperature Min: -70 deg.F, Temperature Min.: -56.67 deg.C, Coating Material: Latex, Cut Resistance Rating: ANSI A1, Latex Free:","Fisherbrand Cryo/Freezer Boxes, Dimensions: 5 x 5 x 2 in. (12.7 x 12.7 x 5.1 cm), Includes: 100 cell dividers, bottom drain holes, tight lid, Fiberboard, White, 100/CS 03395465","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","REAGENT RESERVOIR 5 ML POLYSTYRENE STERILE INDIVIDUALLY WRAPPED","Corning Clear Polystyrene 96-Well Microplates, 3370; 7200656 - FISH","Globe Scientific Locking Microcentrifuge Tubes, Max. Force: 30,000 x g, Volume: 2.0 mL, Autoclavable: Yes, Natural, Graduated: Yes, Polypropylene, Non-sterile, Cap Style: Snap cap with flat top, Certifications/Compliance: Rnase, Dnase, Huma","MacConkey agar","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Valves: Lopez Valve for Nasogastric, Gastrostomy and J Tubes","BLEACH GERMICIDAL 121OZ","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","PBS, pH 7.4, 1 x 1000 mL, Bottle, 1000ml","LB BROTH(MILLER) 500ML","Corning Sterile Spatulas, small spoon","2mL screw cap micro tube, skirted bottom","6\" x 9\" x 2 mil Clear Plastic Zip Top Specimen Bag with Paperwork Pouch (Case of 1,000)","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","\nThermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL,","\nFisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Laser Cryo-Tags 1.50 x 0.75\" Yellow, 1,200/pac","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Covidien Monoject Rigid Pack 60mL Syringes without Needles, Termination: Luer-lock","SW Sustainability Solutions TrueForm TF-95RB 4.7 mil Sustainable Nitrile Gloves, Size: Small, AQL: 1.5, Accelerator Free: No, Applications: Healthcare, Disposable: Single-use, Exterior Finish: Fingertip Textured, Finger Thickness: 4.7 mil","BD 60cc syringes","AST-N808 TEST KIT 20 CARDS","AST-XN32 TEST KIT 20 CARDS","TrelaCo 20 Pcs Thermometer for Adults Digital Oral Thermometer ","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate","Thermo Scientific Spectra VRE Medium","Therapak EPS (Expanded Polystyrene) Insulated Shippers, 8/CS 56519  ","PREGNANCY DIP STICK URINE BX30  ","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","PBS, pH 7.4, 1 x 1000 mL, Bottle, 1000ml ","LB Broth (miller) 500 mL","Brown Paper Towels Muti-fold, 4000/case","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","Fisherbrand Colored Labeling Tape, Rainbow Pack, Width: 0.75 in. (19mm); Rainbow case of 16 tapes, Quantity: 16 Case, Includes: 2 Blue, 2 pink, 2 green, 2 red, 2 yellow, 2 orange, 4 white, Dimensions: 13 m x 19 mm, Multi-colored, Multi, Siz","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL,","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","GasPak EZ Gas Generating System","Absorbant Underpads","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Ice Scraper (for freezer)","PreEmpt Plus Disinfectant Wipes","Decon CiDehol 70 isopropyl alcohol case of 12","Germicidal Bleach","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","VITEK MS-DS (slides)","VITEK MS-CHCA (matrix)","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes, Specimen Collection Swab, 100mm, Tip Type: Regular flocked, Applicator Material: Plastic, Recommended Applications: Healthcare, Sterile, 100/PK 519C","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","Gibco PBS, pH 7.4, 1000 mL, Quantity: 1000 mL, Form: Liquid, Solution Type: Phosphate Buffered Saline, Additive: No Calcium, No Magnesium, Classification: Animal Origin-Free, 1/EA 10010031","Fisherbrand Disposable Graduated Transfer Pipettes, Bulb Draw: 3.4 mL, Sterile","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","Blood Agar (TSA with Sheep Blood), 10 x 100mm Spacesaver plate, 100/Pk, R01202","LB Broth (miller) 500 mL","REAGENT RESERVOIR 5 ML POLYSTYRENE STERILE INDIVIDUALLY WRAPPED","Gibco PBS, pH 7.4, 1000 mL, Quantity: 1000 mL, Form: Liquid, Solution Type: Phosphate Buffered Saline, Additive: No Calcium, No Magnesium, Classification: Animal Origin-Free, 1/EA 10010031","BLEACH GERMICIDAL 121OZ","Reagent Reservoir 5mL, White, Polystyrene, Sterile, Individually Wrapped, 50 Per Pack","TipOne 100 uL Profile Point filter tip in racks, sterile, 10 racks of 96 tips","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","MacConkey agar","GLOVES EXAMINATION NITRILE BLUE M BX100","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Copan Diagnostics 1uL loops, disposable","Gibco PBS, pH 7.4, 6 x 1000 mL","LB Broth (miller) 500 mL","SA CHROMagar","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Style: Conical, Material: Polypropylene, Color: White, Sterility: Sterile, 10/CS 1050026","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","Whirl-Pak Stand-Up Sample Bags, Capacity: 710 mL, Dimensions: 23 x 15 cm (9 x 6 in.), Thickness: 3 mil, Autoclavable: Not Autoclavable, Closure Type: Tape and Round Wire, Disposable: Single-use, Length: 9 in., Length: 23 cm, Width: 6 in., W","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","BD BBL/Difco Media Additives/Ingredients/Reagents: Skim Milk, Certifications/Compliance: OSHA, HCS, Format: Dehydrated, For Use With: Preparing microbiological culture media, Packaging: Bottle, Quantity: 500g, Shelf Life: 1825 Days, Storage","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free, 50/PK 15340152","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable, Volume: 10uL, Length Handle: 201mm, Light Blue, Calibrated: Yes, Description: 10uL Flexible Inoculating Loop, Disposable: Yes, Includes: Evans blue dy","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","wootile Dry Ice Shipping Stickers, 250 pcs UN1845 Hazard Class 9 Labels. Perforated. Adhesive.","OVERPACK SYSTEM CATEGORY A B","8x8 freezer box partitions","TrelaCo 20 pcs thermometer for adults, digital, oral","Germaine Lab AimStrip Pregnancy Test, Urine dipstick","female-female Luer lock adapters","Therapak EPS insulated shippers","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","2mL fill DNA/RNA SHIELD COLLECTION TUBE w/ SWAB (50 PK) 50 package","BD Liquid Amies Elution Swab (Eswab)","Copan Diagnostics FecalSwab Tube, Cap Lid Type: Screw, Closure Color: Orange, Description: Screw-cap tube, For Use With: collection, transportation of fecal samples, Includes: 2mL Cary-Blair medium and regular size Nylon flocked swab, 50/PK 4C024S","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","Transfer pipettes","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Corning PYREX #1395-2L, 2000ml Round Media Storage Bottle, with GL45 Screw Cap (Pack of 2)","2ml Screw Cap Micro Tube Conical Bottom Skirted Graduations and Writing Block O-Ring Cap Assembled Sterile (100/PK 1000/CS)","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","SYRINGE LUER-LOCK TIP STERILE 12ML CS480, case of 480","BD Liquid Amies Elution Swab (Eswab) Collection/Transport System, Includes: Includes Polypropylene screw-cap tube with 1mL of liquid Amies medium with a white cap, one regular swab with flocked Nylon Fiber tip, Swab Configuration: Regular flocked, 10/CS","DNA/RNA SHIELD COLLECTION TUBE w/ SWAB (50 PK) 50 package","Copan Diagnostics FecalSwab Tube, Cap Lid Type: Screw, Closure Color: Orange, Description: Screw-cap tube, For Use With: collection, transportation of fecal samples, Includes: 2mL Cary-Blair medium and regular size Nylon flocked swab, 50/PK 4C024S","Anaerobe Systems CCFA-HT - Cycloserine Cefoxitin Fructose Agar with Horse Blood and Taruocholate, 1 Plate/Pkg, Refrigerated must ship overnight","BD GasPak EZ Gas Generating Sachets","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","HardyCHROM ESBL (Extended Spectrum Beta Lactamase), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Spectra VRE Medium","Thermo Scientific Nunc Conical Sterile Polypropylene Centrifuge Tubes, 50mL, bulk, 500/case","General Purpose Syringe Monoject™ 12 mL Luer Lock Tip Without Safety, 100ct","TipOne 1000 uL filter tip refill starter pack. Includes one box with ten racks of filter tips and one box of ten filter tip refill cassettes (total 1920 tips). Sterile.","PDI Sani-Cloth Bleach Wipes","BD GasPak EZ Gas Generating Sachets","Thermo Scientific Blood Agar","Bel-Art Scienceware Benchtop Biohazard Bags","Fisherbrand Variable Speed Mini Vortex Mixer","Basix Polystyrene Serological Pipets, Volume: 50 mL, Purple, Graduations: 5/10, Sterile, Graduated: Yes, Plastic/Paper, 100/CS 14955236","Whirl-Pak Stand-Up Sample Bags, Capacity: 710 mL, Dimensions: 23 x 15 cm (9 x 6 in.), Thickness: 3 mil, Autoclavable: Not Autoclavable, Closure Type: Tape and Round Wire, Disposable: Single-use, Length: 9 in., Length: 23 cm, Width: 6 in., W","Falcon Bacteriological Petri Dishes with Lid, Diameter: 100 mm, Height: 15 mm, Culture Area: 56.5 cm2, Polystyrene, Sterile, Surface Treatment: Non-Treated, Cell Culture Petri Dish, Disposable: Yes, No. per Case: 500/Cs., No. per Pack: 20/P","Fisherbrand Externally and Internally Threaded Cryogenic Storage Vials, Thread Style: External, Closure Material: HDPE, Capacity: 2mL, Autoclavable: No, Polypropylene, Sterile, Closure: Screw, Diameter Outer: 0.53 in., 13.5mm, 10/CS 1050026","MSP brand Centrifuge tube, 15ml, polypropylene, sterile, Rnase/Dnase free, paper racked, 25/rack, 500/case","Heathrow Scientific Weigh Boat, Size: Large, Diameter: 14 cm, Autoclavable: Not Autoclavable, Bottom Shape: Flat, Capacity: 280 mL, Disposable: Single-use, Shape: Square, Capacity: 9.5 oz., Diameter: 5.5 in., Height: 0.87 in., Temperature R","6\" x 9\" x 2 mil Clear Plastic Zip Top Specimen Bag with Paperwork Pouch (Case of 1,000)","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes, Specimen Collection Swab, 100mm, Tip Type: Regular flocked, Applicator Material: Plastic, Recommended Applications: Healthcare, Sterile, 10/CS 519C","Gibco LB Broth (1X), Quantity: 500 mL, Target Organism Class: Coliforms, Content And Storage: . 500 mL LB Broth (1X) Store at room temperature., Format: Bottle, Media Type: LB Broth (Lennox), Preparation Method: Ready-to-Use, Shipping Condi","DNA/RNA SHIELD COLLECTION TUBE w/ SWAB (50 PK) 50 package","Corning Sterile Spatulas, Small Spoon, Length:, 3004; 1424596 - FISH","HardyCHROM CRE (Carbapenem-Resistant Enterbacterales), Chromogenic Medium, 15x100mm Plate","HardyCHROM MRSA (methicillin resistant Staphylococcus aureus), Chromogenic Medium, 15x100mm Plate","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL,","Cetrimide Select Agar, for Pseudomonas, USP 10 package","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","INOCULATING NEEDLE/LOOPS 1UL FLEXIBLE STERILE BLUE","Disposable Cell Spreaders, Sterile, 10/Bag 500/Case","Thermo Scientific Spectra VRE Medium","Gibco PBS, pH 7.4, Quantity: 6 x 1000mL","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate,","Banana Broth 10mL (Hardy Diagnostics)","LB Broth (Miller), 500mL","Blood Agar,5% Sheep Blood 100/PK","\nFisherbrand Cryo/Freezer Boxes, Dimensions: 5 x 5 x 2 in. (12.7 x 12.7 x 5.1 cm), Includes: 81 cell dividers, bottom drain holes, tight lid, Fiberboard, White, 100/CS 03395464","\nThermo Scientific Fiberboard Box Dividers for Ultra-Low Temperature and Cryogenic Freezers, holds 12mm vials, 0.44 x 0.44 in. (1.1 x 1.1cm) 10 x 10 grid, Holds: 100 Vials, 12/PK 5958","Copan Diagnostics Nylon-Flocked Dry Swabs in Tubes, Specimen Collection Swab, 100mm, Tip Type: Regular flocked, Applicator Material: Plastic, Recommended Applications: Healthcare, Sterile, 10/CS 519C","LABEL ADRS 1X2.625 30 SH","UltraCruz Petri Dish, Sterile, 100 mm, 500/case","BD BBL Trypticase Soy Broth (Soybean-Casein Digest Medium), Packaging: Bottle, Quantity: 500g, Certifications/Compliance: AOAC, BAM, BS12, CCAM, CLSI, CMPH2, COMPF, EP, EPA, ISO, JP, MCM9, SMD, USDA, USP, Format: Dehydrated (homogenous, fre","BD BBL/Difco Media Additives/Ingredients/Reagents: Skim Milk, Certifications/Compliance: OSHA, HCS, Format: Dehydrated, For Use With: Preparing microbiological culture media, Packaging: Bottle, Quantity: 500g, Shelf Life: 1825 Days, Storage","MacConkey agar","Transfer pipettes","2mL screw cap tubes, skirted","HardyCHROM MRSA","HardyCHROM ESBL","HardyCHROM CRE","Thermo Scientific™ Blood Agar (TSA with Sheep Blood) Medium","Fisherbrand Pre-Filled Bead Mill Tube, 2mL Capacity, 0.5mm Particle Size, Capacity: 2mL, Particle Size: 0.5mm, Bead: Glass, Tough Microorganism Lysing Mix Tubes, 2mL, Description: RNase/DNase free","Fisherbrand Low-Nitrogen Weighing Paper, 6 x 6in. (152 x 152mm), Dimensions: 6 x 6 in. (152 x 152mm), For Use With: For analytical balances, Paper, Low-Nitrogen, Length: 6 in., 152mm, Width: 6 in., 152mm","Sodium Chloride, Granular, U.S.P. - F.C.C., J.T.Baker™","Medline ENFit G-Tube Connector, Medline ENFit G-Tube Connectors","7x7 freezer box dividers","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","TSB 10% glycerol vials; 100mL fill, 12 vials","Fisherbrand Freezer boxes, 8x8 dividers","BD Liquid Amies Elution Swab (Eswab)","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium","Cetrimide Select Agar, for Pseudomonas","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","female-female Luer lock adapters","Copan Diagnostics Inoculating Loops and Needles in Zip Lock Pack, Calibrated, Disposable","HardyCHROMTM ESBL Agar 10 package","HardyCHROMTM CRE Agar 10 package","HardyCHROMTM MRSA 10 package","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","TipOne RPT 200 uL ultra low retention filter pipet tip refill, sterile, 10 cassettes of 96 tips (960 tips","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","Sterile, disposable 10uL loops","TipOne 10-100uL tips","Disposable Gowns","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","Gibco LB broth; 500mL (1x)","Thermo Scientific Chemicals LB Agar plate, Plain, For Use With: For growth of Escherichia coli, plasmid and other bacterial cultures, Media Type: LB Agar, Packaging: Plate, Quantity: 20 Plates","SPECTRA VRE 10/Pk","HardyCHROMTM MRSA 10 package","HardyCHROMTM CRE Agar 10 package","Thermo Scientific Blood Agar (TSA with Sheep Blood) Medium, 10 x 100mm Spacesaver plate, Description: Blood Agar (TSA with 5% Sheep Blood), Format: 85mm Monoplate, Quantity: 100/Pk., Manufacturing Origin: United States, Fill Volume: 18.5mL","SPECTRA VRE 10/Pk","HardyCHROMTM MRSA 10 package","HardyCHROMTM CRE Agar 10 package","HardyCHROMTM ESBL Agar 10 package","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"left"},{"id":"vendor","name":"vendor","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Fisher Scientific Company LLC","LabRepCo","BIOMERIEUX","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/Fisher","EMSCO/Fisher","MED-VET INTERNATIONAL","EMSCO/FISHER","crystalgen inc","EMSCO/FISHER","crystalgen inc","EMSCO/FISHER","crystalgen inc","EMSCO/FISHER","Gateway Scientific","Gateway Scientific","Gateway Scientific","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","DIAGNOCINE LLC","DIAGNOCINE LLC","DIAGNOCINE LLC","Scientific Apparatus","Hardy Diagnostics","Scientific Apparatus","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","VWR INTERNATIONAL LLC","VWR INTERNATIONAL LLC","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","RESEARCH PRODUCTS INTERNATIONAL CORP","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","MEDSUPPLY PARTNERS","EMSCO/FISHER","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","REMEL INC","AMAZON.COM","AMAZON.COM","EMSCO/Fisher","THOMAS SCIENTIFIC LLC","EMSCO/Fisher","THOMAS SCIENTIFIC LLC","EMSCO/Fisher","THOMAS SCIENTIFIC LLC","AMAZON.COM","EMSCO/FISHER","EMSCO/FISHER","MEDSUPPLY PARTNERS","VWR International LLC","VWR International LLC","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","Remel","Sarstedt","EMSCO/Fisher","EMSCO/Fisher","PHC Corp of North America","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","NETA/SIGMA ALDRICH","NETA SCIENTIFIC INC","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Medline","VWR INTERNATIONAL LLC","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","NETA/SIGMA ALDRICH","Sarstedt","Amazon.com","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","MEDSUPPLY PARTNERS","MEDSUPPLY PARTNERS","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Med-Vet International","Biomerieux","Biomerieux","Amazon.com","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR International LLC","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","VWR International LLC","CRYSTALGEN INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","MEDSUPPLY PARTNERS","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Grainger","Thomas Scientific","EMSCO/Fisher","VWR International LLC","EMSCO/Fisher","BioMerieux","BioMerieux","EMSCO/Fisher","Sarstedt","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/FISHER","VWR International LLC","NETA/SIGMA ALDRICH","EMSCO/Fisher","VWR International LLC","DOT SCIENTIFIC INC.","\nUSA SCIENTIFIC, INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR International LLC","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR","DRG international","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","MEDSUPPLY PARTNERS","AMAZON.COM","EMSCO/Fisher","EMSCO/Fisher","AMAZON.COM","EMSCO/Fisher","Medline","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Remel","Hardy Diagnostics","Zymo","EMSCO/FISHER","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","SARSTEDT, INC","EMSCO/Fisher","EMSCO/Fisher","AMAZON.COM","SARSTEDT, INC","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","VWR INTERNATIONAL LLC","EMSCO/Fisher","Thomas Sci","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","EMSCO/Fisher","Sycamore Life Sciences","USA Scientific","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","\nMEDSUPPLY PARTNERS","EMSCO/Fisher","AMAZON.COM","EMSCO/Fisher","EMSCO/Fisher","Thomas Sci","Neta Scientific","Hardy Diagnostics","Hardy Diagnostics","EMSCO/Fisher","Thomas Sci","EMSCO/Fisher","NETA/SIGMA ALDRICH","DOT SCIENTIFIC INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","VWR INTERNATIONAL LLC","Remel","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","VWR INTERNATIONAL LLC","\nSANTA CRUZ BIOTECHNOLOGY, INC.","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","EMSCO/Fisher","SARSTEDT","Hardy Diagnostics","Hardy Diagnostics","Hardy Diagnostics","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Medline","EMSCO/FISHER","EMSCO/FISHER","Sycamore Life Sciences","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Thomas Sci","EMSCO/FISHER","Medline","Fisher","Thomas Sci","Thomas Sci","Thomas Sci","EMSCO/FISHER","USA Scientific","EMSCO/FISHER","Fisher","USA Scientific","PolyCo","EMSCO/FISHER","EMSCO/FISHER","EMSCO/FISHER","Remel","Thomas Sci","Thomas Sci","EMSCO/FISHER","Remel","Thomas Sci","Thomas Sci","Thomas Sci","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"left"},{"id":"catalog_number","name":"catalog_number","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["R01202","3395464","B11768","03-395-464","03-395-465","03-395-464","03-395-465","18-389-159","23016613","MT46060CM","AAJ64719AK","STYE1041","MDF-DU702VHA-PA","423990","50809213","01812125","1050026","DF0032173","15340152","R04052","18613397","23600971","23600970","1190309-BX","15340152","ER-IL56","14828246","ER-IL56","14828246","ER-IL56","14828246","INVOIC-6960","INVOIC-6960","INVOIC-6960","22363603","23600964","23600970","23600971","610895","NST-902021","NST-902021","NST-902021","Estimate # 57308","G323","Estimate # 57308","18111299","18111300","18111299","18111300","18111299","18111300","B33-179-492","B33-179-492","B33-179-492","1922084","13624500","FB0340923M","OH-30059255","FB012918","1050026","08757100D","CT-229410","15340152","R01202","NC9012769","22363606","22363603","R01202","23600970","23600971","B11768","R30859902","B07HM8QLBD","B079VWBFHF","435563","CHM01W403","435563","CHM01W403","435563","CHM01W403","B07HM8QLBD","08757100D","1050026","CT-229410","10128-244","76382-946","01829B","01829A","01829B","G323","G307","G321","R01830","G323","G307","G321","R01830","NC0097254","G323","G307","G321","R01830","72.694.306","10010031","NC0097254","6242391244","19148850","3395465","15340152","HS120637-50EA","7200656","220101197","R01552","R01202","ICUM9000H","89501-620","NC0097254","10010031","10128-244","1424596","72.694.306","B087127HRS","08757100D","R01202","1050026","CT-229410","DB-Y1200Y","G323","G307","G321","R01830","22031375","610895","309653","424711","424678","B0CG22L7FL","R01202","R01830","22130407","10024-388","G323","G307","G321","NC0097254","10010031","10128-244","ER-IL56","08757100D","15340152","159015R","CT-229410","1050026","R01202","NC0097254","G323","G307","G321","R01830","B260001","1420662","R01202","49LX32","CHM01W403","04-355-63","89501-620","NC0097254","410893","411071","23600964","72.694.306","10010031","137119CM","G323","G307","G321","R01830","R01202","R01202","NC0097254","R01202","10128-244","\nHS120637-50EA","10010031","89501-620","\nHS120637","1123-1840","R01202","15340152","R01552","76382-948","G323","G307","G321","R01830","NC0097254","R01202","R01202","23-600-970","10010072","10128-244","TA","1050026","08757100D","1812125","B11768","DF0032173","15340152","23600971","CT-229410","B08R1NJM9B","NC0767463","03-395-459","B0CG22L7FL","23-111-296","238909","22-130-407","G323","G307","R01830","G321","R1109","22349700","23600969","G323","G307","G321","R01830","72.694.306","13-711-9CM","R01202","B07HM8QLBD","72.694.306","G321","G323","G307","G321","76421-320","22349700","1159U90","23600969","NC0097254","B260001","G323","G307","G321","R01830","12565270","1181200777T","1126-7510","23100145","B260001","R01202","3410591","14955163","14955236","1812125","08757100D","1050026","CT-229410","17100437","\nB087127HRS","23600964","10855021","1159U90","1424596","G323","G307","R01202","C873D63","R01202","HS81121A-1000EA","HS8181","R01830","10010072","R01202","75836-228 (K226)","10128-244","R01202","3395464","1167824C","23600964","500015-745","sc-516726","B11768","DF0032173","R01552","13-711-9CM","48551","G307","G321","G323","R01202","15-340-152","0989812C","02-004-036","ENFIT1010GC","03-394-460","R01202","U127","03-395-464","22349700","R01202","C873D63","R01202","238909","23-600-971","C814M70","C880P91","C838N61","R01202","1180-8710","R01202","23-600-971","1120-8810","19125561","R01202","10-855-021","AAJ61525EQF","R01830","C838N61","C880P91","R01202","R01830","C838N61","C880P91","C814M70","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"left"},{"id":"po_number","name":"po_number","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["—","—","—","5910099","5910099","5910099","5910099","5909953","5901492","—","—","5903298","5896403","5889807","—","—","—","—","—","5880564","5880564","—","—","—","5454566","—","—","—","—","—","—","5838908","5838908","5838908","5834228","5818364","5818364","5818364","—","—","—","—","5783694","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","5765325","5765325","5765325","5765325","5765326","5765324","—","V60482273","3121783","V60482273","3121783","V60482273","3121783","—","V60424526","V60424526","—","—","—","—","—","—","—","—","—","\nV60214483","—","—","—","V60121860","V60121860","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","5689125","5689127","5683533","5683534","5682937","5682938","—","—","—","—","—","—","—","—","—","—","—","5679039","—","—","—","5665198","5665199","5665199","5665199","5665200","—","—","—","5665199","—","—","5648812","5648183","5648183","5648183","5648184","5648183","5648183","5646203","5645581","5645581","5645581","5645580","5645580","5645580","5637399","5637401","5637400","5637399","5629797","5627075","5623429","5623429","5623380","5623381","5622270","5622270","5619884","5619884","5619884","5619885","5619885","5620515","5605556","5454566","5601992","5601975","5592698","5592699","5586352","5586353","5586133","5586133","5568529","5568530","—","—","—","5585911","DR1458714","—","5563105","5563105","5564058","5564059","—","\n5560134","\n5560134","\n5560134","\n5560134","\n5560134","\n5560134","\n5560134","5560135","5556907","5556908","\n5554757","5554756","\n5554757","—","5549178","559178","5549178","5549181","5549176","—","5549179","5549179","5549178","5549431","5549431","—","5549434","554932","5541190","5541189","5542786","—","—","—","5532112","5532111","5532109","5532110","5532109","\n5532142","\n5532142","5530798","5530798","5530798","—","5527679","—","5527681","5518353","5518353","5518353","5518353","5518106","5518628","5518628","5518628","5518628","5518629","5518628","5518630","5518628","5513639","5513640","5514394","5511980","5511980","5511978","5511979","5504793","5504795","5504794","5504802","5504802","5504802","5504803","5504803","5497770","5497767","5497767","5497767","5497768","5497770","5497767","5497767","5490186","5488369","5488370","—","—","—","5474482","5474482","5474482","5474482","5448238","5445693","5445693","5445694","5445693","\n5423624","\n5423624","5423625","5387252","—","5318698","5298723","5298723","5298723","\n5296249","—","5267515","5267515","5267515","5267515","5267514","—","5234570","5234571","5234572","5234572","5228416","5228417","5228418","5228418","5228418","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"left"}],"filterable":true,"defaultPageSize":10,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":true,"showPageInfo":true,"minRows":1,"compact":true,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"none","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"white","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"black"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"white","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"black"},"cellStyle":{"fontWeight":"400"}},"elementId":"jedqnyhwjd","dataKey":"f90b1ca05cc53c7c9fba9a819ea4a38a"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style","tag.attribs.columns.4.style","tag.attribs.columns.5.style"],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="inventory" class="level3">
+<h3 data-anchor-id="inventory">Inventory</h3>
+<section id="supplies" class="level4">
+<h4 data-anchor-id="supplies">Supplies</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div id="exuysjbykn" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+#exuysjbykn table {
+  font-family: Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#exuysjbykn thead, #exuysjbykn tbody, #exuysjbykn tfoot, #exuysjbykn tr, #exuysjbykn td, #exuysjbykn th {
+  border-style: none;
+}
+
+#exuysjbykn p {
+  margin: 0;
+  padding: 0;
+}
+
+#exuysjbykn .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 3px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#exuysjbykn .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#exuysjbykn .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#exuysjbykn .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#exuysjbykn .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#exuysjbykn .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#exuysjbykn .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#exuysjbykn .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#exuysjbykn .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#exuysjbykn .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#exuysjbykn .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  vertical-align: middle;
+}
+
+#exuysjbykn .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#exuysjbykn .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#exuysjbykn .gt_row {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#exuysjbykn .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 0px;
+  border-right-color: #FFFFFF;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#exuysjbykn .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#exuysjbykn .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#exuysjbykn .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#exuysjbykn .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#exuysjbykn .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#exuysjbykn .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#exuysjbykn .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#exuysjbykn .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#exuysjbykn .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#exuysjbykn .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#exuysjbykn .gt_left {
+  text-align: left;
+}
+
+#exuysjbykn .gt_center {
+  text-align: center;
+}
+
+#exuysjbykn .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#exuysjbykn .gt_font_normal {
+  font-weight: normal;
+}
+
+#exuysjbykn .gt_font_bold {
+  font-weight: bold;
+}
+
+#exuysjbykn .gt_font_italic {
+  font-style: italic;
+}
+
+#exuysjbykn .gt_super {
+  font-size: 65%;
+}
+
+#exuysjbykn .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#exuysjbykn .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#exuysjbykn .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#exuysjbykn .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#exuysjbykn .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#exuysjbykn .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#exuysjbykn .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#exuysjbykn .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#exuysjbykn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+
+#exuysjbykn tbody tr:last-child {
+  border-bottom: 2px solid #ffffff00;
+}
+</style>
+<div id="exuysjbykn" class="reactable html-widget" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="exuysjbykn">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"study":["ICEMAN",null,null,null,null,null,null,"SPREAD","MRSA",null,null,null,null,null,null,null,null,null,null,null,null,null,"MERLIN",null,null,null,null,null,null,null,null,null,null,"PAINTS","STOP CDI","STOP CDI",null,null,null,null,null,null,null,"Semaphore","Lautenbach",null,"FMT/FACEMDRO","Li Lab",null,null,null,null,null,null,null,"STOPCDI/ACHEMY",null,"ICEMAN-> ALCHEMY"],"product":["50 ML Centrifuge Tubes, Thermo Sci - Blue Caps","Urine Complete Cup Kit","Plastic Gown Blue","Feces Tubes 107x25 mm","15 ml Saline Vial","15 mL Centrifuge Tubes","2 ml MicroCentrifuge Tubes","Manila Folers","Costar Plate 12 Well","5 mL Disposable Serological Pipette","Eswab Collection Kit","Transfer Pipettes Disposable Polyenthylene","Biological Substance Category B from Rancho","Germ Detection Gel","Sterile Cotton Tip Applicators","Copper Beige Gown","Sterilization Pouches","Innoculating Loops/Needle 1 ul","L Shaped Spreaders","Used Posters for Presentation","Uline Bubble mailers","BioHazard Bag","Uline Insulated Mailers","Uline Bubble mailers","Therapak medium canister","ESwab Collection Kit","Facemasks (plastic wrap aorund head)","FLOQ Swabs (Pink)","N95 Mask","81 Cell Dividers 2\"","Inoculating Loops 10 ul","Biobanking Tubes 600 ul","Metallic Mailers Insulated","Tub of Culture Swabs, Ziploc Bags and Rubber Gloves","Reclosable Pouch Bags","Stool Hats","Cricut Cutting Machine","Toner Cartridge TN-630","Toner Cartridge HP 35A","Small Styrofoam Shipping Container","Large Styrofoam Shipping Container","Styrofoam shipping container","Cooler","FLOQ Swabs 100 mm","Filtered Pipette Tips 10-200 ul","200 ul microtips Pippete","Digital Thermometer","96 well V bottom Culture Plates","Culture Swabs","White Gowns PPE","Surgical Tape","Stir Straws","Cotton Tip Applicators","PCR Plates","Stytrofoam shipping containers (1 Large)","Stool Hats","Urine Complete Cup Kit","COPAN Swabs"],"quantity":["350 (25 per sleeve)","50","Bag ~100","5 bags (50 per sleeve)","432","500","50","5 Boxes","500","3  cases","500","500 x 10 boxes","20 boxes","150","150","5","250","1000","2000","2","3 boxes ~150","~3500","1 box ~50","1 box ~150","190","5","~10","5000","150","150","2000","960 (5 packs)","25","---","2000","3-4 Boxes","1","3","2","16","2","4","1","5600","10000","~4000","77","1 box (100)","~50","100","12","1000","200","10","4","300","50","400"],"location":["Closet on 7","Closet on 7","517 JP","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7 (725)","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","725","726","726 and 725","725","725","719","725","717","717","717","717","717","717","717","717","717","717","717","717","711","711","711"],"expiration_date":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"44136","43291",null,null,null,null,null,null,"44652",null,"April and July 24",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"45489",null,null,null,null,null,null,null,null,null,null,null,null,null,"45489"],"po_number":["NA","NA","NA","NA",1047678,"NA","NA","NA",4394655,"NA",491293471,"NA","NA","NA","NA","NA","NA","NA",3524898,"NA","NA","NA","NA",4578985,4207433,"NA","NA",2505285,4482725,4733313,4817973,"NA","NA","NA","NA","NA","NA",4582670,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"]},"columns":[{"id":"study","name":"study","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["ICEMAN","—","—","—","—","—","—","SPREAD","MRSA","—","—","—","—","—","—","—","—","—","—","—","—","—","MERLIN","—","—","—","—","—","—","—","—","—","—","PAINTS","STOP CDI","STOP CDI","—","—","—","—","—","—","—","Semaphore","Lautenbach","—","FMT/FACEMDRO","Li Lab","—","—","—","—","—","—","—","STOPCDI/ACHEMY","—","ICEMAN-&gt; ALCHEMY"],"html":true,"align":"left"},{"id":"product","name":"product","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["50 ML Centrifuge Tubes, Thermo Sci - Blue Caps","Urine Complete Cup Kit","Plastic Gown Blue","Feces Tubes 107x25 mm","15 ml Saline Vial","15 mL Centrifuge Tubes","2 ml MicroCentrifuge Tubes","Manila Folers","Costar Plate 12 Well","5 mL Disposable Serological Pipette","Eswab Collection Kit","Transfer Pipettes Disposable Polyenthylene","Biological Substance Category B from Rancho","Germ Detection Gel","Sterile Cotton Tip Applicators","Copper Beige Gown","Sterilization Pouches","Innoculating Loops/Needle 1 ul","L Shaped Spreaders","Used Posters for Presentation","Uline Bubble mailers","BioHazard Bag","Uline Insulated Mailers","Uline Bubble mailers","Therapak medium canister","ESwab Collection Kit","Facemasks (plastic wrap aorund head)","FLOQ Swabs (Pink)","N95 Mask","81 Cell Dividers 2\"","Inoculating Loops 10 ul","Biobanking Tubes 600 ul","Metallic Mailers Insulated","Tub of Culture Swabs, Ziploc Bags and Rubber Gloves","Reclosable Pouch Bags","Stool Hats","Cricut Cutting Machine","Toner Cartridge TN-630","Toner Cartridge HP 35A","Small Styrofoam Shipping Container","Large Styrofoam Shipping Container","Styrofoam shipping container","Cooler","FLOQ Swabs 100 mm","Filtered Pipette Tips 10-200 ul","200 ul microtips Pippete","Digital Thermometer","96 well V bottom Culture Plates","Culture Swabs","White Gowns PPE","Surgical Tape","Stir Straws","Cotton Tip Applicators","PCR Plates","Stytrofoam shipping containers (1 Large)","Stool Hats","Urine Complete Cup Kit","COPAN Swabs"],"html":true,"align":"left"},{"id":"quantity","name":"quantity","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["350 (25 per sleeve)","50","Bag ~100","5 bags (50 per sleeve)","432","500","50","5 Boxes","500","3  cases","500","500 x 10 boxes","20 boxes","150","150","5","250","1000","2000","2","3 boxes ~150","~3500","1 box ~50","1 box ~150","190","5","~10","5000","150","150","2000","960 (5 packs)","25","---","2000","3-4 Boxes","1","3","2","16","2","4","1","5600","10000","~4000","77","1 box (100)","~50","100","12","1000","200","10","4","300","50","400"],"html":true,"align":"left"},{"id":"location","name":"location","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["Closet on 7","Closet on 7","517 JP","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7 (725)","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","Closet on 7","725","726","726 and 725","725","725","719","725","717","717","717","717","717","717","717","717","717","717","717","717","711","711","711"],"html":true,"align":"left"},{"id":"expiration_date","name":"expiration_date","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","44136","43291","—","—","—","—","—","—","44652","—","April and July 24","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","45489","—","—","—","—","—","—","—","—","—","—","—","—","—","45489"],"html":true,"align":"left"},{"id":"po_number","name":"po_number","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["—","—","—","—","1047678","—","—","—","4394655","—","491293471","—","—","—","—","—","—","—","3524898","—","—","—","—","4578985","4207433","—","—","2505285","4482725","4733313","4817973","—","—","—","—","—","—","4582670","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—","—"],"html":true,"align":"right"}],"filterable":true,"defaultPageSize":10,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":true,"showPageInfo":true,"minRows":1,"compact":true,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"none","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"white","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"black"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"white","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"black"},"cellStyle":{"fontWeight":"400"}},"elementId":"exuysjbykn","dataKey":"0940b6e827df2b521b979c96c5e651df"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style","tag.attribs.columns.4.style","tag.attribs.columns.5.style"],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="equipment" class="level4">
+<h4 data-anchor-id="equipment">Equipment</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div id="nnjovintjx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+#nnjovintjx table {
+  font-family: Cairo, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#nnjovintjx thead, #nnjovintjx tbody, #nnjovintjx tfoot, #nnjovintjx tr, #nnjovintjx td, #nnjovintjx th {
+  border-style: none;
+}
+
+#nnjovintjx p {
+  margin: 0;
+  padding: 0;
+}
+
+#nnjovintjx .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 3px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#nnjovintjx .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#nnjovintjx .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#nnjovintjx .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#nnjovintjx .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#nnjovintjx .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#nnjovintjx .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#nnjovintjx .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #000000;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#nnjovintjx .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#nnjovintjx .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#nnjovintjx .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #FFFFFF;
+  vertical-align: middle;
+}
+
+#nnjovintjx .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#nnjovintjx .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#nnjovintjx .gt_row {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#nnjovintjx .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 0px;
+  border-right-color: #FFFFFF;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nnjovintjx .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#nnjovintjx .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#nnjovintjx .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#nnjovintjx .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nnjovintjx .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#nnjovintjx .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nnjovintjx .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#nnjovintjx .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nnjovintjx .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#nnjovintjx .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nnjovintjx .gt_left {
+  text-align: left;
+}
+
+#nnjovintjx .gt_center {
+  text-align: center;
+}
+
+#nnjovintjx .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#nnjovintjx .gt_font_normal {
+  font-weight: normal;
+}
+
+#nnjovintjx .gt_font_bold {
+  font-weight: bold;
+}
+
+#nnjovintjx .gt_font_italic {
+  font-style: italic;
+}
+
+#nnjovintjx .gt_super {
+  font-size: 65%;
+}
+
+#nnjovintjx .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#nnjovintjx .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#nnjovintjx .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#nnjovintjx .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#nnjovintjx .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#nnjovintjx .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#nnjovintjx .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#nnjovintjx .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#nnjovintjx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+
+#nnjovintjx tbody tr:last-child {
+  border-bottom: 2px solid #ffffff00;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="equipment_class">equipment_class</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="equipment_category_and_description">equipment_category_and_description</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="make">make</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="model">model</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="border-top-width: 0px; border-top-style: solid; border-top-color: black; font-family: Chivo; font-size: 14px; vertical-align: bottom; font-weight: 200; text-transform: uppercase;" scope="col" id="location">location</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="equipment_class" class="gt_row gt_left">Centrifuge</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES Centrifuge Thermosci</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">Sorvall X4 Pro-MD</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Centrifuge</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES Centrifuge HighPlate Rotor</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">HighPLate 6000 Microplate</td>
+<td headers="location" class="gt_row gt_left">517 JP inside Centrifuge</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Cycler</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Vetri 96 Well Thermal Cycler</td>
+<td headers="make" class="gt_row gt_left">Vertri</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Cycler</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Thermo Cycler (Heated Stirrer Plates)</td>
+<td headers="make" class="gt_row gt_left">—</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES 1 Panasonic MDFU76VC</td>
+<td headers="make" class="gt_row gt_left">Panasonic</td>
+<td headers="model" class="gt_row gt_left">MDFU76VC</td>
+<td headers="location" class="gt_row gt_left">511 Johnson Pav (JP hall)</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES 2 PHCBI MDF-DU702VH</td>
+<td headers="make" class="gt_row gt_left">PHCBI</td>
+<td headers="model" class="gt_row gt_left">MDF-DU702VH</td>
+<td headers="location" class="gt_row gt_left">511 Johnson Pav (JP hall)</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES Lab -20 Aegis (Smaller)</td>
+<td headers="make" class="gt_row gt_left">Aegis</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 (outcove)</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">SPREAD Thermosci TSX500086D</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">TSX500086D</td>
+<td headers="location" class="gt_row gt_left">511 Johnson Pav (JP hall)</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">SEMAPHORE Heracell 150 Incubator Freezer</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">Heracell 150</td>
+<td headers="location" class="gt_row gt_left">517 Outcove</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Micro</td>
+<td headers="make" class="gt_row gt_left">Panasonic</td>
+<td headers="model" class="gt_row gt_left">MDF-U76VA-PA</td>
+<td headers="location" class="gt_row gt_left">4 Gates</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">David Freezer (Aegis Monitor)</td>
+<td headers="make" class="gt_row gt_left">PHCBI</td>
+<td headers="model" class="gt_row gt_left">MDF-DU702VH</td>
+<td headers="location" class="gt_row gt_left">Stemmler Freezer Farm</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Ebb Freezer (Han) (Aegis Monitor)</td>
+<td headers="make" class="gt_row gt_left">Panasonic</td>
+<td headers="model" class="gt_row gt_left">MDF-DU702VH</td>
+<td headers="location" class="gt_row gt_left">Stemmler Freezer Farm</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Freezer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Aegis Freezer (MOTION)</td>
+<td headers="make" class="gt_row gt_left">Aegis</td>
+<td headers="model" class="gt_row gt_left">GL-U-28M</td>
+<td headers="location" class="gt_row gt_left">Stemmler Freezer Farm</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Fridge</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES Fridge</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">TSG REF 45 PNT SLIDE 115V/60HZ</td>
+<td headers="location" class="gt_row gt_left">511 (hall)</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Fridge</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES Fridge 2</td>
+<td headers="make" class="gt_row gt_left">Aegis</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Fridge</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">QuantStudio</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">QuantStudio5</td>
+<td headers="location" class="gt_row gt_left">514 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Fridge</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Computer Paired</td>
+<td headers="make" class="gt_row gt_left">Dell Laptop</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">514 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Hood</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">1 Biogard Hood</td>
+<td headers="make" class="gt_row gt_left">Biogard</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Hoods</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Thermo 1300 Series A2</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">1300 Series A2</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Luminex</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Luminex Machine (50k)</td>
+<td headers="make" class="gt_row gt_left">—</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">Blockley Hallway</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Mixer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Vortex Mixer</td>
+<td headers="make" class="gt_row gt_left">—</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Pipette</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Pipette (Multi Channel)</td>
+<td headers="make" class="gt_row gt_left">—</td>
+<td headers="model" class="gt_row gt_left">—</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Plate Reader</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Sprectrostar Omega</td>
+<td headers="make" class="gt_row gt_left">BMG Lab Tech</td>
+<td headers="model" class="gt_row gt_left">Spectrostar Omega</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Plate Reader</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Spectrostar Nano</td>
+<td headers="make" class="gt_row gt_left">BMG Lab Tech</td>
+<td headers="model" class="gt_row gt_left">Spectrostar Nano</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Printer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Brady Label Printer i33000 (ARES)</td>
+<td headers="make" class="gt_row gt_left">Brady</td>
+<td headers="model" class="gt_row gt_left">i33000</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Printer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Brady Label Printer i33000 (717 blk)</td>
+<td headers="make" class="gt_row gt_left">Brady</td>
+<td headers="model" class="gt_row gt_left">i33000</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Printer</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">Brady Label Printer i33000 (PMT)</td>
+<td headers="make" class="gt_row gt_left">Brady</td>
+<td headers="model" class="gt_row gt_left">i33000</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Shaker</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">ARES Shaker Thermosci MAX Q 400</td>
+<td headers="make" class="gt_row gt_left">ThermoFisher</td>
+<td headers="model" class="gt_row gt_left">MaxQ 40000</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+    <tr><td headers="equipment_class" class="gt_row gt_left">Station</td>
+<td headers="equipment_category_and_description" class="gt_row gt_left">2 CleanPrep Station Mystaire</td>
+<td headers="make" class="gt_row gt_left">Mystaire</td>
+<td headers="model" class="gt_row gt_left">Clean Prep</td>
+<td headers="location" class="gt_row gt_left">517 JP</td></tr>
+  </tbody>
+  
+</table>
+</div>
+</div>
+</div>
+<p><br></p>
+<p><br></p>
+<p><br></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/motionlab\.site");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Software licensed under the <a href="LICENSE">MIT License</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
