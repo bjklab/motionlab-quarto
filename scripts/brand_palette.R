@@ -6,7 +6,7 @@ brand_ramp <- function(n) {
   grDevices::colorRampPalette(c(
     brand_colors[["theme-blue"]],
     brand_colors[["theme-red"]],
-    brand_colors[["theme-grey"]]
+    brand_colors[["theme-white"]]
   ))(n)
 }
 
