@@ -1,103 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://motionlab.site/lab_schedule.html</loc>
-    <lastmod>2026-11-29T21:16:30.831Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/lims_notes.html</loc>
-    <lastmod>2026-11-29T21:16:30.831Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/lab_project_overview.html</loc>
-    <lastmod>2026-11-30T04:48:50.738Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/journal_publications.html</loc>
-    <lastmod>2026-11-29T22:10:17.180Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/dashboards.html</loc>
-    <lastmod>2026-11-29T21:16:30.828Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/discussion_topics.html</loc>
-    <lastmod>2026-11-29T22:10:17.193Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/training.html</loc>
-    <lastmod>2026-11-29T21:16:30.835Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/index.html</loc>
-    <lastmod>2026-11-30T04:53:31.889Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/code_tools.html</loc>
-    <lastmod>2026-11-29T21:16:30.826Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/news.html</loc>
-    <lastmod>2026-11-29T21:16:30.832Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/adverse_events.html</loc>
-    <lastmod>2026-11-29T21:16:30.825Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/project_tasks.html</loc>
-    <lastmod>2026-11-29T21:16:30.833Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/cstar.html</loc>
-    <lastmod>2026-11-29T21:16:30.827Z</lastmod>
+    <loc>https://motionlab.site/resources.html</loc>
+    <lastmod>2026-11-30T18:14:41.683Z</lastmod>
   </url>
   <url>
     <loc>https://motionlab.site/posts/2023-12-20-welcome-to-the-motion-lab/welcome-to-the-motion-lab.html</loc>
-    <lastmod>2026-11-29T20:56:02.176Z</lastmod>
+    <lastmod>2026-11-30T18:14:41.587Z</lastmod>
   </url>
   <url>
-    <loc>https://motionlab.site/facilities.html</loc>
-    <lastmod>2026-11-29T21:16:30.829Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/collabs.html</loc>
-    <lastmod>2026-11-29T21:16:30.827Z</lastmod>
+    <loc>https://motionlab.site/cstar.html</loc>
+    <lastmod>2026-11-30T18:14:41.333Z</lastmod>
   </url>
   <url>
     <loc>https://motionlab.site/preprints.html</loc>
-    <lastmod>2026-11-29T22:10:17.183Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/projects.html</loc>
-    <lastmod>2026-11-29T21:16:30.833Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/codelibrary.html</loc>
-    <lastmod>2026-11-29T21:16:30.826Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/motion_team.html</loc>
-    <lastmod>2026-11-29T22:08:12.839Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/onboarding.html</loc>
-    <lastmod>2026-11-29T22:10:17.186Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/orders_and_inventory.html</loc>
-    <lastmod>2026-11-29T21:16:30.832Z</lastmod>
+    <lastmod>2026-11-30T18:14:41.587Z</lastmod>
   </url>
   <url>
     <loc>https://motionlab.site/biorepos.html</loc>
-    <lastmod>2026-11-29T21:16:30.826Z</lastmod>
-  </url>
-  <url>
-    <loc>https://motionlab.site/resources.html</loc>
-    <lastmod>2026-11-29T21:16:30.834Z</lastmod>
+    <lastmod>2026-11-30T18:14:41.333Z</lastmod>
   </url>
   <url>
     <loc>https://motionlab.site/protocols.html</loc>
-    <lastmod>2026-11-29T22:10:17.189Z</lastmod>
+    <lastmod>2026-11-30T18:14:41.605Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/orders_and_inventory.html</loc>
+    <lastmod>2026-11-30T18:14:41.553Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/code_tools.html</loc>
+    <lastmod>2026-11-30T18:14:41.333Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/facilities.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/projects.html</loc>
+    <lastmod>2026-11-30T18:14:41.605Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/discussion_topics.html</loc>
+    <lastmod>2026-11-30T18:14:41.381Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/lab_schedule.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/journal_publications.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/adverse_events.html</loc>
+    <lastmod>2026-11-30T18:14:41.320Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/index.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/collabs.html</loc>
+    <lastmod>2026-11-30T18:14:41.333Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/lab_project_overview.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/motion_team.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/codelibrary.html</loc>
+    <lastmod>2026-11-30T18:14:41.333Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/lims_notes.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/news.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/project_tasks.html</loc>
+    <lastmod>2026-11-30T18:14:41.605Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/onboarding.html</loc>
+    <lastmod>2026-11-30T18:14:41.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/dashboards.html</loc>
+    <lastmod>2026-11-30T18:14:41.337Z</lastmod>
+  </url>
+  <url>
+    <loc>https://motionlab.site/training.html</loc>
+    <lastmod>2026-11-30T18:14:41.684Z</lastmod>
   </url>
 </urlset>
