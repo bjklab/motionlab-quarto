@@ -1,97 +1,169 @@
 /*-- scss:defaults --*/
-// Colors are defined in _brand.yml (navbar/footer colors set there too).
+// All colors and fonts are defined in _brand.yml.
 
 
 /*-- scss:rules --*/
 // Aliases for the _brand.yml palette
-$theme-blue: $brand-theme-blue;
 $theme-red: $brand-theme-red;
-$theme-grey: $brand-theme-grey;
 $theme-white: $brand-theme-white;
-$theme-black: $brand-theme-black;
+$ui-bg: $brand-ui-bg;
+$ui-surface: $brand-ui-surface;
+$ui-surface-2: $brand-ui-surface-2;
+$ui-line: $brand-ui-line;
+$ui-line-strong: $brand-ui-line-strong;
+$ui-ink: $brand-ui-ink;
+$ui-ink-dim: $brand-ui-ink-dim;
+$ui-ink-muted: $brand-ui-ink-muted;
+$ui-accent: $brand-ui-accent;
+$font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+$radius: 11px;
+$radius-sm: 6px;
 
-// Navbar: Comfortaa like the distill site, red on hover
+// Brand red, lightened so it reads on the dark background (hover highlight)
+$hover-red: mix($theme-red, $theme-white, 55%);
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* ---- Navbar ---- */
 .navbar {
-  font-family: "Comfortaa", sans-serif;
-  font-size: 22px;
-  .navbar-title { font-size: 24px; }
+  border-bottom: 1px solid $ui-line;
+  font-size: 14.5px;
+  font-weight: 500;
 
-  .navbar-brand, .nav-link {
-    color: $theme-white;
+  .navbar-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: $ui-ink;
   }
-  // Text-only hover; brand red is lightened so it stays legible on navy
+  .nav-link { color: $ui-ink-dim; }
+
+  // Text-only hover (no background change)
   .nav-link:hover, .nav-link:focus, .navbar-brand:hover, .navbar-brand:focus,
-  .nav-link.show, .dropdown-toggle:hover {
-    color: mix($theme-red, $theme-white, 55%) !important;
+  .nav-link.show, .dropdown-toggle:hover, .nav-link.active {
+    color: $hover-red !important;
     background-color: transparent !important;
   }
+  .navbar-brand:hover .navbar-title { color: $hover-red; }
+
   .dropdown-menu {
-    background-color: $theme-white;
-    .dropdown-item { font-size: 18px; }
+    background-color: $ui-surface;
+    border: 1px solid $ui-line;
+    border-radius: $radius-sm;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    .dropdown-item { font-size: 14px; color: $ui-ink-dim; }
     .dropdown-item:hover, .dropdown-item:focus {
-      color: $theme-red;
+      color: $hover-red;
       background-color: transparent;
     }
   }
 }
 
+/* ---- Footer ---- */
 .nav-footer {
-  font-size: 12px;
-  color: $theme-white;
-  border-top: 3px solid $theme-red;
-  a { color: $theme-white; text-decoration: underline; }
-  a:hover { color: $theme-red; }
-}
-
-a:hover { color: $theme-red; }
-
-h1, h2, h3, h4 { font-weight: 400; }
-.title { font-size: 30px; }
-
-// Distill-like heading scale
-h3 { font-size: 1.15rem; margin-top: 2rem; }
-h4 {
-  font-size: 0.8rem;
-  text-transform: uppercase;
+  border-top: 1px solid $ui-line;
+  font-family: $font-mono;
+  font-size: 11.5px;
   letter-spacing: 0.02em;
-  margin-top: 1.5rem;
+  color: $ui-ink-muted;
+  a { color: $ui-ink-dim; text-decoration: none; }
+  a:hover { color: $hover-red; }
 }
 
-// Full-width rule under the page title, as on distill pages
+/* ---- Typography ---- */
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, .title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.title { font-size: clamp(1.65rem, 2.4vw, 2.25rem); }
+h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+// Small mono section labels, like the reference site's "INVENTORY" labels
+h4 {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $ui-ink-dim;
+  margin-top: 1.75rem;
+}
+
+p, li { color: $ui-ink; }
+strong, b { font-weight: 600; }
+
+// Rule under the page title
 #title-block-header {
-  border-bottom: 1px solid rgba($theme-black, 0.1);
+  border-bottom: 1px solid $ui-line;
   padding-bottom: 1rem;
   margin-bottom: 1.5rem;
 }
+#title-block-header:not(:has(h1)) { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 
-// Keep DOI links / short codes from wrapping character-by-character in gt tables
+/* ---- Surfaces ---- */
+// Code blocks as dark cards
+div.sourceCode, pre {
+  background-color: $ui-surface !important;
+  border: 1px solid $ui-line;
+  border-radius: $radius-sm;
+}
+code { color: $ui-ink; }
+:not(pre) > code {
+  background-color: $ui-surface-2;
+  border: 1px solid $ui-line;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+// gt tables keep their light brand styling; present them as rounded cards
+.cell-output-display:has(.gt_table) > div,
+div:has(> table.gt_table) {
+  border-radius: $radius;
+  overflow: hidden;
+}
 .gt_table td a[href*="doi.org"] { white-space: nowrap; }
+// Links inside light gt tables need a darker shade than the dark-page accent
+.gt_table a { color: darken($ui-accent, 35%); }
+
+// Keep gt headshot images at their natural aspect ratio
+.gt_table img { max-width: none; width: auto; }
+.gt_table td:first-child:has(img) { min-width: 300px; }
+
+// Images, figures and embedded dashboards
+.cell-output-display img, main img.img-fluid { border-radius: $radius; }
+iframe {
+  max-width: 100%;
+  border-radius: $radius;
+  border: 1px solid $ui-line !important;
+}
+
+// Collapsible dashboard / training sections as bordered rows
+details {
+  background-color: $ui-surface;
+  border: 1px solid $ui-line;
+  border-radius: $radius-sm;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.6rem;
+  > summary { color: $ui-ink; font-weight: 500; }
+  &[open] > summary { margin-bottom: 0.6rem; }
+}
+
+// Post listing cards
+.quarto-listing-default .quarto-post {
+  background-color: $ui-surface;
+  border: 1px solid $ui-line;
+  border-radius: $radius;
+  padding: 1rem 1.25rem;
+  .listing-title { color: $ui-ink; }
+  .listing-description, .listing-date, .listing-author { color: $ui-ink-dim; }
+  .listing-date { font-family: $font-mono; font-size: 12px; }
+}
 
 // Distill helper classes kept for content that uses them
 .pull-left { float: left; width: 47%; }
 .pull-right { float: right; width: 47%; }
-
-// Frame iframes (C-STAR plots) like distill
-iframe { max-width: 100%; }
-
-// Post listing cards on the grey background
-.quarto-listing-default .quarto-post {
-  background-color: rgba($theme-white, 0.6);
-  border-radius: 6px;
-  padding: 1rem;
-}
-
-// Keep gt headshot images at their natural aspect ratio (Bootstrap squeezes them)
-.gt_table img {
-  max-width: none;
-  width: auto;
-}
-.gt_table td:first-child:has(img) {
-  min-width: 300px;
-}
-
-// Collapsible dashboard headers: Quarto mutes <summary> text by default
-details > summary { color: $theme-black; }
-
-// Pages without a visible title (home) shouldn't draw the title rule
-#title-block-header:not(:has(h1)) { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }

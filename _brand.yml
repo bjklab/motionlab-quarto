@@ -7,48 +7,67 @@ meta:
 logo:
   images:
     icon: M4_brand.svg
-    banner: anim_motionlab_logo_brand.gif
+    banner: anim_motionlab_logo_brand_dark.gif
   small: icon
 
 color:
   palette:
+    # Brand identity colors: used for logos, animation, and table highlights
     theme-blue: "#011F5B"
     theme-red: "#990000"
     theme-grey: "#D3D3D3"   # CSS 'lightgrey'
     theme-black: "#000000"
     theme-white: "#FFFFFF"
-  background: theme-grey
-  foreground: theme-black
-  primary: theme-blue
+    # Dark-mode site chrome (matches bjklab.github.io/motionlab-map)
+    ui-bg: "#0e1014"
+    ui-surface: "#15181f"
+    ui-surface-2: "#1b2029"
+    ui-line: "#252b36"
+    ui-line-strong: "#374152"
+    ui-ink: "#edf1f7"
+    ui-ink-dim: "#9aa5b5"
+    ui-ink-muted: "#6f7a8b"
+    ui-accent: "#6ea8fe"
+  background: ui-bg
+  foreground: ui-ink
+  primary: ui-accent
   secondary: theme-red
   danger: theme-red
   light: theme-white
-  dark: theme-black
+  dark: ui-bg
 
 typography:
   fonts:
-    - family: Roboto
+    - family: Public Sans
       source: google
-    - family: Comfortaa
+      weight: [400, 500, 600]
+    - family: Bricolage Grotesque
       source: google
+      weight: [500, 600, 700]
+    - family: JetBrains Mono
+      source: google
+      weight: [400, 500, 600]
   base:
-    family: Roboto
-    size: 1.2rem
+    family: Public Sans
+    size: 15px
+    line-height: 1.6
   headings:
-    family: Comfortaa
-    weight: 400
-    color: theme-black
+    family: Bricolage Grotesque
+    weight: 600
+    color: ui-ink
   monospace:
-    family: monospace
-    size: 14px
+    family: JetBrains Mono
+    size: 0.85em
   link:
-    color: theme-blue
+    color: ui-accent
 
 defaults:
   bootstrap:
     defaults:
-      navbar-bg: $brand-theme-blue
-      navbar-fg: $brand-theme-white
-      navbar-hl: $brand-theme-grey
-      footer-bg: $brand-theme-blue
-      footer-fg: $brand-theme-white
+      navbar-bg: $brand-ui-bg
+      navbar-fg: $brand-ui-ink-dim
+      navbar-hl: $brand-ui-ink
+      footer-bg: $brand-ui-bg
+      footer-fg: $brand-ui-ink-muted
+      code-block-bg: $brand-ui-surface
+      border-color: $brand-ui-line

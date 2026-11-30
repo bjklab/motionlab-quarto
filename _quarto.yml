@@ -97,6 +97,7 @@ format:
     toc: false
     anchor-sections: false
     code-copy: true
+    highlight-style: github-dark
     smooth-scroll: true
     # gt tables carry their own styling; stop Quarto/Bootstrap from re-parsing them
     html-table-processing: none
