@@ -2,49 +2,27 @@
 title: "Lab Meeting Discussion Topics"
 ---
 
-```{r, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset", fig.width=6}
+```{r discussion_topics}
+#| column: body-outset
 
-#' #################################
-#' load libraries and set seed
-#' #################################
 library(tidyverse)
 library(gt)
-library(gtExtras)
 source(here::here("scripts/brand_palette.R"))
 
-#' add gt formatting functions
-#' source("./scripts/gt_themes.R")
+discussion_topics_tib <- read_sheet_cached(
+  url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTjJNeBJ2kqxHJTnhXWrLUyvgHnfJQwKDgu1fuAuIqFsrRdScvyhAIAzoC61c0nqT_UJZBdNOSPF84k/pub?gid=0&single=true&output=csv",
+  cache_path = "discussion_topics/discussion_topics.csv"
+)
 
-
-#' #################################
-#'  read and format citation data
-#' #################################
-
-read_csv(file = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTjJNeBJ2kqxHJTnhXWrLUyvgHnfJQwKDgu1fuAuIqFsrRdScvyhAIAzoC61c0nqT_UJZBdNOSPF84k/pub?gid=0&single=true&output=csv") %>%
-  identity() -> discussion_topics_tib
-#discussion_topics_tib
-
-discussion_topics_tib |> 
-  write_csv("discussion_topics/discussion_topics.csv")
-
-discussion_topics_tib |> 
-  gt() |> 
-  gt::sub_missing() |> 
-  gtExtras::gt_highlight_rows(rows = Priority == "now",
-                              fill = brand_highlight) |> 
-  gt::cols_hide(Priority) |> 
-  gtExtras::gt_theme_538()
-
-
-
-
-
+discussion_topics_tib |>
+  gt() |>
+  gt_theme_motion() |>
+  gt::tab_style(
+    style = list(
+      gt::cell_fill(color = brand_highlight),
+      gt::cell_text(color = brand_colors[["ui-ink"]], weight = "500")
+    ),
+    locations = gt::cells_body(rows = Priority == "now")
+  ) |>
+  gt::cols_hide(Priority)
 ```
-
-<br>
-
-<br>
-
-<br>
-
-<br>

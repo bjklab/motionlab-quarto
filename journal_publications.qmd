@@ -2,97 +2,72 @@
 title: "Publications"
 ---
 
-```{r, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, fig.align='center', out.width='90%', fig.retina=2}
+```{r publications}
+#| column: body-outset
 
-knitr::opts_chunk$set(echo = FALSE)
-
-```
-
-```{r publications, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset", fig.width=6}
-
-#' #################################
-#' load libraries and set seed
-#' #################################
 library(tidyverse)
 library(gt)
-library(gtExtras)
 source(here::here("scripts/brand_palette.R"))
 
+# Load cached DOIs and only fetch entries not yet in pubs/doi.rds
+dois <- read_lines("pubs/doi.txt") |>
+  str_trim() |>
+  discard(~ !nzchar(.x))
 
-#' #####################################
-#' curl DOIs to bibtex
-#' #####################################
-read_lines("pubs/doi.txt") |> 
-  enframe(value = "doi") |> 
-  select(doi) |> 
-  mutate(url = paste0("https://doi.org/", doi)) |> 
-  mutate(curl_query = paste0("curl -LH 'Accept: application/x-bibtex' ", url)) |> 
-  mutate(bib = map(.x = curl_query, .f = ~ system(.x, intern = TRUE))) |> 
-  identity() -> doi_tib
+cached <- if (file.exists("pubs/doi.rds")) read_rds("pubs/doi.rds") else tibble(doi = character(), url = character(), curl_query = character(), bib = list())
+missing_dois <- setdiff(dois, cached$doi)
 
-doi_tib |> 
-  filter(grepl("not found", tolower(bib)) == FALSE) |>   
-  pull(bib) |> 
-  paste0(collapse = "\n \n") |> 
-  write_lines(file = "pubs/doi.bib")
+if (length(missing_dois) > 0) {
+  fetched <- tibble(doi = missing_dois) |>
+    mutate(
+      url = paste0("https://doi.org/", doi),
+      curl_query = paste0("curl -sLH 'Accept: application/x-bibtex' ", url),
+      bib = map(curl_query, ~ tryCatch(system(.x, intern = TRUE), error = function(e) "not found"))
+    )
+  doi_tib <- bind_rows(cached, fetched) |>
+    filter(doi %in% dois)
+  doi_tib |>
+    filter(!grepl("not found", tolower(bib))) |>
+    pull(bib) |>
+    paste0(collapse = "\n \n") |>
+    write_lines(file = "pubs/doi.bib")
+  write_rds(doi_tib, "pubs/doi.rds")
+} else {
+  doi_tib <- cached |> filter(doi %in% dois)
+}
 
-doi_tib |> 
-  write_rds("pubs/doi.rds")
-
-
-#' #####################################
-#' put bibtex in tabular form & join with links
-#' #####################################
-
-doi_tib |> 
-  # filter out missing bibtex
-  filter(grepl("not found", tolower(bib)) == FALSE) |>   
-  # format data for presentation
-  mutate(year = stringr::str_match(string = bib, pattern = "year\\=\\{\\s*(.*?)\\s*\\}")[,2]) |> 
-  mutate(authors = stringr::str_match(string = bib, pattern = "author\\=\\{\\s*(.*?)\\s*\\}")[,2]) |> 
-  mutate(title = stringr::str_match(string = bib, pattern = "title\\=\\{\\s*(.*?)\\s*\\}")[,2]) |> 
-  mutate(journal = stringr::str_match(string = bib, pattern = "journal\\=\\{\\s*(.*?)\\s*\\}")[,2]) |> 
-  mutate(journal = replace(journal, is.na(journal), "preprint")) |> 
-  mutate(publisher = stringr::str_match(string = bib, pattern = "publisher\\=\\{\\s*(.*?)\\s*\\}")[,2]) |> 
-  mutate(url = stringr::str_match(string = bib, pattern = "year\\=\\{\\s*(.*?)\\s*\\}")[,2]) |> 
-  mutate(journal = gsub("&amp;", "&", journal)) |> 
-  mutate(authors = gsub(" and", ";", authors)) |> 
-  arrange(desc(year), title) |> 
-  rename_all(.funs = ~ stringr::str_to_title(.x)) |> 
-  rename("DOI" = "Doi") |> 
-  # add html links
-  mutate(DOI = map(.x = DOI, .f = ~ htmltools::a(href = paste0("https://doi.org/", .x), .x)),
-        DOI = map(.x = DOI, .f = ~ gt::html(as.character(.x)))) |> 
-  identity() -> bib_tib
-
-bib_tib |> 
-  # remove preprints
-  filter(Journal != "preprint") |> 
-  # check order
-  arrange(desc(Year), Title) |> 
-  select(Year, Authors, Title, Journal, DOI) |> 
-  gt() |> 
-  gt::sub_missing() |> 
-  gtExtras::gt_theme_538() |> 
-  gt::data_color(columns = Year,
-                 method = "factor",
-                 palette = brand_ramp(n = n_distinct(filter(bib_tib, Journal != "preprint")$Year)),
-                 #palette = brand_ramp(n = n_distinct(bib_tib$Year)),
-                 domain = NULL,
-                 reverse = FALSE
+bib_tib <- doi_tib |>
+  mutate(bib_str = map_chr(bib, ~ paste(.x, collapse = " "))) |>
+  filter(!grepl("not found", tolower(bib_str))) |>
+  mutate(
+    year = str_match(bib_str, "year\\=\\{\\s*(.*?)\\s*\\}")[, 2],
+    authors = str_match(bib_str, "author\\=\\{\\s*(.*?)\\s*\\}")[, 2] |> gsub(" and", ";", x = _),
+    title = str_match(bib_str, "title\\=\\{\\s*(.*?)\\s*\\}")[, 2] |> str_squish(),
+    journal = str_match(bib_str, "journal\\=\\{\\s*(.*?)\\s*\\}")[, 2] |> replace_na("preprint") |> gsub("&amp;", "&", x = _)
+  ) |>
+  arrange(desc(year), title) |>
+  transmute(
+    Year = year,
+    Authors = authors,
+    Title = title,
+    Journal = journal,
+    DOI = map(doi, ~ gt::html(as.character(htmltools::a(href = paste0("https://doi.org/", .x), .x))))
   )
 
+pubs <- bib_tib |>
+  filter(Journal != "preprint") |>
+  distinct(Year, Title, .keep_all = TRUE) |>
+  arrange(desc(Year), Title)
+
+pubs |>
+  gt() |>
+  gt::fmt_markdown(Title) |>
+  gt_theme_motion() |>
+  gt::data_color(
+    columns = Year,
+    method = "factor",
+    palette = brand_ramp(n = n_distinct(pubs$Year)),
+    domain = NULL,
+    reverse = FALSE
+  )
 ```
-
-
-
-
-
- <br>
-
- <br>
-
- <br>
- 
-  
-  

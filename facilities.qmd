@@ -40,30 +40,16 @@ Dr. Kelly maintains primary research office space within Blockley Hall, which ho
 The MOTION (Kelly) research laboratory space contains Labvantage label printers for biospecimen indexing, -80C freezers for initial biospecimen storage, three incubators for bacterial culture, two polymerase chain reaction (PCR) hoods for DNA extraction, and thermocyclers for library preparation. It also includes a QuantStudio 5 RT-qPCR instrument and has shared access to a QX200 ddPCR instrument on the same floor of the Johnson Pavilion building. The nearby PennCHOP Microbiome Program Sequencing and Analytics Core contains an Illumina NovaSeq 6000 sequencer, which is used for metagenomic sequencing of human-subject samples, as well as select bacterial whole-genome sequencing from cultured isolates. Analysis is supported by an already-established high-memory virtual machine on Penn Medicine Digital Academic Research Transformation (DART) server, which includes Sunbeam, MetaPhlAn4, and StrainPhlAn for metagenomic sequence binning and assignment; iRep and bPTR tools for origin of replication analysis; SPAdes for de novo whole genome assembly, MAFFT for multisequence alignment, and IQ-TREE for phylogenetic analyses. Our server also includes R statistical software and Stan Hamiltonian Monte Carlo for implementing Bayesian dynamic system modeling.  
   
 
-```{r equipment_inventory, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset", fig.width=6}
+```{r equipment_inventory}
+#| column: body-outset
 
-#' #################################
-#' load libraries and set seed
-#' #################################
 library(tidyverse)
 library(gt)
-library(gtExtras)
+source(here::here("scripts/brand_palette.R"))
 
-
-#' #################################
-#'  read and format meeting data
-#' #################################
-
-read_csv("equipment/motion_equipment_dat.csv") |> 
-  identity() -> equipment_dat
-
-equipment_dat |> 
-  gt() |> 
-  gt::sub_missing() |> 
-  gtExtras::gt_theme_538() #|> 
-  #gt::tab_options(table.background.color = "#FFFFFF00")
-
-
+read_csv("equipment/motion_equipment_dat.csv", show_col_types = FALSE) |>
+  gt() |>
+  gt_theme_motion()
 ```
 
 

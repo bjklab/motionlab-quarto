@@ -2,42 +2,29 @@
 title: "Protocols"
 ---
 
-```{r, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE}
+### Download Protocols
 
-knitr::opts_chunk$set(echo = FALSE)
+```{r protocols}
 library(tidyverse)
-library(janitor)
 library(gt)
-library(gtExtras)
 source(here::here("scripts/brand_palette.R"))
-library(knitr)
 
+protocol_key <- read_csv("protocol_key.csv", show_col_types = FALSE)
 
-```
-  
-### Download Protocols    
+protocol_tab <- list.files("protocols", recursive = TRUE, full.names = FALSE) |>
+  enframe(name = NULL, value = "clean_protocol_path") |>
+  left_join(protocol_key, by = "clean_protocol_path") |>
+  mutate(
+    clean_protocol_url = paste0("protocols/", clean_protocol_path),
+    Protocol = map(glue::glue("[{Protocol}]({clean_protocol_url})"), gt::md),
+    Folder = as.factor(Folder)
+  ) |>
+  select(Folder, Protocol)
 
-```{r}
-
-protocol_key <- read_csv("protocol_key.csv")
-
-list.files("protocols", recursive = TRUE, full.names = FALSE) |> 
-  enframe() |> 
-  select(clean_protocol_path = value) |>
-  left_join(protocol_key, by = "clean_protocol_path") |> 
-  select(Folder, Protocol, clean_protocol_path, clean_protocol_url) |> 
-  # link relative to this site rather than the old distill host in protocol_key.csv
-  mutate(clean_protocol_url = paste0("protocols/", clean_protocol_path)) |>
-  mutate(Protocol = glue::glue("[{Protocol}]({clean_protocol_url})"),
-         Protocol = map(Protocol, gt::md)) |>
-  identity() -> protocol_tab
-
-protocol_tab |> 
-  select(Folder, Protocol) |> 
-  mutate(Folder = as.factor(Folder)) |> 
-  gt() |> 
-  gt::fmt_markdown(Protocol) |> 
-  gtExtras::gt_theme_538() |> 
+protocol_tab |>
+  gt() |>
+  gt::fmt_markdown(Protocol) |>
+  gt_theme_motion() |>
   gt::data_color(
     columns = Folder,
     method = "factor",
@@ -45,15 +32,4 @@ protocol_tab |>
     domain = NULL,
     reverse = TRUE
   )
-
 ```
-
-
-
- <br>
-
- <br>
-
- <br>
-
-  

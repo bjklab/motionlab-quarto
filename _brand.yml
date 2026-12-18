@@ -20,6 +20,7 @@ color:
     theme-white: "#FFFFFF"
     # Dark-mode site chrome (matches bjklab.github.io/motionlab-map)
     ui-bg: "#0e1014"
+    ui-sunk: "#101318"
     ui-surface: "#15181f"
     ui-surface-2: "#1b2029"
     ui-line: "#252b36"

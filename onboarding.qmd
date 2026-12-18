@@ -2,84 +2,42 @@
 title: "Getting Started in the Lab"
 ---
 
-```{r, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE}
+### Checklist for New Lab Members
 
-knitr::opts_chunk$set(echo = FALSE)
+```{r onboarding_checklist}
+#| column: body-outset
 
-```
-  
-### Checklist for New Lab Members      
-
-```{r onboarding_checklist, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset", fig.width=6}
-
-#' #################################
-#' load libraries and set seed
-#' #################################
 library(tidyverse)
 library(gt)
-library(gtExtras)
 source(here::here("scripts/brand_palette.R"))
 
+motion_onboarding <- read_sheet_cached(
+  url = "https://docs.google.com/spreadsheets/d/1AL72L7NQku5Y2iUGK84H0Y0NszRowPL_OmXjyzFaW4c/export?format=csv",
+  cache_path = "equipment/motion_onboarding.csv"
+)
 
-#' #################################
-#'  read and format meeting data
-#' #################################
+motion_onboarding_md <- motion_onboarding |>
+  mutate(
+    Task = str_replace_all(Task, "(?<!\\[|\\()(https?://[^\\s\\)\\]]+)", "[\\1](\\1)"),
+    Task = map(Task, gt::md)
+  ) |>
+  select(Step, Task, Notes)
 
-read_csv(file = "https://docs.google.com/spreadsheets/d/1AL72L7NQku5Y2iUGK84H0Y0NszRowPL_OmXjyzFaW4c/export?format=csv") %>%
-  identity() -> motion_onboarding
-#motion_onboarding
-
-motion_onboarding |> 
-  mutate(links = stringr::str_extract_all(string = Task, pattern = "(^|\\s)http(.*?)($|\\s)")) |> 
-  mutate(links = map(.x = links, .f = ~ stringr::str_trim(string = .x, side = "both"))) |>
-  mutate(links_count = map_dbl(links, length)) |>  
-  mutate(links_md = map(.x = links, .f = ~ paste0("[",.x,"](",.x,")"))) |>
-  rowwise() |> 
-  mutate(Task = ifelse(links_count == 0, Task, map_chr(.x = links, .y = links_md, .f = ~ stringr::str_replace_all(string = Task, pattern = .x, replacement = .y)))) |> 
-  ungroup() |> 
-  mutate(Task = map(Task, gt::md)) |> 
-  select(Step, Task, Notes) |> 
-  identity() -> motion_onboarding_md
-
-motion_onboarding_md |> 
-  write_csv("equipment/motion_onboarding.csv")
-
-motion_onboarding_md |> 
-  gt() |> 
-  gt::sub_missing() |> 
-  gt::fmt_markdown(Task) |> 
-  gtExtras::gt_theme_538() |> 
+motion_onboarding_md |>
+  gt() |>
+  gt::fmt_markdown(Task) |>
+  gt_theme_motion() |>
   gt::data_color(
     columns = Step,
     method = "numeric",
     palette = brand_ramp(n = n_distinct(motion_onboarding$Step)),
     domain = NULL,
     reverse = TRUE
-  ) |> 
-  gt::cols_align(
-    align = "left",
-    columns = c(Task, Notes)) |> 
-  gt::cols_align(
-    align = "center",
-    columns = c(Step)) 
-  
-
-
-
-
-
+  ) |>
+  gt::cols_align(align = "left", columns = c(Task, Notes)) |>
+  gt::cols_align(align = "center", columns = Step)
 ```
-  
-<br>
 
-### Additional Resources for Coding        
+### Additional Resources for Coding
 
 [motion lab coding tools](code_tools.html)
-
- <br>
-
- <br>
-
- <br>
-
-  

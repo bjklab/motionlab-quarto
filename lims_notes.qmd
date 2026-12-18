@@ -1,32 +1,17 @@
 ---
 title: "LIMS Report Notes"
 ---
- 
-### LIMS Reports    
-  
-```{r upcoming_meetings, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset"}
 
-#' #################################
-#' load libraries and set seed
-#' #################################
+### LIMS Reports
+
+```{r lims_notes}
+#| column: body-outset
+
 library(tidyverse)
 library(gt)
-library(gtExtras)
+source(here::here("scripts/brand_palette.R"))
 
-
-#' #################################
-#'  read and format meeting data
-#' #################################
-
-lims_notes <- read_csv("discussion_topics/lims_notes.csv")
-
-lims_notes |> 
-  gt() |> 
-  gt::sub_missing() |> 
-  gtExtras::gt_theme_538()
-
-
+read_csv("discussion_topics/lims_notes.csv", show_col_types = FALSE) |>
+  gt() |>
+  gt_theme_motion()
 ```
-  
-<br>    
-  

@@ -2,85 +2,45 @@
 title: "Orders & Inventory"
 ---
 
-```{r, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE}
+### Orders
 
-knitr::opts_chunk$set(echo = FALSE)
+```{r orders}
 library(tidyverse)
-library(janitor)
 library(gt)
-library(gtExtras)
-library(knitr)
+source(here::here("scripts/brand_palette.R"))
 
-```
-  
-### Orders      
-
-```{r}
-
-order_dat <- read_csv("order_data/order_update.csv.gz")
-
-order_dat |> 
-  rename(product = product_description) |> 
-  arrange(desc(order_date)) |> 
-  gt() |> 
-  gtExtras::gt_theme_538() |> 
-  gt::sub_missing() |> 
+read_csv("order_data/order_update.csv.gz", show_col_types = FALSE) |>
+  rename(product = product_description) |>
+  arrange(desc(order_date)) |>
+  gt() |>
+  gt_theme_motion() |>
   gt::opt_interactive(
     use_filters = TRUE,
     use_compact_mode = TRUE,
     use_text_wrapping = TRUE
   )
-
 ```
 
+### Inventory
 
-### Inventory      
+#### Supplies
 
-#### Supplies  
-
-```{r}
-
-inventory_dat <- read_csv("order_data/inventory_update.csv.gz")
-
-inventory_dat |> 
-  rename(product = product_description) |> 
-  gt() |> 
-  gtExtras::gt_theme_538() |> 
-  gt::sub_missing() |> 
+```{r supplies}
+read_csv("order_data/inventory_update.csv.gz", show_col_types = FALSE) |>
+  rename(product = product_description) |>
+  gt() |>
+  gt_theme_motion() |>
   gt::opt_interactive(
     use_filters = TRUE,
     use_compact_mode = TRUE,
     use_text_wrapping = TRUE
   )
-
 ```
 
+#### Equipment
 
-#### Equipment  
-
-```{r}
-
-equipment_dat <- read_csv("order_data/equipment_update.csv.gz")
-
-equipment_dat |> 
-  #rename(product = product_description) |> 
-  gt() |> 
-  gtExtras::gt_theme_538() |> 
-  gt::sub_missing() |> 
-  # gt::opt_interactive(
-  #   use_filters = TRUE,
-  #   use_compact_mode = TRUE,
-  #   use_text_wrapping = TRUE
-  # ) |> 
-  identity()
-
+```{r equipment}
+read_csv("order_data/equipment_update.csv.gz", show_col_types = FALSE) |>
+  gt() |>
+  gt_theme_motion()
 ```
-
-
-<br>
-
-<br>
-
-<br>
-
-  

@@ -1,67 +1,36 @@
 ---
 title: "Adverse Events"
 ---
-  
-### CT-CAE v5.0  
-  
-```{r ctcae5, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, column="body-outset"}
 
-#' #################################
-#' load libraries and set seed
-#' #################################
+### CT-CAE v5.0
+
+```{r ctcae5}
+#| column: body-outset
+
 library(tidyverse)
-#library(readxl)
 library(gt)
-library(gtExtras)
+source(here::here("scripts/brand_palette.R"))
 
+ctcae <- read_csv("ctcae/CTCAE_v5_0.csv", show_col_types = FALSE)
 
-#' #################################
-#'  read and format meeting data
-#' #################################
+observed_aes <- read_csv("ctcae/Form_Response_Report_CTCAE.csv", show_col_types = FALSE) |>
+  count(TOXICITY1T) |>
+  rename(`CTCAE Term` = TOXICITY1T)
 
-# readxl::read_excel("ctcae/CTCAE_v5_0.xlsx") %>%
-#   identity() -> ctcae
-# ctcae
-
-# ctcae |> 
-#   write_csv("ctcae/CTCAE_v5_0.csv")
-
-read_csv("ctcae/CTCAE_v5_0.csv") %>%
-  identity() -> ctcae
-#ctcae
-
-read_csv("ctcae/Form_Response_Report_CTCAE.csv") |> 
-  count(TOXICITY1T) |> 
-  rename(`CTCAE Term` = TOXICITY1T) |> 
-  identity() -> observed_aes
-#observed_aes
-
-ctcae |> 
-  left_join(observed_aes, by = "CTCAE Term") |> 
-  replace_na(replace = list("n" = 0)) |> 
-  #count(n)
-  #rename(product = product_description) |> 
-  #arrange(desc(order_date)) |> 
-  gt(id = 'CTCAE v5.0') |> 
-  gtExtras::gt_theme_538() |> 
-  data_color(
-        columns = n, # Column to base the color on
-        target_columns = everything(), # Apply color to all columns in the row
-        palette = c("white","purple") # Example palette
-  ) |> 
-  #gtExtras::gt_hulk_col_numeric(n) |> 
-  gt::cols_hide(n) |> 
-  gt::sub_missing() |> 
+ctcae |>
+  left_join(observed_aes, by = "CTCAE Term") |>
+  replace_na(list(n = 0)) |>
+  gt(id = "CTCAE v5.0") |>
+  gt_theme_motion() |>
+  gt::data_color(
+    columns = n,
+    target_columns = everything(),
+    palette = c(brand_colors[["ui-surface"]], brand_ramp(5)[4], brand_ramp(5)[5])
+  ) |>
+  gt::cols_hide(n) |>
   gt::opt_interactive(
     use_filters = TRUE,
     use_compact_mode = TRUE,
     use_text_wrapping = TRUE
   )
-
-
-
-
 ```
-  
-<br>    
-  

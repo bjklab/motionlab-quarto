@@ -3,10 +3,12 @@
 
 
 /*-- scss:rules --*/
-// Aliases for the _brand.yml palette
+// Aliases for the _brand.yml palette (matches motionlab-map)
 $theme-red: $brand-theme-red;
+$theme-blue: $brand-theme-blue;
 $theme-white: $brand-theme-white;
 $ui-bg: $brand-ui-bg;
+$ui-sunk: $brand-ui-sunk;
 $ui-surface: $brand-ui-surface;
 $ui-surface-2: $brand-ui-surface-2;
 $ui-line: $brand-ui-line;
@@ -15,17 +17,19 @@ $ui-ink: $brand-ui-ink;
 $ui-ink-dim: $brand-ui-ink-dim;
 $ui-ink-muted: $brand-ui-ink-muted;
 $ui-accent: $brand-ui-accent;
+$ui-accent-bg: rgba(110, 168, 254, 0.14);
+$ui-accent-border: rgba(110, 168, 254, 0.45);
 $font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 $radius: 11px;
 $radius-sm: 6px;
 
-// Brand red, lightened so it reads on the dark background (hover highlight)
-$hover-red: mix($theme-red, $theme-white, 55%);
-
 body { -webkit-font-smoothing: antialiased; }
+main.content { padding-bottom: 3rem; }
 
 /* ---- Navbar ---- */
 .navbar {
+  background-color: rgba(14, 16, 20, 0.92) !important;
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid $ui-line;
   font-size: 14.5px;
   font-weight: 500;
@@ -37,25 +41,48 @@ body { -webkit-font-smoothing: antialiased; }
     letter-spacing: -0.01em;
     color: $ui-ink;
   }
-  .nav-link { color: $ui-ink-dim; }
 
-  // Text-only hover (no background change)
+  .nav-link {
+    color: $ui-ink-dim;
+    transition: color 0.14s ease;
+  }
+
   .nav-link:hover, .nav-link:focus, .navbar-brand:hover, .navbar-brand:focus,
-  .nav-link.show, .dropdown-toggle:hover, .nav-link.active {
-    color: $hover-red !important;
+  .nav-link.show, .dropdown-toggle:hover {
+    color: $ui-ink !important;
     background-color: transparent !important;
   }
-  .navbar-brand:hover .navbar-title { color: $hover-red; }
+
+  .nav-link.active {
+    color: $ui-accent !important;
+    background-color: transparent !important;
+  }
+
+  .navbar-brand:hover .navbar-title { color: $ui-accent; }
 
   .dropdown-menu {
     background-color: $ui-surface;
     border: 1px solid $ui-line;
     border-radius: $radius-sm;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    .dropdown-item { font-size: 14px; color: $ui-ink-dim; }
+    padding: 0.35rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+    .dropdown-item {
+      font-size: 13.5px;
+      color: $ui-ink-dim;
+      border-radius: 4px;
+      padding: 0.38rem 0.7rem;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
     .dropdown-item:hover, .dropdown-item:focus {
-      color: $hover-red;
-      background-color: transparent;
+      color: $ui-ink;
+      background-color: $ui-surface-2;
+    }
+
+    .dropdown-item.active {
+      color: $ui-ink;
+      background-color: $ui-accent-bg;
     }
   }
 }
@@ -68,7 +95,7 @@ body { -webkit-font-smoothing: antialiased; }
   letter-spacing: 0.02em;
   color: $ui-ink-muted;
   a { color: $ui-ink-dim; text-decoration: none; }
-  a:hover { color: $hover-red; }
+  a:hover { color: $ui-accent; }
 }
 
 /* ---- Typography ---- */
@@ -81,15 +108,21 @@ h1, .title {
   line-height: 1.15;
 }
 .title { font-size: clamp(1.65rem, 2.4vw, 2.25rem); }
-h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
-h3 { font-size: 1.15rem; margin-top: 2rem; }
-// Small mono section labels, like the reference site's "INVENTORY" labels
+h2 { font-size: 1.45rem; letter-spacing: -0.015em; margin-top: 2rem; }
+h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid $ui-line;
+}
+// Small mono section labels, matching motionlab-map
 h4 {
   font-family: $font-mono;
   font-size: 0.72rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: $ui-ink-dim;
   margin-top: 1.75rem;
 }
@@ -105,8 +138,7 @@ strong, b { font-weight: 600; }
 }
 #title-block-header:not(:has(h1)) { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 
-/* ---- Surfaces ---- */
-// Code blocks as dark cards
+/* ---- Code & Surfaces ---- */
 div.sourceCode, pre {
   background-color: $ui-surface !important;
   border: 1px solid $ui-line;
@@ -120,37 +152,230 @@ code { color: $ui-ink; }
   padding: 0.1em 0.35em;
 }
 
-// gt tables keep their light brand styling; present them as rounded cards
+/* ---- Dark-mode gt tables ---- */
 .cell-output-display:has(.gt_table) > div,
 div:has(> table.gt_table) {
+  border: 1px solid $ui-line;
+  border-radius: $radius;
+  overflow-x: auto;
+  background-color: $ui-surface;
+}
+
+.gt_table {
+  border: 0 !important;
+  margin: 0 !important;
+
+  .gt_col_heading {
+    letter-spacing: 0.08em;
+  }
+
+  tbody tr:hover > td.gt_row {
+    background-color: $ui-surface-2;
+  }
+
+  a { color: $ui-accent; }
+  a:hover { text-decoration: underline; }
+  td a[href*="doi.org"] { white-space: nowrap; }
+}
+
+/* ---- Dark-mode interactive gt (reactable) ---- */
+.Reactable {
+  background-color: $ui-surface !important;
+  color: $ui-ink !important;
+  border: 1px solid $ui-line;
   border-radius: $radius;
   overflow: hidden;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 13.5px;
+
+  .rt-table {
+    background-color: $ui-surface !important;
+    color: $ui-ink !important;
+  }
+
+  .rt-thead {
+    background-color: $ui-sunk !important;
+    border-bottom: 1px solid $ui-line-strong !important;
+  }
+
+  .rt-th {
+    background-color: $ui-sunk !important;
+    color: $ui-ink-dim !important;
+    font-family: $font-mono;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-color: $ui-line !important;
+  }
+
+  .rt-tr-group {
+    border-color: $ui-line !important;
+  }
+
+  .rt-tr:hover {
+    background-color: $ui-surface-2 !important;
+  }
+
+  .rt-td {
+    border-color: $ui-line !important;
+    color: $ui-ink;
+  }
+
+  .rt-filter,
+  .rt-filter input,
+  .rt-text-filter,
+  .rt-th input,
+  .rt-search {
+    background-color: $ui-bg !important;
+    color: $ui-ink !important;
+    border: 1px solid $ui-line-strong !important;
+    border-radius: $radius-sm !important;
+    font-size: 12.5px;
+    padding: 4px 8px;
+  }
+
+  .rt-filter::placeholder,
+  .rt-th input::placeholder,
+  .rt-search::placeholder {
+    color: $ui-ink-muted !important;
+  }
+
+  .rt-filter:focus,
+  .rt-filter input:focus,
+  .rt-text-filter:focus,
+  .rt-th input:focus,
+  .rt-search:focus {
+    outline: none;
+    border-color: $ui-accent-border !important;
+  }
+
+  .rt-pagination {
+    background-color: $ui-sunk !important;
+    border-top: 1px solid $ui-line !important;
+    color: $ui-ink-dim !important;
+    font-family: $font-mono;
+    font-size: 11.5px;
+    padding: 8px 12px;
+  }
+
+  .rt-page-button {
+    color: $ui-ink-dim !important;
+    border-radius: $radius-sm;
+  }
+
+  .rt-page-button:hover:not(:disabled) {
+    background-color: $ui-surface-2 !important;
+    color: $ui-ink !important;
+  }
+
+  .rt-page-button-current {
+    background-color: $ui-accent-bg !important;
+    color: $ui-ink !important;
+    border: 1px solid $ui-accent-border;
+  }
+
+  .rt-select {
+    background-color: $ui-bg !important;
+    color: $ui-ink !important;
+    border: 1px solid $ui-line-strong !important;
+    border-radius: 4px;
+  }
+
+  a { color: $ui-accent; }
 }
-.gt_table td a[href*="doi.org"] { white-space: nowrap; }
-// Links inside light gt tables need a darker shade than the dark-page accent
-.gt_table a { color: darken($ui-accent, 35%); }
 
-// Keep gt headshot images at their natural aspect ratio
-.gt_table img { max-width: none; width: auto; }
-.gt_table td:first-child:has(img) { min-width: 300px; }
+/* ---- Team cards (motion_team.qmd) ---- */
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
 
-// Images, figures and embedded dashboards
+.team-card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 18px;
+  background-color: $ui-surface;
+  border: 1px solid $ui-line;
+  border-radius: $radius;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+
+  &:hover {
+    border-color: $ui-line-strong;
+    background-color: $ui-surface-2;
+  }
+
+  &.team-card-compact {
+    grid-template-columns: 1fr;
+    padding: 12px 16px;
+  }
+}
+
+.team-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  border: 1px solid $ui-line;
+  background-color: $ui-sunk;
+}
+
+.team-bio {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: $ui-ink;
+
+  b, strong { color: $ui-ink; }
+  a { color: $ui-accent; }
+}
+
+@media (max-width: 640px) {
+  .team-card {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .team-photo {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ---- Images, figures & embedded dashboards ---- */
 .cell-output-display img, main img.img-fluid { border-radius: $radius; }
 iframe {
   max-width: 100%;
   border-radius: $radius;
   border: 1px solid $ui-line !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  background-color: $ui-surface;
 }
 
-// Collapsible dashboard / training sections as bordered rows
+// Collapsible dashboard / training sections as bordered cards
 details {
   background-color: $ui-surface;
   border: 1px solid $ui-line;
   border-radius: $radius-sm;
-  padding: 0.6rem 0.9rem;
-  margin-bottom: 0.6rem;
-  > summary { color: $ui-ink; font-weight: 500; }
-  &[open] > summary { margin-bottom: 0.6rem; }
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.65rem;
+  transition: border-color 0.14s ease;
+
+  &:hover { border-color: $ui-line-strong; }
+  > summary {
+    color: $ui-ink;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  &[open] > summary {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $ui-line;
+  }
 }
 
 // Post listing cards
@@ -159,6 +384,9 @@ details {
   border: 1px solid $ui-line;
   border-radius: $radius;
   padding: 1rem 1.25rem;
+  transition: border-color 0.14s ease;
+
+  &:hover { border-color: $ui-line-strong; }
   .listing-title { color: $ui-ink; }
   .listing-description, .listing-date, .listing-author { color: $ui-ink-dim; }
   .listing-date { font-family: $font-mono; font-size: 12px; }
