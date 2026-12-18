@@ -6,8 +6,8 @@
       version="2.0">
 <channel>
 <title>motion lab</title>
-<link>https://motionlab.site/</link>
-<atom:link href="https://motionlab.site/index.xml" rel="self" type="application/rss+xml"/>
+<link>https://motionlab.site/about.html</link>
+<atom:link href="https://motionlab.site/about.xml" rel="self" type="application/rss+xml"/>
 <description>microbiome transmission lab website</description>
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Wed, 20 Dec 2023 05:00:00 GMT</lastBuildDate>

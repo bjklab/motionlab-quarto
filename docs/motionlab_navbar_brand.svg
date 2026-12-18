@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 68" width="364" height="68" role="img" aria-label="motion lab">
+  <!-- Motion-trail rings between the two 'o's in luminous brand blue -> crimson -->
+  <g fill="none" stroke-width="4.6">
+    <circle cx="88"  cy="44" r="15.5" stroke="#4F86E8" stroke-opacity="0.78" />
+    <circle cx="99"  cy="44" r="15.5" stroke="#636BD6" stroke-opacity="0.80" />
+    <circle cx="111" cy="44" r="15.5" stroke="#8A4EB0" stroke-opacity="0.82" />
+    <circle cx="123" cy="44" r="15.5" stroke="#B82E62" stroke-opacity="0.85" />
+    <circle cx="135" cy="44" r="15.5" stroke="#D93848" stroke-opacity="0.88" />
+    <circle cx="147" cy="44" r="15.5" stroke="#EF5362" stroke-opacity="0.90" />
+  </g>
+
+  <!-- Monoline rounded geometric wordmark: "motion lab" -->
+  <g fill="none" stroke="#edf1f7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- m -->
+    <path d="M 10,60 V 39 A 10,10 0 0 1 30,39 V 60 M 30,39 A 10,10 0 0 1 50,39 V 60" />
+
+    <!-- o (first) -->
+    <circle cx="77" cy="44" r="15.5" />
+
+    <!-- t -->
+    <path d="M 111,16 V 51 A 9,9 0 0 0 120,60 H 124 M 102,29 H 121" />
+
+    <!-- i -->
+    <line x1="135" y1="29" x2="135" y2="60" />
+
+    <!-- o (second) -->
+    <circle cx="163" cy="44" r="15.5" />
+
+    <!-- n -->
+    <path d="M 193,60 V 41 A 12,12 0 0 1 217,41 V 60" />
+
+    <!-- l -->
+    <path d="M 251,14 V 53 A 7,7 0 0 0 258,60" />
+
+    <!-- a -->
+    <circle cx="283" cy="44" r="15.5" />
+    <line x1="298.5" y1="29" x2="298.5" y2="60" />
+
+    <!-- b -->
+    <line x1="316" y1="14" x2="316" y2="60" />
+    <circle cx="331.5" cy="44" r="15.5" />
+  </g>
+
+  <!-- dot for i -->
+  <circle cx="135" cy="18" r="2.7" fill="#edf1f7" />
+</svg>

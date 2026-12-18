@@ -20,8 +20,13 @@ website:
   google-analytics: "G-VSFKQ6K4MK"
   page-navigation: false
   navbar:
+    title: false
+    logo: motionlab_navbar_brand.svg
+    logo-alt: "motion lab"
     search: false
     right:
+      - text: "About"
+        href: about.qmd
       - text: "People"
         href: motion_team.qmd
       - text: "Resources"

@@ -34,6 +34,13 @@ main.content { padding-bottom: 3rem; }
   font-size: 14.5px;
   font-weight: 500;
 
+  .navbar-logo {
+    max-height: 34px;
+    width: auto;
+    transition: opacity 0.14s ease;
+  }
+  .navbar-brand:hover .navbar-logo { opacity: 0.85; }
+
   .navbar-title {
     font-family: "Bricolage Grotesque", sans-serif;
     font-weight: 600;

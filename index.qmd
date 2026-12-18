@@ -1,34 +1,1334 @@
 ---
 pagetitle: "motion lab"
-listing:
-  id: lab-news
-  contents: posts
-  sort: "date desc"
-  type: default
-  categories: false
-  feed: true
+format:
+  html:
+    page-layout: custom
+    title-block-style: none
+    toc: false
+    css: assets/atlas.css
 ---
 
-
-```{r, eval=TRUE, warning=FALSE, message=FALSE, echo=FALSE, fig.align='center', out.width='90%', fig.retina=2}
-
-knitr::opts_chunk$set(echo = FALSE)
-knitr::include_graphics(path = "anim_motionlab_logo_brand_dark.gif")
-
+```{ojs}
+//| echo: false
+//| output: false
+// 1. Load live datasets directly from the published motionlab-map repository
+d3 = require("d3@7")
+DATA_BASE = "https://bjklab.github.io/motionlab-map/data"
+sites = fetch(`${DATA_BASE}/anatomic_sites.json`).then(r => {
+  if (!r.ok) throw new Error(`Failed to load anatomic_sites.json (${r.status})`);
+  return r.json();
+})
+rawSamples = d3.csv(`${DATA_BASE}/samples.csv`, d3.autoType)
+rawSequences = d3.csv(`${DATA_BASE}/sequences.csv`, d3.autoType)
 ```
-  
-The **m**icrobi**o**me **t**ransmiss**ion** (**motion**) laboratory studies the human microbiome to better understand how bacteria move between human hosts, how microbial communities that reside in the human body work to permit or prevent bacterial transmission, and how resident microbial communities can be engineered to alter the transmission process. We focus specifically on the transmission of antibiotic-resistant bacterial pathogens. With our work, we seek (1) to better understand how endogenous microbial communities can protect against bacterial pathogen colonization and infection (i.e., the mechanisms of colonization resistance), and (2) to develop novel microbiome-based therapeutics (MBTs), which alter the composition of mucosal microbial communities to prevent and treat antibiotic-resistant bacterial infections.  
-    
-We train students in molecular epidemiology and microbial ecology methods, including metagenomic sequencing, culturomics,  whole-genome sequencing, and Bayesian modeling. These methods enable novel insights into bacterial transmission, how endogenous microbial communities affect transmission, and MBT pharmaco-dynamics/kinetics. Our laboratory has developed microbiome-based therapeutics and led phase-2 clinical trials to evaluate their effectiveness in combatting multidrug-resistant infections. We have also contributed methodologic advances to the field, including methods to quantify microbiome disruption and loss of colonization resistance that predict risk of infection, as well as Bayesian modeling approaches to trace microbes as they move between human hosts, the environment, and even other host species.   
-  
-We serve as the core laboratory for the University of Pennsylvania's Center for the Study of Antibiotic Resistance ([C-STAR](https://cstar.med.upenn.edu/)). During the COVID-19 pandemic, we applied our expertise in molecular epidemiology of infectious diseases to lead regional SARS-CoV-2 genomic surveillance, and we developed modeling approaches to understand SARS-CoV-2 transmission dynamics and the population impact of vaccination across the Philadelphia metropolitan region.  
-  
-<br>  
-  
-<br>
-   
 
-## Lab News
+```{ojs}
+//| echo: false
+//| output: false
+// 2. Derived lookup tables & configuration constants
+siteById = new Map(sites.map(s => [s.site_id, s]))
 
-::: {#lab-news}
-:::
+samples = rawSamples.map(d => ({
+  ...d,
+  sample_id: String(d.sample_id ?? "").trim(),
+  site_id: String(d.site_id ?? "").trim(),
+  cohort: String(d.cohort ?? "").trim(),
+  collection_year: d.collection_year ? String(d.collection_year) : ""
+}))
+
+sequences = rawSequences.map(d => ({
+  ...d,
+  seq_id: String(d.seq_id ?? "").trim(),
+  sample_id: String(d.sample_id ?? "").trim(),
+  site_id: String(d.site_id ?? "").trim(),
+  record_class: String(d.record_class ?? "").trim(),
+  modality: String(d.modality ?? "").trim(),
+  organism: String(d.organism ?? "").trim(),
+  strain_mlst: String(d.strain_mlst ?? "").trim(),
+  sra_status: String(d.sra_status ?? "").trim(),
+  sra_run: String(d.sra_run ?? "").trim(),
+  bioproject: String(d.bioproject ?? "").trim(),
+  biosample: String(d.biosample ?? "").trim(),
+  cohort: String(d.cohort ?? "").trim(),
+  release_date: d.release_date instanceof Date
+    ? d.release_date.toISOString().slice(0, 10)
+    : String(d.release_date ?? "").trim()
+}))
+
+sampleById = new Map(samples.map(s => [s.sample_id, s]))
+seqById = new Map(sequences.map(s => [s.seq_id, s]))
+
+seqsBySampleId = {
+  const m = new Map();
+  for (const seq of sequences) {
+    if (!m.has(seq.sample_id)) m.set(seq.sample_id, []);
+    m.get(seq.sample_id).push(seq);
+  }
+  return m;
+}
+
+RECORD_CLASSES = [
+  { id: "all", label: "All records" },
+  { id: "samples", label: "Microbiome samples" },
+  { id: "Microbiome sequence", label: "Microbiome sequences" },
+  { id: "Microbial isolate genome", label: "Microbial isolate genomes" }
+]
+
+MODALITIES = [
+  { id: "16S rRNA amplicon", label: "16S rRNA amplicon", color: "#4ecdc4" },
+  { id: "Shotgun metagenomics", label: "Shotgun metagenomics", color: "#52c47b" },
+  { id: "Isolate WGS (Illumina)", label: "Isolate WGS (Illumina)", color: "#e5a93c" },
+  { id: "Isolate WGS (Long-read / Hybrid)", label: "Isolate WGS (Long-read)", color: "#b388eb" },
+  { id: "Pending sequencing", label: "Pending sequencing", color: "#7d8797" }
+]
+
+modalityColorMap = new Map(MODALITIES.map(m => [m.id, m.color]))
+
+allCohorts = {
+  const counts = new Map();
+  for (const s of samples) counts.set(s.cohort, (counts.get(s.cohort) || 0) + 1);
+  for (const q of sequences) {
+    if (q.cohort && !counts.has(q.cohort)) counts.set(q.cohort, 0);
+  }
+  return [...counts.entries()]
+    .filter(([k]) => k)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([id, sampleCount]) => ({
+      id,
+      sampleCount,
+      seqCount: sequences.filter(q => q.cohort === id).length
+    }));
+}
+
+function formatNum(n) {
+  return Number(n || 0).toLocaleString();
+}
+function formatCompact(n) {
+  const v = Number(n || 0);
+  if (v >= 10000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  if (v >= 1000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return String(v);
+}
+function ncbiSraUrl(acc) {
+  return `https://www.ncbi.nlm.nih.gov/sra/?term=${encodeURIComponent(acc)}`;
+}
+function ncbiRunBrowserUrl(acc) {
+  return `https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=${encodeURIComponent(acc)}`;
+}
+function ncbiBioProjectUrl(acc) {
+  return `https://www.ncbi.nlm.nih.gov/bioproject/${encodeURIComponent(acc)}`;
+}
+function ncbiBioSampleUrl(acc) {
+  return `https://www.ncbi.nlm.nih.gov/biosample/${encodeURIComponent(acc)}`;
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+// 3. Reactive application state + URL hash helpers
+function parseHash(hashStr) {
+  const raw = (hashStr || "").replace(/^#/, "").trim();
+  if (!raw) return { kind: "root" };
+  if (raw === "credits") return { kind: "credits" };
+  if (raw === "schema") return { kind: "schema" };
+  if (raw.startsWith("site-")) {
+    const id = decodeURIComponent(raw.slice(5));
+    if (siteById.has(id)) return { kind: "site", id };
+  }
+  if (raw.startsWith("sample-")) {
+    const id = decodeURIComponent(raw.slice(7));
+    if (sampleById.has(id)) return { kind: "sample", id };
+  }
+  if (raw.startsWith("seq-")) {
+    const id = decodeURIComponent(raw.slice(4));
+    if (seqById.has(id)) return { kind: "seq", id };
+  }
+  return { kind: "root" };
+}
+
+function viewToHash(view) {
+  if (!view || view.kind === "root") return "";
+  if (view.kind === "credits") return "#credits";
+  if (view.kind === "schema") return "#schema";
+  if (view.kind === "site") return `#site-${encodeURIComponent(view.id)}`;
+  if (view.kind === "sample") return `#sample-${encodeURIComponent(view.id)}`;
+  if (view.kind === "seq") return `#seq-${encodeURIComponent(view.id)}`;
+  return "";
+}
+
+mutable filterClass = "all"
+mutable filterModality = "all"
+mutable filterCohort = "all"
+mutable filterSraOnly = false
+mutable searchQuery = ""
+mutable siteTab = "all"
+mutable viewState = parseHash(window.location.hash)
+
+function navigateTo(nextView, { push = true } = {}) {
+  mutable viewState = nextView;
+  const h = viewToHash(nextView);
+  if (push) {
+    try {
+      const targetUrl = h ? h : window.location.pathname + window.location.search;
+      window.history.pushState(null, "", targetUrl);
+    } catch (_) {
+      if (h) window.location.hash = h;
+    }
+  }
+}
+```
+
+```{ojs}
+//| echo: false
+hashListener = {
+  const onHash = () => {
+    mutable viewState = parseHash(window.location.hash);
+  };
+  window.addEventListener("hashchange", onHash);
+  window.addEventListener("popstate", onHash);
+  invalidation.then(() => {
+    window.removeEventListener("hashchange", onHash);
+    window.removeEventListener("popstate", onHash);
+  });
+  return htl.html`<span hidden></span>`;
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+// 4. Cross-filtering engine across samples, sequences, and anatomic sites
+normalizedSearch = searchQuery.trim().toLowerCase()
+
+function matchesSearchSample(s, q) {
+  if (!q) return true;
+  const site = siteById.get(s.site_id);
+  const linked = seqsBySampleId.get(s.sample_id) || [];
+  const hay = [
+    s.sample_id,
+    s.specimen_type,
+    s.cohort,
+    s.host_context,
+    s.biobank_status,
+    s.freezer_location,
+    s.notes,
+    site?.name,
+    ...linked.flatMap(x => [x.seq_id, x.organism, x.strain_mlst, x.sra_run, x.bioproject, x.biosample, x.modality])
+  ].filter(Boolean).join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function matchesSearchSeq(seq, q) {
+  if (!q) return true;
+  const site = siteById.get(seq.site_id);
+  const parent = sampleById.get(seq.sample_id);
+  const hay = [
+    seq.seq_id,
+    seq.sample_id,
+    seq.record_class,
+    seq.modality,
+    seq.organism,
+    seq.strain_mlst,
+    seq.platform,
+    seq.sra_status,
+    seq.sra_run,
+    seq.bioproject,
+    seq.biosample,
+    seq.cohort,
+    seq.quality_summary,
+    seq.notes,
+    site?.name,
+    parent?.specimen_type
+  ].filter(Boolean).join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+filteredSequences = sequences.filter(seq => {
+  if (filterClass === "samples") return false;
+  if (filterClass !== "all" && seq.record_class !== filterClass) return false;
+  if (filterModality !== "all" && seq.modality !== filterModality) return false;
+  if (filterCohort !== "all" && seq.cohort !== filterCohort) return false;
+  if (filterSraOnly && seq.sra_status !== "Uploaded to SRA") return false;
+  if (!matchesSearchSeq(seq, normalizedSearch)) return false;
+  return true;
+})
+
+filteredSamples = samples.filter(s => {
+  if (filterClass === "Microbiome sequence" || filterClass === "Microbial isolate genome") {
+    const linked = seqsBySampleId.get(s.sample_id) || [];
+    const hasMatch = linked.some(seq =>
+      seq.record_class === filterClass &&
+      (filterModality === "all" || seq.modality === filterModality) &&
+      (!filterSraOnly || seq.sra_status === "Uploaded to SRA")
+    );
+    if (!hasMatch) return false;
+  } else {
+    if (filterModality !== "all") {
+      const linked = seqsBySampleId.get(s.sample_id) || [];
+      if (filterModality === "Pending sequencing") {
+        const hasPending = linked.length === 0 || linked.some(seq => seq.modality === "Pending sequencing");
+        if (!hasPending) return false;
+      } else if (!linked.some(seq => seq.modality === filterModality)) {
+        return false;
+      }
+    }
+    if (filterSraOnly) {
+      const linked = seqsBySampleId.get(s.sample_id) || [];
+      if (!linked.some(seq => seq.sra_status === "Uploaded to SRA")) return false;
+    }
+  }
+  if (filterCohort !== "all" && s.cohort !== filterCohort) return false;
+  if (!matchesSearchSample(s, normalizedSearch)) return false;
+  return true;
+})
+
+hasActiveFilters = (
+  filterClass !== "all" ||
+  filterModality !== "all" ||
+  filterCohort !== "all" ||
+  filterSraOnly ||
+  normalizedSearch.length > 0
+)
+
+siteStats = {
+  const map = new Map();
+  for (const site of sites) {
+    const sList = filteredSamples.filter(x => x.site_id === site.site_id);
+    const qList = filteredSequences.filter(x => x.site_id === site.site_id);
+    const microSeqs = qList.filter(x => x.record_class === "Microbiome sequence");
+    const isoSeqs = qList.filter(x => x.record_class === "Microbial isolate genome");
+    const sraCount = qList.filter(x => x.sra_status === "Uploaded to SRA").length;
+    const totalCount = filterClass === "samples"
+      ? sList.length
+      : (filterClass === "Microbiome sequence" || filterClass === "Microbial isolate genome")
+        ? qList.length
+        : (sList.length + qList.length);
+    const pinCount = filterClass === "samples"
+      ? sList.length
+      : (filterClass === "Microbiome sequence" || filterClass === "Microbial isolate genome")
+        ? qList.length
+        : qList.length > 0 ? qList.length : sList.length;
+
+    map.set(site.site_id, {
+      site,
+      samples: sList,
+      sequences: qList,
+      microSeqs,
+      isoSeqs,
+      sraCount,
+      totalCount,
+      pinCount
+    });
+  }
+  return map;
+}
+
+selectedSiteId = {
+  if (viewState.kind === "site") return viewState.id;
+  if (viewState.kind === "sample") return sampleById.get(viewState.id)?.site_id || null;
+  if (viewState.kind === "seq") return seqById.get(viewState.id)?.site_id || null;
+  return null;
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+// 5. CSV export helper
+function downloadCsv(filename, rows) {
+  if (!rows || !rows.length) return;
+  const cols = Object.keys(rows[0]);
+  const escape = v => {
+    const str = v == null ? "" : String(v);
+    return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+  };
+  const csv = [cols.join(","), ...rows.map(r => cols.map(c => escape(r[c])).join(","))].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+```
+
+```{ojs}
+//| echo: false
+// 6. Persistent page shell (keeps CSS Grid layout intact and search input focus stable)
+atlasShell = {
+  const headerSlot = htl.html`<div class="slot-header"></div>`;
+  const filtersSlot = htl.html`<div class="slot-filters"></div>`;
+  const mapSlot = htl.html`<div class="slot-map"></div>`;
+  const crumbsSlot = htl.html`<div class="slot-crumbs"></div>`;
+  const panelBodySlot = htl.html`<div class="panel-body"></div>`;
+
+  const searchInput = htl.html`<input
+    class="panel-search"
+    type="search"
+    aria-label="Search samples, taxa, BioProjects, or SRA accessions"
+    placeholder="Search sample, taxon, BioProject, SRR…"
+  >`;
+  searchInput.addEventListener("input", () => {
+    mutable searchQuery = searchInput.value;
+  });
+
+  const creditsBtn = htl.html`<button type="button">Credits &amp; Methods</button>`;
+  creditsBtn.addEventListener("click", () => navigateTo({ kind: "credits" }));
+
+  const schemaBtn = htl.html`<button type="button">Data Schema</button>`;
+  schemaBtn.addEventListener("click", () => navigateTo({ kind: "schema" }));
+
+  const hasPlaceholderData = sequences.some(
+    q => /^PRJNA0001\d\d$/.test(q.bioproject) || /^SRR0001\d{4}$/.test(q.sra_run)
+  );
+
+  const root = htl.html`
+    <div class="atlas-wrap">
+      ${hasPlaceholderData ? htl.html`<div class="demo-banner">
+        <span>
+          <strong>Template dataset loaded:</strong> Showing illustrative microbiome samples and placeholder NCBI SRA accessions (<code>PRJNA0001xx</code> / <code>SRR0001xxxx</code>). Replace <code>data/samples.csv</code> and <code>data/sequences.csv</code> to publish your lab inventory.
+        </span>
+      </div>` : ""}
+
+      ${headerSlot}
+      ${filtersSlot}
+
+      <div class="atlas-grid">
+        <div class="map-card">
+          ${mapSlot}
+        </div>
+        <section class="panel" aria-label="Microbiome sample and sequence database">
+          <div class="panel-top">
+            ${crumbsSlot}
+            <div class="panel-search-wrap">${searchInput}</div>
+          </div>
+          ${panelBodySlot}
+        </section>
+      </div>
+
+      <footer class="atlas-footer">
+        <div class="footer-links">
+          ${creditsBtn}
+          ${schemaBtn}
+          <a href="https://www.ncbi.nlm.nih.gov/sra" target="_blank" rel="noopener">NCBI SRA Portal ↗</a>
+        </div>
+        <div>Built with Quarto + Observable JS · Anatomic site pins reflect active filters</div>
+      </footer>
+    </div>
+  `;
+
+  root._slots = { headerSlot, filtersSlot, mapSlot, crumbsSlot, panelBodySlot, searchInput };
+  return root;
+}
+```
+
+```{ojs}
+//| echo: false
+// 7. Render Header & Live KPI Callouts
+renderHeader = {
+  const { headerSlot } = atlasShell._slots;
+  const activeSitesCount = sites.filter(s => {
+    const st = siteStats.get(s.site_id);
+    return st && (st.samples.length > 0 || st.sequences.length > 0);
+  }).length;
+  const sraUploadedCount = filteredSequences.filter(q => q.sra_status === "Uploaded to SRA").length;
+  const uniqueBioProjects = new Set(filteredSequences.map(q => q.bioproject).filter(Boolean)).size;
+
+  const node = htl.html`
+    <header class="atlas-header">
+      <div class="atlas-title-block">
+        <h1>motion lab microbiome &amp; isolate atlas</h1>
+        <p class="atlas-subtitle">
+          Click an anatomic region, pin, or folder below to browse biobanked microbiome samples, metagenomic runs, and microbial isolate genomes linked to NCBI SRA.
+        </p>
+      </div>
+      <div class="atlas-stats" aria-label="Inventory summary">
+        <div class="stat-item">
+          <span class="stat-num">${formatNum(filteredSamples.length)}</span>
+          <span class="stat-label">microbiome samples</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">${formatNum(filteredSequences.length)}</span>
+          <span class="stat-label">genomic sequences</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">${formatNum(activeSitesCount)}</span>
+          <span class="stat-label">anatomic sites</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">${formatNum(sraUploadedCount)}</span>
+          <span class="stat-label">on NCBI SRA (${formatNum(uniqueBioProjects)} BioProjects)</span>
+        </div>
+      </div>
+    </header>
+  `;
+  headerSlot.replaceChildren(node);
+  return htl.html`<span hidden></span>`;
+}
+```
+
+```{ojs}
+//| echo: false
+// 8. Render Multi-Row Filter Toolbars (Record Type, Sequencing Modality, Cohort)
+renderFilters = {
+  const { filtersSlot, searchInput } = atlasShell._slots;
+
+  const classCounts = {
+    all: samples.length + sequences.length,
+    samples: samples.length,
+    "Microbiome sequence": sequences.filter(q => q.record_class === "Microbiome sequence").length,
+    "Microbial isolate genome": sequences.filter(q => q.record_class === "Microbial isolate genome").length
+  };
+
+  const modalityCounts = new Map(
+    MODALITIES.map(m => [m.id, sequences.filter(q => q.modality === m.id).length])
+  );
+
+  const topCohorts = allCohorts.slice(0, 5);
+  const extraCohorts = allCohorts.slice(5);
+  const selectedIsExtra = extraCohorts.some(c => c.id === filterCohort);
+
+  const cohortSelect = htl.html`<select class="chip-select ${selectedIsExtra ? "active" : ""}" aria-label="More studies and cohorts">
+      <option value="all">More (${extraCohorts.length})</option>
+      ${extraCohorts.map(c => htl.html`<option value="${c.id}" selected=${filterCohort === c.id}>${c.id} (${formatNum(c.sampleCount)})</option>`)}
+    </select>`;
+  cohortSelect.addEventListener("change", () => {
+    mutable filterCohort = cohortSelect.value;
+  });
+
+  const sraBtn = htl.html`
+    <button type="button" class="chip ${filterSraOnly ? "active" : ""}">
+      <span class="chip-dot" style="background: var(--ok);"></span>
+      <span>Uploaded to NCBI SRA</span>
+      <span class="chip-count">${formatNum(sequences.filter(q => q.sra_status === "Uploaded to SRA").length)}</span>
+    </button>
+  `;
+  sraBtn.addEventListener("click", () => {
+    mutable filterSraOnly = !filterSraOnly;
+  });
+
+  const clearBtn = hasActiveFilters ? htl.html`
+    <button type="button" class="chip chip-clear">Reset filters ✕</button>
+  ` : null;
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      mutable filterClass = "all";
+      mutable filterModality = "all";
+      mutable filterCohort = "all";
+      mutable filterSraOnly = false;
+      mutable searchQuery = "";
+      searchInput.value = "";
+    });
+  }
+
+  const node = htl.html`
+    <div class="filter-stack">
+      <div class="chip-row" role="toolbar" aria-label="Filter by inventory type">
+        <span class="chip-row-label">Inventory</span>
+        ${RECORD_CLASSES.map(rc => {
+          const btn = htl.html`
+            <button type="button" class="chip ${filterClass === rc.id ? "active" : ""}">
+              <span>${rc.label}</span>
+              <span class="chip-count">${formatNum(classCounts[rc.id])}</span>
+            </button>
+          `;
+          btn.addEventListener("click", () => {
+            mutable filterClass = (filterClass === rc.id && rc.id !== "all") ? "all" : rc.id;
+          });
+          return btn;
+        })}
+        ${sraBtn}
+      </div>
+
+      <div class="chip-row" role="toolbar" aria-label="Filter by sequencing modality">
+        <span class="chip-row-label">Sequencing</span>
+        ${MODALITIES.map(m => {
+          const btn = htl.html`
+            <button type="button" class="chip ${filterModality === m.id ? "active" : ""}">
+              <span class="chip-dot" style="background:${m.color};"></span>
+              <span>${m.label}</span>
+              <span class="chip-count">${formatNum(modalityCounts.get(m.id))}</span>
+            </button>
+          `;
+          btn.addEventListener("click", () => {
+            mutable filterModality = filterModality === m.id ? "all" : m.id;
+          });
+          return btn;
+        })}
+      </div>
+
+      <div class="chip-row" role="toolbar" aria-label="Filter by study cohort">
+        <span class="chip-row-label">Study / Cohort</span>
+        ${topCohorts.map(c => {
+          const btn = htl.html`
+            <button type="button" class="chip ${filterCohort === c.id ? "active" : ""}">
+              <span>${c.id}</span>
+              <span class="chip-count">${formatNum(c.sampleCount)}</span>
+            </button>
+          `;
+          btn.addEventListener("click", () => {
+            mutable filterCohort = filterCohort === c.id ? "all" : c.id;
+          });
+          return btn;
+        })}
+        ${extraCohorts.length > 0 ? cohortSelect : ""}
+        ${clearBtn || ""}
+      </div>
+    </div>
+  `;
+
+  filtersSlot.replaceChildren(node);
+  return htl.html`<span hidden></span>`;
+}
+```
+
+```{ojs}
+//| echo: false
+// 9. Render Interactive Anatomical Human Body SVG Map
+renderBodyMap = {
+  const { mapSlot } = atlasShell._slots;
+
+  const mappedSites = sites.filter(s => s.pin_x != null && s.pin_y != null);
+
+  function pinStatusColor(siteId) {
+    const st = siteStats.get(siteId);
+    if (!st) return "#7d8797";
+    if (st.sequences.length === 0) return "#7d8797";
+    if (st.sraCount === st.sequences.length) return "#52c47b";
+    if (st.sraCount > 0) return "#e5a93c";
+    return "#7d8797";
+  }
+
+  function siteStateClass(siteId) {
+    const st = siteStats.get(siteId);
+    const isDimmed = !st || (st.samples.length === 0 && st.sequences.length === 0);
+    const isSelected = selectedSiteId === siteId;
+    return [isDimmed ? "is-dimmed" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
+  }
+
+  // Anatomical organ SVG paths (centered at x = 250 inside 500x640 viewBox)
+  const organGeometries = {
+    nasopharynx: `
+      <path class="organ-shape"
+        d="M242,67 C242,60 258,60 258,67 L260,82 C256,88 244,88 240,82 Z"
+        fill="${siteById.get("nasopharynx").color}" stroke="${siteById.get("nasopharynx").color}" />
+      <path class="organ-shape"
+        d="M235,73 C237,69 242,69 243,74 C242,78 236,78 235,73 Z M257,74 C258,69 263,69 265,73 C264,78 258,78 257,74 Z"
+        fill="${siteById.get("nasopharynx").color}" stroke="${siteById.get("nasopharynx").color}" />
+    `,
+    oropharynx: `
+      <path class="organ-shape"
+        d="M236,102 C241,96 259,96 264,102 C265,112 259,120 254,124 L254,132 L246,132 L246,124 C241,120 235,112 236,102 Z"
+        fill="${siteById.get("oropharynx").color}" stroke="${siteById.get("oropharynx").color}" />
+    `,
+    lower_respiratory: `
+      <path class="organ-shape"
+        d="M246,136 L254,136 L254,174 L264,182 L261,186 L250,178 L239,186 L236,182 L246,174 Z"
+        fill="${siteById.get("lower_respiratory").color}" stroke="${siteById.get("lower_respiratory").color}" />
+      <path class="organ-shape"
+        d="M244,176 C228,174 212,188 208,214 C205,235 207,252 218,255 C228,257 239,250 243,241 C245,226 245,196 244,176 Z"
+        fill="${siteById.get("lower_respiratory").color}" stroke="${siteById.get("lower_respiratory").color}" />
+      <path class="organ-shape"
+        d="M256,176 C272,174 288,188 292,214 C295,235 293,252 282,255 C272,257 261,250 257,241 C255,226 255,196 256,176 Z"
+        fill="${siteById.get("lower_respiratory").color}" stroke="${siteById.get("lower_respiratory").color}" />
+    `,
+    bloodstream: `
+      <path class="organ-shape"
+        d="M248,194 C248,186 256,184 259,192 L259,206"
+        fill="none" stroke="${siteById.get("bloodstream").color}" stroke-width="4" stroke-linecap="round" />
+      <path class="organ-shape"
+        d="M247,204 C237,199 228,208 231,221 C234,234 245,244 253,246 C260,242 265,230 263,217 C261,206 253,201 247,204 Z"
+        fill="${siteById.get("bloodstream").color}" stroke="${siteById.get("bloodstream").color}" />
+    `,
+    skin: `
+      <path class="organ-shape"
+        d="M170,246 C164,264 162,286 164,306 L184,308 C185,288 187,268 190,250 Z"
+        fill="${siteById.get("skin").color}" stroke="${siteById.get("skin").color}" />
+    `,
+    upper_gi: `
+      <path class="organ-shape"
+        d="M248,260 C257,258 274,264 280,278 C286,294 278,312 262,315 C249,317 240,309 239,299 C247,300 256,296 257,286 C258,277 251,269 248,260 Z"
+        fill="${siteById.get("upper_gi").color}" stroke="${siteById.get("upper_gi").color}" />
+    `,
+    gut: `
+      <path class="organ-shape"
+        d="M214,328 C214,318 225,316 238,319 C248,321 256,321 266,319 C278,316 286,322 286,334 L286,374 C286,385 276,390 264,388 L256,386 L256,395 L244,395 L244,386 L236,388 C222,390 214,383 214,372 Z"
+        fill="${siteById.get("gut").color}" stroke="${siteById.get("gut").color}" />
+      <path fill="none" stroke="rgba(14,16,20,0.45)" stroke-width="2"
+        d="M228,338 C236,332 246,342 254,336 C262,331 271,338 271,347 C271,355 258,356 250,353 C242,350 230,354 230,363 C230,371 243,373 253,370 C263,367 271,372 271,377" />
+    `,
+    genitourinary: `
+      <ellipse class="organ-shape" cx="222" cy="300" rx="9" ry="13"
+        fill="${siteById.get("genitourinary").color}" stroke="${siteById.get("genitourinary").color}" />
+      <ellipse class="organ-shape" cx="278" cy="300" rx="9" ry="13"
+        fill="${siteById.get("genitourinary").color}" stroke="${siteById.get("genitourinary").color}" />
+      <path fill="none" stroke="${siteById.get("genitourinary").color}" stroke-opacity="0.45" stroke-width="1.3"
+        d="M224,313 C226,352 235,382 243,402 M276,313 C274,352 265,382 257,402" />
+      <path class="organ-shape"
+        d="M235,404 C235,395 265,395 265,404 C266,418 258,428 250,430 C242,428 234,418 235,404 Z"
+        fill="${siteById.get("genitourinary").color}" stroke="${siteById.get("genitourinary").color}" />
+    `
+  };
+
+  const organsSvg = mappedSites.map(site => `
+    <g class="organ-group ${siteStateClass(site.site_id)}" data-site="${site.site_id}" tabindex="0" role="button" aria-label="Open ${site.name}">
+      ${organGeometries[site.site_id] || ""}
+    </g>
+  `).join("");
+
+  const calloutsSvg = mappedSites.map(site => {
+    const st = siteStats.get(site.site_id);
+    const isLeft = site.label_side === "left";
+    const boxW = 132;
+    const boxH = 34;
+    const boxX = isLeft ? 8 : (500 - 8 - boxW);
+    const boxY = site.label_y - boxH / 2;
+    const anchorX = isLeft ? (boxX + boxW) : boxX;
+    const anchorY = site.label_y;
+    const elbowX = isLeft ? (anchorX + 12) : (anchorX - 12);
+    const summaryTxt = `${formatCompact(st.samples.length)} smp · ${formatCompact(st.sequences.length)} seq`;
+
+    return `
+      <g class="callout-group ${siteStateClass(site.site_id)}" data-site="${site.site_id}" tabindex="0" role="button" aria-label="${site.name}: ${summaryTxt}">
+        <polyline class="callout-line" points="${anchorX},${anchorY} ${elbowX},${anchorY} ${site.pin_x},${site.pin_y}" />
+        <rect class="callout-pill" x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="7" />
+        <rect x="${boxX + 6}" y="${boxY + 8}" width="4" height="18" rx="2" fill="${site.color}" />
+        <text class="callout-title" x="${boxX + 16}" y="${boxY + 14.5}">${site.short_name}</text>
+        <text class="callout-sub" x="${boxX + 16}" y="${boxY + 26.5}">${summaryTxt}</text>
+      </g>
+    `;
+  }).join("");
+
+  const pinsSvg = mappedSites.map(site => {
+    const st = siteStats.get(site.site_id);
+    const count = st ? st.pinCount : 0;
+    const label = formatCompact(count);
+    const fill = pinStatusColor(site.site_id);
+    const isWide = label.length >= 3;
+    const pillW = isWide ? Math.max(28, label.length * 7.2 + 10) : 22;
+    const pillH = 22;
+    return `
+      <g class="pin-group ${siteStateClass(site.site_id)}" data-site="${site.site_id}" tabindex="0" role="button" aria-label="${site.name} (${formatNum(count)} records)">
+        ${isWide
+          ? `<rect class="pin-halo" x="${site.pin_x - pillW / 2 - 3.5}" y="${site.pin_y - pillH / 2 - 3.5}" width="${pillW + 7}" height="${pillH + 7}" rx="14.5" />
+             <rect class="pin-circle" x="${site.pin_x - pillW / 2}" y="${site.pin_y - pillH / 2}" width="${pillW}" height="${pillH}" rx="11" fill="${fill}" />`
+          : `<circle class="pin-halo" cx="${site.pin_x}" cy="${site.pin_y}" r="14.5" />
+             <circle class="pin-circle" cx="${site.pin_x}" cy="${site.pin_y}" r="11" fill="${fill}" />`}
+        <text class="pin-count" x="${site.pin_x}" y="${site.pin_y + 0.5}">${label}</text>
+      </g>
+    `;
+  }).join("");
+
+  const mapStage = document.createElement("div");
+  mapStage.className = "map-stage";
+  mapStage.innerHTML = `<svg id="body-map" viewBox="0 0 500 640" role="img" aria-label="Interactive human body map of microbiome sampling sites">
+      <line class="body-guide" x1="250" y1="26" x2="250" y2="620" stroke-dasharray="3 5" />
+      <path class="body-silhouette" d="
+        M 250,30
+        C 271,30 284,46 284,74
+        C 284,96 274,116 265,124
+        L 265,146
+        C 278,151 304,158 317,172
+        C 327,183 331,206 334,236
+        L 343,322
+        C 345,337 348,354 344,366
+        C 341,375 332,377 328,368
+        L 322,340
+        L 311,246
+        C 308,224 305,214 300,214
+        L 297,298
+        C 295,322 299,348 302,378
+        C 305,404 303,426 298,468
+        L 291,596
+        C 291,610 299,618 302,624
+        C 292,628 273,627 268,618
+        L 263,522
+        L 255,442
+        C 254,432 246,432 245,442
+        L 237,522
+        L 232,618
+        C 227,627 208,628 198,624
+        C 201,618 209,610 209,596
+        L 202,468
+        C 197,426 195,404 198,378
+        C 201,348 205,322 203,298
+        L 200,214
+        C 195,214 192,224 189,246
+        L 178,340
+        L 172,368
+        C 168,377 159,375 156,366
+        C 152,354 155,337 157,322
+        L 166,236
+        C 169,206 173,183 183,172
+        C 196,158 222,151 235,146
+        L 235,124
+        C 226,116 216,96 216,74
+        C 216,46 229,30 250,30 Z
+      " />
+      <g class="layer-organs">${organsSvg}</g>
+      <g class="layer-callouts">${calloutsSvg}</g>
+      <g class="layer-pins">${pinsSvg}</g>
+    </svg>`;
+  const svg = mapStage.firstElementChild;
+
+  // Wire click, keyboard, and 60fps synchronized hover highlighting across organ + pin + callout
+  const setHover = (siteId, on) => {
+    svg.querySelectorAll(`[data-site="${siteId}"]`).forEach(el => {
+      el.classList.toggle("is-hovered", on);
+    });
+  };
+
+  svg.querySelectorAll("[data-site]").forEach(el => {
+    const id = el.getAttribute("data-site");
+    el.addEventListener("mouseenter", () => setHover(id, true));
+    el.addEventListener("mouseleave", () => setHover(id, false));
+    el.addEventListener("click", () => {
+      mutable siteTab = "all";
+      navigateTo({ kind: "site", id });
+    });
+    el.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        mutable siteTab = "all";
+        navigateTo({ kind: "site", id });
+      }
+    });
+  });
+
+  const envSt = siteStats.get("environmental");
+  const envChip = envSt ? htl.html`
+    <button type="button" class="chip ${selectedSiteId === "environmental" ? "active" : ""}" style="margin-top: 10px;">
+      <span class="chip-dot" style="background: ${siteById.get("environmental").color};"></span>
+      <span>Clinical Environment &amp; Devices</span>
+      <span class="chip-count">${formatNum(envSt.samples.length)} smp · ${formatNum(envSt.sequences.length)} seq</span>
+    </button>
+  ` : "";
+  if (envChip) {
+    envChip.addEventListener("click", () => {
+      mutable siteTab = "all";
+      navigateTo({ kind: "site", id: "environmental" });
+    });
+  }
+
+  const cardContent = htl.html`<div>
+    ${mapStage}
+    ${envChip}
+    <div class="map-legend">
+      <div class="legend-row">
+        <span class="legend-item"><span class="chip-dot" style="background: var(--ok);"></span> All site sequences on NCBI SRA</span>
+        <span class="legend-item"><span class="chip-dot" style="background: var(--warn);"></span> Partial SRA upload</span>
+        <span class="legend-item"><span class="chip-dot" style="background: var(--muted-dot);"></span> Samples only / pending SRA</span>
+      </div>
+      <div>
+        Pin numbers show matching sequence datasets (or physical samples when filtering samples only). Dimmed sites have zero matches under the active filters.
+      </div>
+    </div>
+  </div>`;
+
+  mapSlot.replaceChildren(cardContent);
+  return htl.html`<span hidden></span>`;
+}
+```
+
+```{ojs}
+//| echo: false
+// 10. Render Breadcrumb Trail in Panel Header
+renderCrumbs = {
+  const { crumbsSlot } = atlasShell._slots;
+
+  const rootBtn = htl.html`<button type="button" class="crumb-btn">All anatomic sites</button>`;
+  rootBtn.addEventListener("click", () => navigateTo({ kind: "root" }));
+
+  const parts = [];
+  if (viewState.kind === "root") {
+    parts.push(htl.html`<span class="crumb-current">All anatomic sites</span>`);
+    if (hasActiveFilters) {
+      parts.push(htl.html`<span class="crumb-sep">›</span>`);
+      parts.push(htl.html`<span class="crumb-current">Filtered view</span>`);
+    }
+  } else if (viewState.kind === "site") {
+    const site = siteById.get(viewState.id);
+    parts.push(rootBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(htl.html`<span class="crumb-current">${site?.name || viewState.id}</span>`);
+  } else if (viewState.kind === "sample") {
+    const sample = sampleById.get(viewState.id);
+    const site = siteById.get(sample?.site_id);
+    const siteBtn = htl.html`<button type="button" class="crumb-btn">${site?.short_name || sample?.site_id}</button>`;
+    siteBtn.addEventListener("click", () => navigateTo({ kind: "site", id: sample.site_id }));
+    parts.push(rootBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(siteBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(htl.html`<span class="crumb-current">${sample.sample_id}</span>`);
+  } else if (viewState.kind === "seq") {
+    const seq = seqById.get(viewState.id);
+    const site = siteById.get(seq?.site_id);
+    const siteBtn = htl.html`<button type="button" class="crumb-btn">${site?.short_name || seq?.site_id}</button>`;
+    siteBtn.addEventListener("click", () => navigateTo({ kind: "site", id: seq.site_id }));
+    parts.push(rootBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(siteBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(htl.html`<span class="crumb-current">${seq.seq_id}</span>`);
+  } else if (viewState.kind === "credits") {
+    parts.push(rootBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(htl.html`<span class="crumb-current">Credits &amp; Methods</span>`);
+  } else if (viewState.kind === "schema") {
+    parts.push(rootBtn);
+    parts.push(htl.html`<span class="crumb-sep">›</span>`);
+    parts.push(htl.html`<span class="crumb-current">Data Schema</span>`);
+  }
+
+  crumbsSlot.replaceChildren(htl.html`<nav class="crumbs" aria-label="Breadcrumb">${parts}</nav>`);
+  return htl.html`<span hidden></span>`;
+}
+```
+
+```{ojs}
+//| echo: false
+// 11. Render Right-Hand Database Explorer Panel (Folders, Site Inventory, Sample & Sequence Detail Cards)
+renderPanelBody = {
+  const { panelBodySlot } = atlasShell._slots;
+
+  function renderSampleRow(s) {
+    const linked = seqsBySampleId.get(s.sample_id) || [];
+    const sraLinked = linked.filter(q => q.sra_status === "Uploaded to SRA").length;
+    const site = siteById.get(s.site_id);
+    const btn = htl.html`
+      <button type="button" class="item-row">
+        <span class="site-swatch" style="background: ${site?.color || "#7b8794"};"></span>
+        <div class="row-main">
+          <div class="row-title-line">
+            <span class="row-id">${s.sample_id}</span>
+            <span class="row-title">${s.specimen_type}</span>
+          </div>
+          <div class="row-sub">${s.cohort} · ${s.collection_year} · ${s.host_context}</div>
+        </div>
+        <div class="row-right">
+          <span class="pill-badge">${linked.length} seq</span>
+          ${sraLinked > 0
+            ? htl.html`<span class="pill-badge sra-ok">SRA: ${sraLinked}</span>`
+            : htl.html`<span class="pill-badge">${s.biobank_status}</span>`}
+        </div>
+      </button>
+    `;
+    btn.addEventListener("click", () => navigateTo({ kind: "sample", id: s.sample_id }));
+    return btn;
+  }
+
+  function renderSequenceRow(seq) {
+    const isIso = seq.record_class === "Microbial isolate genome";
+    const modColor = modalityColorMap.get(seq.modality) || "#7d8797";
+    const btn = htl.html`
+      <button type="button" class="item-row">
+        <span class="chip-dot" style="background: ${modColor}; width: 10px; height: 10px;"></span>
+        <div class="row-main">
+          <div class="row-title-line">
+            <span class="row-id">${seq.seq_id}</span>
+            <span class="row-title">${isIso ? htl.html`<em>${seq.organism}</em>` : seq.organism}${seq.strain_mlst ? ` (${seq.strain_mlst})` : ""}</span>
+          </div>
+          <div class="row-sub">${seq.modality} · Sample ${seq.sample_id} · ${seq.platform} · ${seq.reads_or_depth}</div>
+        </div>
+        <div class="row-right">
+          <span class="pill-badge ${isIso ? "iso-tag" : "micro-tag"}">${isIso ? "Isolate" : "Microbiome"}</span>
+          ${seq.sra_run
+            ? htl.html`<span class="pill-badge sra-ok">${seq.sra_run}</span>`
+            : htl.html`<span class="pill-badge sra-prep">${seq.sra_status || "Pending"}</span>`}
+        </div>
+      </button>
+    `;
+    btn.addEventListener("click", () => navigateTo({ kind: "seq", id: seq.seq_id }));
+    return btn;
+  }
+
+  function renderPaginatedList(items, renderRow, pageSize = 50) {
+    let shown = Math.min(items.length, pageSize);
+    const listEl = htl.html`<div class="row-list">${items.slice(0, shown).map(renderRow)}</div>`;
+    const wrap = htl.html`<div>${listEl}</div>`;
+    if (items.length > shown) {
+      const moreBtn = htl.html`<button type="button" class="export-btn" style="margin-top:10px; width:100%; padding:8px 12px;"></button>`;
+      const updateLabel = () => {
+        const remaining = items.length - shown;
+        const step = Math.min(pageSize, remaining);
+        moreBtn.textContent = `Show ${step} more (showing ${formatNum(shown)} of ${formatNum(items.length)})`;
+      };
+      updateLabel();
+      moreBtn.addEventListener("click", () => {
+        const next = Math.min(items.length, shown + pageSize);
+        for (const item of items.slice(shown, next)) {
+          listEl.appendChild(renderRow(item));
+        }
+        shown = next;
+        if (shown >= items.length) {
+          moreBtn.remove();
+        } else {
+          updateLabel();
+        }
+      });
+      wrap.appendChild(moreBtn);
+    }
+    return wrap;
+  }
+
+  let content;
+
+  // VIEW 1: Root folder list (or global filtered search results)
+  if (viewState.kind === "root") {
+    const showFlatSearch = normalizedSearch.length > 0;
+    if (showFlatSearch) {
+      const dlSamples = htl.html`<button type="button" class="export-btn">Export samples CSV</button>`;
+      dlSamples.addEventListener("click", () => downloadCsv("filtered-samples.csv", filteredSamples));
+      const dlSeqs = htl.html`<button type="button" class="export-btn">Export sequences CSV</button>`;
+      dlSeqs.addEventListener("click", () => downloadCsv("filtered-sequences.csv", filteredSequences));
+
+      content = htl.html`
+        <div class="panel-heading">
+          <h2>Search results for “${searchQuery.trim()}”</h2>
+          <div style="display:flex; gap:6px;">${dlSamples}${dlSeqs}</div>
+        </div>
+        <p class="panel-desc">
+          Matching ${formatNum(filteredSamples.length)} microbiome sample(s) and ${formatNum(filteredSequences.length)} genomic sequence record(s) across all anatomic sites.
+        </p>
+
+        ${filteredSequences.length > 0 ? htl.html`
+          <div class="detail-section">
+            <h3>Microbiome &amp; Isolate Sequences (${formatNum(filteredSequences.length)})</h3>
+            ${renderPaginatedList(filteredSequences, renderSequenceRow)}
+          </div>
+        ` : ""}
+
+        ${filteredSamples.length > 0 ? htl.html`
+          <div class="detail-section">
+            <h3>Biobanked Microbiome Samples (${formatNum(filteredSamples.length)})</h3>
+            ${renderPaginatedList(filteredSamples, renderSampleRow)}
+          </div>
+        ` : ""}
+
+        ${filteredSamples.length === 0 && filteredSequences.length === 0 ? htl.html`
+          <div class="empty-state">No samples or sequences match “${searchQuery.trim()}”. Try another taxon, BioProject, or reset active filters.</div>
+        ` : ""}
+      `;
+    } else {
+      const dlAllSeqs = htl.html`<button type="button" class="export-btn">Export sequences CSV</button>`;
+      dlAllSeqs.addEventListener("click", () => downloadCsv("microbiome-sequences.csv", filteredSequences));
+
+      const siteRows = sites.map(site => {
+        const st = siteStats.get(site.site_id);
+        const total = st.samples.length + st.sequences.length;
+        const btn = htl.html`
+          <button type="button" class="item-row" style="${total === 0 ? "opacity:0.45;" : ""}">
+            <span class="site-swatch" style="background: ${site.color};"></span>
+            <div class="row-main">
+              <div class="row-title-line">
+                <span class="row-title">${site.name}</span>
+              </div>
+              <div class="row-sub">${site.specimen_types}</div>
+            </div>
+            <div class="row-right">
+              <span class="pill-badge">${formatNum(st.samples.length)} smp</span>
+              <span class="pill-badge">${formatNum(st.sequences.length)} seq</span>
+              ${st.sraCount > 0 ? htl.html`<span class="pill-badge sra-ok">${formatNum(st.sraCount)} SRA</span>` : ""}
+            </div>
+          </button>
+        `;
+        btn.addEventListener("click", () => {
+          mutable siteTab = "all";
+          navigateTo({ kind: "site", id: site.site_id });
+        });
+        return btn;
+      });
+
+      content = htl.html`
+        <div class="panel-heading">
+          <h2>Anatomic Site Inventory</h2>
+          ${dlAllSeqs}
+        </div>
+        <p class="panel-desc">
+          Select an anatomic compartment below or on the body map to inspect physical microbiome samples, metagenomic sequencing runs, microbial isolate genomes, and NCBI SRA links.
+        </p>
+        <div class="row-list">${siteRows}</div>
+      `;
+    }
+  }
+
+  // VIEW 2: Anatomic Site Folder View (with Samples & Sequences tabs)
+  else if (viewState.kind === "site") {
+    const site = siteById.get(viewState.id);
+    const st = siteStats.get(viewState.id);
+    const tabs = [
+      { id: "all", label: `Overview (${formatNum(st.samples.length + st.sequences.length)})` },
+      { id: "samples", label: `Microbiome Samples (${formatNum(st.samples.length)})` },
+      { id: "sequences", label: `Sequences & Isolates (${formatNum(st.sequences.length)})` }
+    ];
+
+    const exportBtn = htl.html`<button type="button" class="export-btn">Export CSV</button>`;
+    exportBtn.addEventListener("click", () => {
+      if (siteTab === "samples") {
+        downloadCsv(`${site.site_id}-samples.csv`, st.samples);
+      } else {
+        downloadCsv(`${site.site_id}-sequences.csv`, st.sequences);
+      }
+    });
+
+    const showSeqs = siteTab === "all" || siteTab === "sequences";
+    const showSamples = siteTab === "all" || siteTab === "samples";
+
+    content = htl.html`
+      <div class="panel-heading">
+        <h2>${site.name}</h2>
+        <span class="pill-badge" style="border-color: ${site.color}66;">${site.system}</span>
+      </div>
+      <p class="panel-desc">${site.description}</p>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-val">${formatNum(st.samples.length)}</div>
+          <div class="metric-lbl">Microbiome samples</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">${formatNum(st.microSeqs.length)} / ${formatNum(st.isoSeqs.length)}</div>
+          <div class="metric-lbl">Microbiome seqs / Isolate WGS</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">${formatNum(st.sraCount)} of ${formatNum(st.sequences.length)}</div>
+          <div class="metric-lbl">Uploaded to NCBI SRA</div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <div class="subtab-group" role="tablist">
+          ${tabs.map(t => {
+            const b = htl.html`<button type="button" role="tab" class="subtab ${siteTab === t.id ? "active" : ""}">${t.label}</button>`;
+            b.addEventListener("click", () => { mutable siteTab = t.id; });
+            return b;
+          })}
+        </div>
+        ${exportBtn}
+      </div>
+
+      ${showSeqs ? htl.html`
+        <div class="detail-section">
+          <h3>Microbiome &amp; Microbial Isolate Sequences (${formatNum(st.sequences.length)})</h3>
+          ${st.sequences.length > 0
+            ? renderPaginatedList(st.sequences, renderSequenceRow)
+            : htl.html`<div class="empty-state">No genomic sequences match the current filters for this anatomic site.</div>`}
+        </div>
+      ` : ""}
+
+      ${showSamples ? htl.html`
+        <div class="detail-section">
+          <h3>Biobanked Microbiome Samples (${formatNum(st.samples.length)})</h3>
+          ${st.samples.length > 0
+            ? renderPaginatedList(st.samples, renderSampleRow)
+            : htl.html`<div class="empty-state">No physical samples match the current filters for this anatomic site.</div>`}
+        </div>
+      ` : ""}
+    `;
+  }
+
+  // VIEW 3: Physical Sample Detail Card
+  else if (viewState.kind === "sample") {
+    const sample = sampleById.get(viewState.id);
+    const site = siteById.get(sample.site_id);
+    const linkedSeqs = seqsBySampleId.get(sample.sample_id) || [];
+
+    content = htl.html`
+      <div class="panel-heading">
+        <h2>${sample.sample_id} — ${sample.specimen_type}</h2>
+        <span class="pill-badge ${sample.biobank_status === "Available" ? "sra-ok" : "sra-prep"}">${sample.biobank_status}</span>
+      </div>
+      <p class="panel-desc">${sample.notes || site.description}</p>
+
+      <div class="detail-section">
+        <h3>Specimen Metadata &amp; Biobank Inventory</h3>
+        <dl class="meta-grid">
+          <div class="meta-pair"><dt>Anatomic site</dt><dd>${site.name}</dd></div>
+          <div class="meta-pair"><dt>Specimen type</dt><dd>${sample.specimen_type}</dd></div>
+          <div class="meta-pair"><dt>Study / Cohort</dt><dd>${sample.cohort}</dd></div>
+          <div class="meta-pair"><dt>Collection year</dt><dd>${sample.collection_year}</dd></div>
+          <div class="meta-pair"><dt>Clinical / Host context</dt><dd>${sample.host_context}</dd></div>
+          <div class="meta-pair"><dt>Biobank storage</dt><dd>${sample.freezer_location} (${sample.aliquots_remaining} aliquots)</dd></div>
+        </dl>
+      </div>
+
+      <div class="detail-section">
+        <h3>Derived Sequences &amp; NCBI SRA Records (${linkedSeqs.length})</h3>
+        ${linkedSeqs.length > 0 ? htl.html`
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Seq ID</th>
+                <th>Type &amp; Organism</th>
+                <th>Modality</th>
+                <th>NCBI Repository</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${linkedSeqs.map(seq => {
+                const detailBtn = htl.html`<button type="button" class="inline-link-btn">${seq.seq_id}</button>`;
+                detailBtn.addEventListener("click", () => navigateTo({ kind: "seq", id: seq.seq_id }));
+                return htl.html`<tr>
+                    <td>${detailBtn}</td>
+                    <td>
+                      <div>${seq.record_class === "Microbial isolate genome" ? htl.html`<em>${seq.organism}</em>` : seq.organism}</div>
+                      <div style="color:var(--ink-muted); font-size:11.5px;">${seq.strain_mlst || seq.reads_or_depth}</div>
+                    </td>
+                    <td>${seq.modality}</td>
+                    <td>
+                      ${seq.sra_run ? htl.html`<div style="display:flex; flex-wrap:wrap; gap:6px;">
+                          <a href="${ncbiSraUrl(seq.sra_run)}" target="_blank" rel="noopener">${seq.sra_run} ↗</a>
+                          ${seq.bioproject ? htl.html`<a href="${ncbiBioProjectUrl(seq.bioproject)}" target="_blank" rel="noopener" style="color:var(--ink-dim);">${seq.bioproject} ↗</a>` : ""}
+                        </div>` : htl.html`<span class="pill-badge sra-prep">${seq.sra_status || "Pending"}</span>`}
+                    </td>
+                  </tr>`;
+              })}
+            </tbody>
+          </table>
+        ` : htl.html`<div class="empty-state">No sequencing runs or microbial isolates have been linked to this physical sample yet.</div>`}
+      </div>
+    `;
+  }
+
+  // VIEW 4: Sequence / Microbial Isolate Genome Detail Card
+  else if (viewState.kind === "seq") {
+    const seq = seqById.get(viewState.id);
+    const site = siteById.get(seq.site_id);
+    const parent = sampleById.get(seq.sample_id);
+    const isIso = seq.record_class === "Microbial isolate genome";
+
+    const parentBtn = parent ? htl.html`<button type="button" class="inline-link-btn">${parent.sample_id} (${parent.specimen_type}) →</button>` : null;
+    if (parentBtn) {
+      parentBtn.addEventListener("click", () => navigateTo({ kind: "sample", id: parent.sample_id }));
+    }
+
+    content = htl.html`
+      <div class="panel-heading">
+        <h2>${isIso ? htl.html`<em>${seq.organism}</em>` : seq.organism}</h2>
+        <span class="pill-badge ${isIso ? "iso-tag" : "micro-tag"}">${seq.record_class}</span>
+      </div>
+      <p class="panel-desc">
+        ${seq.seq_id}${seq.strain_mlst ? ` · ${seq.strain_mlst}` : ""} · Generated from ${site.name} (${seq.cohort}).
+      </p>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-val">${seq.reads_or_depth || "—"}</div>
+          <div class="metric-lbl">Sequencing depth / yield</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">${seq.metric_value || "—"}</div>
+          <div class="metric-lbl">${seq.metric_label || "Summary metric"}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">${seq.sra_run || "Pending"}</div>
+          <div class="metric-lbl">NCBI SRA Run</div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>NCBI SRA Biorepository Links</h3>
+        ${seq.sra_run || seq.bioproject || seq.biosample ? htl.html`
+          <div style="font-size:13px; color:var(--ink-dim); margin-bottom:8px;">
+            Status: <strong style="color:var(--ink);">${seq.sra_status || "Recorded"}</strong>${seq.release_date ? ` · Released ${seq.release_date}` : ""}
+          </div>
+          <div class="ncbi-bar">
+            ${seq.sra_run ? htl.html`<a class="ncbi-link" href="${ncbiSraUrl(seq.sra_run)}" target="_blank" rel="noopener">NCBI SRA: ${seq.sra_run} ↗</a>` : ""}
+            ${seq.sra_run ? htl.html`<a class="ncbi-link secondary" href="${ncbiRunBrowserUrl(seq.sra_run)}" target="_blank" rel="noopener">SRA Run Browser ↗</a>` : ""}
+            ${seq.bioproject ? htl.html`<a class="ncbi-link secondary" href="${ncbiBioProjectUrl(seq.bioproject)}" target="_blank" rel="noopener">BioProject: ${seq.bioproject} ↗</a>` : ""}
+            ${seq.biosample ? htl.html`<a class="ncbi-link secondary" href="${ncbiBioSampleUrl(seq.biosample)}" target="_blank" rel="noopener">BioSample: ${seq.biosample} ↗</a>` : ""}
+          </div>
+        ` : htl.html`<div class="empty-state">NCBI SRA accession pending upload.</div>`}
+      </div>
+
+      <div class="detail-section">
+        <h3>Sequencing &amp; Assembly Details</h3>
+        <dl class="meta-grid">
+          <div class="meta-pair"><dt>Source physical sample</dt><dd>${parentBtn || seq.sample_id}</dd></div>
+          <div class="meta-pair"><dt>Anatomic site</dt><dd>${site.name}</dd></div>
+          <div class="meta-pair"><dt>Modality</dt><dd>${seq.modality}</dd></div>
+          <div class="meta-pair"><dt>Sequencing platform</dt><dd>${seq.platform}</dd></div>
+          <div class="meta-pair"><dt>Quality / Annotation</dt><dd>${seq.quality_summary || "—"}</dd></div>
+          <div class="meta-pair"><dt>Notes</dt><dd>${seq.notes || "—"}</dd></div>
+        </dl>
+      </div>
+    `;
+  }
+
+  // VIEW 5: Credits & Methods
+  else if (viewState.kind === "credits") {
+    content = htl.html`
+      <div class="panel-heading"><h2>Credits &amp; Methods</h2></div>
+      <p class="panel-desc">
+        This interactive atlas is built with Quarto and Observable JS (<code>{ojs}</code>) as a static website deployable directly to GitHub Pages—requiring no backend database server.
+      </p>
+      <div class="detail-section">
+        <h3>How records are linked</h3>
+        <p style="margin:0 0 10px; font-size:13.5px; color:var(--ink-dim);">
+          Physical specimens in <code>data/samples.csv</code> are linked by <code>sample_id</code> to one or more community microbiome datasets (16S rRNA amplicon, shotgun metagenomics) or cultured microbial isolate genomes in <code>data/sequences.csv</code>.
+        </p>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-dim);">
+          Every uploaded sequence links directly to its NCBI Sequence Read Archive (SRA) run, BioProject, and BioSample records for reproducible reanalysis.
+        </p>
+      </div>
+      <div class="detail-section">
+        <h3>Lab &amp; Attribution</h3>
+        <dl class="meta-grid">
+          <div class="meta-pair"><dt>Repository</dt><dd>motionlab-map</dd></div>
+          <div class="meta-pair"><dt>License</dt><dd>MIT License (2026 Brendan J. Kelly, MD, MS)</dd></div>
+        </dl>
+      </div>
+    `;
+  }
+
+  // VIEW 6: Data Schema Reference
+  else if (viewState.kind === "schema") {
+    content = htl.html`
+      <div class="panel-heading"><h2>Data Schema</h2></div>
+      <p class="panel-desc">
+        To populate this site with your own inventory, replace the rows in <code>data/samples.csv</code> and <code>data/sequences.csv</code> and re-render with <code>quarto render</code>.
+      </p>
+      <div class="detail-section">
+        <h3>1. data/samples.csv</h3>
+        <table class="mini-table">
+          <thead><tr><th>Column</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>sample_id</code></td><td>Unique specimen identifier (joins to <code>sequences.csv</code>)</td></tr>
+            <tr><td><code>site_id</code></td><td>Anatomic site key matching <code>data/anatomic_sites.json</code></td></tr>
+            <tr><td><code>specimen_type</code></td><td>e.g., BAL, Endotracheal aspirate, Stool, Skin swab, Urine</td></tr>
+            <tr><td><code>cohort</code></td><td>Study or clinical cohort name</td></tr>
+            <tr><td><code>collection_year</code></td><td>Year specimen was collected</td></tr>
+            <tr><td><code>host_context</code></td><td>Brief de-identified cohort / clinical context</td></tr>
+            <tr><td><code>biobank_status</code></td><td>Available, Depleted, or Archived</td></tr>
+            <tr><td><code>freezer_location</code></td><td>Freezer / rack location or internal repository code</td></tr>
+            <tr><td><code>aliquots_remaining</code></td><td>Number of remaining physical aliquots</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-section">
+        <h3>2. data/sequences.csv</h3>
+        <table class="mini-table">
+          <thead><tr><th>Column</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>seq_id</code></td><td>Unique dataset / isolate sequence ID</td></tr>
+            <tr><td><code>sample_id</code></td><td>Parent specimen ID from <code>samples.csv</code></td></tr>
+            <tr><td><code>site_id</code></td><td>Anatomic site key</td></tr>
+            <tr><td><code>record_class</code></td><td><code>Microbiome sequence</code> or <code>Microbial isolate genome</code></td></tr>
+            <tr><td><code>modality</code></td><td><code>16S rRNA amplicon</code>, <code>Shotgun metagenomics</code>, <code>Isolate WGS (Illumina)</code>, <code>Isolate WGS (Long-read / Hybrid)</code>, or <code>Pending sequencing</code></td></tr>
+            <tr><td><code>organism</code></td><td>Community label (e.g., Stool metagenome) or isolate species name</td></tr>
+            <tr><td><code>sra_run</code> / <code>bioproject</code> / <code>biosample</code></td><td>NCBI accessions (<code>SRR...</code>, <code>PRJNA...</code>, <code>SAMN...</code>) — automatically linked to NCBI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  panelBodySlot.replaceChildren(content);
+  return htl.html`<span hidden></span>`;
+}
+```
