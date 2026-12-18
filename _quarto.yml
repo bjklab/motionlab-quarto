@@ -68,10 +68,6 @@ website:
             href: projects.qmd
           - text: "Dashboards"
             href: dashboards.qmd
-          - text: "Development"
-            href: lab_project_overview.qmd
-          - text: "FACE-MDRO"
-            href: project_reports/facemdro_screening_report.html
       - text: "Papers"
         menu:
           - text: "Publications"
