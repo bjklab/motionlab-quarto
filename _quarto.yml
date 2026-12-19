@@ -41,6 +41,8 @@ website:
             href: cstar.qmd
           - text: "Facilities & Equipment"
             href: facilities.qmd
+          - text: "kmerverse ↗"
+            href: https://kmerverse.org/
           - text: "Lab Onboarding"
             href: onboarding.qmd
           - text: "LIMS Link ↗"
